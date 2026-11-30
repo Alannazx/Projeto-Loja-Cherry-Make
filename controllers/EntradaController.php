@@ -34,10 +34,8 @@ class EntradaController
 
         $id = (int)($_POST['id'] ?? 0);
 
-        // Agora recebe o ID do fornecedor
         $fornecedor = (int)($_POST['fornecedor'] ?? 0);
 
-        // Mercadoria que entrou
         $mercadoria = trim(
             (string)($_POST['mercadoria'] ?? '')
         );
@@ -64,8 +62,6 @@ class EntradaController
 
         $entradaModel = new Entrada();
 
-
-        // EDITAR
         if ($id > 0) {
 
             $entradaModel->atualizar(
@@ -77,7 +73,6 @@ class EntradaController
 
         } else {
 
-            // CADASTRAR
             $entradaModel->inserir(
                 $fornecedor,
                 $mercadoria,
