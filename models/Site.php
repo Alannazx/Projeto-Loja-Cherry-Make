@@ -11,9 +11,6 @@ class Site
         $this->db = Database::getConnection();
     }
 
-    /**
-     * Lista as categorias ativas cadastradas na tabela categoria.
-     */
     public function listarCategorias(): array
     {
         $sql = "SELECT id, nome, ativo
