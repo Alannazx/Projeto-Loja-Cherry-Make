@@ -26,10 +26,10 @@
 
 
 body{
-    min-height:100vh; /* troque height por min-height */
+    min-height:100vh;
     display:flex;
     justify-content:center;
-    align-items:flex-start; /* em vez de center */
+    align-items:flex-start; 
     padding:20px 0;
     font-family: Arial, Helvetica, sans-serif;
     background: linear-gradient(135deg, var(--bg1), var(--bg2));
@@ -100,9 +100,6 @@ body{
     transform: scale(1.02);
  }
 
- /* ===============================
-  FONTE
-  =============================== */
 @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
 .bodoni-moda-uniquifier {
@@ -112,9 +109,6 @@ body{
  font-style: normal;
 }
 
-/* ===============================
-  FIM DA FONTE
-  =============================== */
 
 
 </style>
