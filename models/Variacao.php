@@ -274,7 +274,7 @@ class Variacao
             return 'Não foi possível criar a pasta public/uploads/variacoes. Crie a pasta e libere a escrita nela.';
         }
 
-        self::removerImagem($variacaoId); // tira a versão anterior (pode ter outra extensão)
+        self::removerImagem($variacaoId); 
 
         $destino = self::PASTA_IMAGENS . $variacaoId . '.' . $ext;
         if (!@move_uploaded_file($tmp, $destino)) {
