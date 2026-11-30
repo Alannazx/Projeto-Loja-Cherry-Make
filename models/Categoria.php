@@ -11,9 +11,7 @@ class Categoria
         $this->conn = Database::getConnection();
     }
 
-    /**
-     * Lista todas as categorias em ordem crescente pelo ID.
-     */
+   
     public function listarTodas(): array
     {
         $sql = "
@@ -25,9 +23,6 @@ class Categoria
         return $this->conn->query($sql)->fetchAll();
     }
 
-    /**
-     * Lista somente categorias ativas.
-     */
     public function listarAtivas(): array
     {
         $sql = "
@@ -40,9 +35,6 @@ class Categoria
         return $this->conn->query($sql)->fetchAll();
     }
 
-    /**
-     * Busca uma categoria pelo ID.
-     */
     public function buscarPorId(int $id): ?array
     {
         $stmt = $this->conn->prepare("
@@ -60,10 +52,6 @@ class Categoria
         return $resultado ?: null;
     }
 
-    /**
-     * Insere uma nova categoria.
-     * A categoria começa ativa.
-     */
     public function inserir(string $nome): int
     {
         $stmt = $this->conn->prepare("
@@ -78,9 +66,6 @@ class Categoria
         return (int) $this->conn->lastInsertId();
     }
 
-    /**
-     * Atualiza o nome da categoria.
-     */
     public function atualizar(int $id, string $nome): void
     {
         $stmt = $this->conn->prepare("
@@ -95,9 +80,6 @@ class Categoria
         ]);
     }
 
-    /**
-     * Ativa ou inativa uma categoria.
-     */
     public function setAtivo(int $id, bool $ativo): void
     {
         $stmt = $this->conn->prepare("
@@ -112,9 +94,6 @@ class Categoria
         ]);
     }
 
-    /**
-     * Exclui uma categoria.
-     */
     public function excluir(int $id): void
     {
         $stmt = $this->conn->prepare("
