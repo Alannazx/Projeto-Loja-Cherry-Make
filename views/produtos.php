@@ -46,788 +46,16 @@ function precoProduto(array $produto): float
 
 <meta charset="utf-8">
 
-<link rel="icon" href="/lojacosmeticos_alalet/public/assets/img/cherry.png">
+<link rel="icon" href="/public/assets/img/cherry.png">
 
 <title>Produtos | Cherry Make</title>
 
-<style>
-
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Poppins:wght@300;400;500;600;700&display=swap');
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-:root{
-    --rosa-claro:#fff0f5;
-    --rosa:#f8b6ca;
-    --rosa-forte:#d51f4d;
-    --vinho:#8f0d2d;
-    --vermelho:#c9153e;
-    --branco:#fff;
-    --texto:#4c1c29;
-    --muted:#9b6978;
-    --verde:#dff7e5;
-    --sombra:0 12px 35px rgba(143,13,45,.10);
-}
-
-body{
-    min-height:100vh;
-    font-family:"Poppins",Arial,sans-serif;
-    color:var(--texto);
-
-    background:
-        radial-gradient(circle at 5% 8%, #d51f4d 0 5px, transparent 6px),
-        radial-gradient(circle at 12% 17%, #f8b6ca 0 7px, transparent 8px),
-        radial-gradient(circle at 92% 12%, #d51f4d 0 5px, transparent 6px),
-        radial-gradient(circle at 84% 88%, #f8b6ca 0 6px, transparent 7px),
-        linear-gradient(135deg,#fff7fa 0%,#ffe3ec 50%,#fff7fa 100%);
-
-    padding:20px;
-}
-
-
-/* HEADER */
-
-.header{
-    width:100%;
-    margin-bottom:20px;
-}
-
-.header-inner{
-    max-width:1500px;
-    min-height:105px;
-    margin:auto;
-
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-
-    background:rgba(255,255,255,.92);
-    border:1px solid #fff;
-
-    padding:18px 28px;
-
-    border-radius:25px;
-
-    box-shadow:var(--sombra);
-}
-
-.logo{
-    display:flex;
-    align-items:center;
-    gap:18px;
-}
-
-.back-button{
-    width:44px;
-    height:44px;
-    min-width:44px;
-
-    border-radius:50%;
-
-    background:#fff0f4;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    color:var(--vinho);
-
-    font-size:20px;
-
-    text-decoration:none;
-
-    margin-right:2px;
-
-    transition:.2s;
-
-    border:1px solid rgba(242,183,199,.6);
-}
-
-.back-button:hover{
-    background:var(--vinho);
-    color:#fff;
-    transform:translateX(-3px);
-}
-
-
-/* Espaço para a logo/cerejas */
-
-.logo-photo{
-    width:62px;
-    height:62px;
-
-    border-radius:50%;
-
-    border:2px dashed var(--rosa-forte);
-
-    background:#fff7fa;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    overflow:hidden;
-
-    flex-shrink:0;
-
-    color:var(--rosa-forte);
-
-    font-size:9px;
-
-    font-weight:600;
-
-    text-align:center;
-
-    cursor:pointer;
-
-    position:relative;
-}
-
-.logo-photo:hover{
-    background:#fff0f5;
-}
-
-.logo-photo img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-}
-
-.logo h1{
-    font-family:"Bodoni Moda",serif;
-
-    font-size:34px;
-
-    color:var(--vinho);
-}
-
-.badge{
-    background:#ffe0e9;
-
-    color:var(--vinho);
-
-    padding:10px 17px;
-
-    border-radius:13px;
-
-    font-weight:600;
-}
-
-.user{
-    display:flex;
-    align-items:center;
-    gap:15px;
-
-    color:var(--muted);
-}
-
-.user strong{
-    color:var(--vinho);
-}
-
-.btn{
-    text-decoration:none;
-
-    display:inline-flex;
-
-    justify-content:center;
-    align-items:center;
-
-    border:0;
-
-    padding:10px 16px;
-
-    border-radius:12px;
-
-    font-family:"Poppins",Arial,sans-serif;
-
-    font-weight:600;
-
-    font-size:12px;
-
-    cursor:pointer;
-
-    transition:.2s ease;
-
-    background:#f7b3c8;
-
-    color:var(--vinho);
-
-    white-space:nowrap;
-}
-
-.btn:hover{
-    transform:translateY(-2px);
-
-    box-shadow:0 6px 15px rgba(213,31,77,.14);
-}
-
-.btn-danger{
-    background:#e93458;
-    color:white;
-}
-
-.btn-inativo{
-    background:#ffd7e2;
-    color:var(--vinho);
-}
-
-.btn-success{
-    background:#d9f5df;
-    color:#23753a;
-}
-
-.btn-ghost{
-    background:#ffe1e9;
-    color:var(--vinho);
-}
-
-
-/* LAYOUT */
-
-.grid{
-    max-width:1500px;
-
-    margin:auto;
-
-    display:grid;
-
-    grid-template-columns:360px minmax(0,1fr);
-
-    gap:20px;
-
-    align-items:start;
-}
-
-.card{
-    background:rgba(255,255,255,.94);
-
-    border:1px solid #fff;
-
-    border-radius:25px;
-
-    padding:25px;
-
-    box-shadow:var(--sombra);
-}
-
-.card h2{
-    font-family:"Bodoni Moda",serif;
-
-    color:var(--vinho);
-
-    font-size:29px;
-
-    margin-bottom:22px;
-}
-
-
-/* FORMULÁRIO */
-
-.form-group{
-    display:flex;
-
-    flex-direction:column;
-
-    margin-bottom:16px;
-}
-
-.form-group label{
-    margin-bottom:7px;
-
-    font-size:12px;
-
-    font-weight:600;
-
-    color:var(--vinho);
-}
-
-.input{
-    width:100%;
-
-    padding:12px 14px;
-
-    border:1.5px solid #f4b0c4;
-
-    border-radius:14px;
-
-    background:#fffafd;
-
-    color:var(--texto);
-
-    font-family:"Poppins",Arial,sans-serif;
-
-    font-size:13px;
-
-    outline:none;
-
-    transition:.2s;
-}
-
-.input:focus{
-    border-color:var(--rosa-forte);
-
-    box-shadow:0 0 0 3px rgba(213,31,77,.08);
-}
-
-textarea.input{
-    resize:none;
-}
-
-.muted{
-    margin-top:6px;
-
-    font-size:10px;
-
-    color:var(--muted);
-}
-
-.actions{
-    display:flex;
-
-    gap:10px;
-
-    margin-top:20px;
-}
-
-.actions .btn{
-    flex:1;
-}
-
-
-/* ÁREA DE PRODUTOS */
-
-.products-card{
-    min-width:0;
-}
-
-.products-top{
-    display:flex;
-
-    align-items:center;
-
-    justify-content:space-between;
-
-    gap:15px;
-
-    margin-bottom:20px;
-
-    flex-wrap:wrap;
-}
-
-.products-top h2{
-    margin-bottom:0;
-}
-
-.catalog-tools{
-    display:flex;
-
-    gap:10px;
-
-    align-items:center;
-}
-
-.search-box{
-    width:220px;
-
-    padding:11px 14px;
-
-    border:1.5px solid #f4b0c4;
-
-    border-radius:13px;
-
-    outline:none;
-
-    font-family:"Poppins",Arial,sans-serif;
-
-    background:#fffafd;
-}
-
-.summary{
-    display:flex;
-
-    gap:10px;
-
-    margin-bottom:20px;
-}
-
-.summary-item{
-    flex:1;
-
-    background:#fff1f5;
-
-    border:1px solid #f8d2de;
-
-    border-radius:16px;
-
-    padding:13px 16px;
-}
-
-.summary-item small{
-    display:block;
-
-    color:var(--muted);
-
-    font-size:10px;
-}
-
-.summary-item strong{
-    display:block;
-
-    color:var(--vinho);
-
-    font-size:22px;
-}
-
-
-/* CARDS DE PRODUTO */
-
-.product-grid{
-    display:grid;
-
-    grid-template-columns:repeat(3,minmax(0,1fr));
-
-    gap:15px;
-}
-
-.product-item{
-    border:1px solid #f5d5df;
-
-    border-radius:20px;
-
-    background:#fff;
-
-    overflow:hidden;
-
-    transition:.2s ease;
-
-    min-width:0;
-}
-
-.product-item:hover{
-    transform:translateY(-3px);
-
-    box-shadow:0 10px 25px rgba(143,13,45,.10);
-}
-
-.product-main{
-    padding:14px;
-}
-
-.product-head{
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:flex-start;
-
-    gap:10px;
-}
-
-.product-image{
-    width:90px;
-    height:90px;
-
-    object-fit:cover;
-
-    border-radius:18px;
-
-    background:#fff2f6;
-
-    border:1px solid #f8d5df;
-}
-
-.product-info{
-    flex:1;
-
-    min-width:0;
-}
-
-.product-id{
-    color:var(--rosa-forte);
-
-    font-size:11px;
-
-    font-weight:700;
-}
-
-.product-name{
-    color:#35151f;
-
-    font-size:14px;
-
-    font-weight:700;
-
-    margin-top:3px;
-
-    line-height:1.25;
-}
-
-.product-brand{
-    color:var(--muted);
-
-    font-size:11px;
-
-    margin-top:4px;
-}
-
-.category-tag{
-    display:inline-block;
-
-    margin-top:9px;
-
-    padding:5px 8px;
-
-    border-radius:9px;
-
-    background:#ffe5ed;
-
-    color:var(--vinho);
-
-    font-size:9px;
-
-    font-weight:600;
-}
-
-
-/* SKU */
-
-.sku-tag{
-    display:inline-flex;
-
-    align-items:center;
-
-    gap:4px;
-
-    margin-top:7px;
-
-    padding:5px 8px;
-
-    border-radius:9px;
-
-    background:#f9edf2;
-
-    color:var(--vinho);
-
-    font-size:9px;
-
-    font-weight:600;
-
-    border:1px solid #f4d5df;
-}
-
-.sku-tag strong{
-    font-weight:700;
-}
-
-
-/* INFORMAÇÕES DO PRODUTO */
-
-.product-meta{
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    margin-top:13px;
-
-    padding-top:12px;
-
-    border-top:1px dashed #f2ccd8;
-
-    gap:8px;
-
-    flex-wrap:wrap;
-}
-
-.stock-label{
-    font-size:10px;
-
-    color:var(--muted);
-}
-
-.estoque-input{
-    font-size:14px;
-
-    font-weight:600;
-}
-
-.stock-value{
-    display:inline-flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    min-width:42px;
-
-    padding:6px 9px;
-
-    margin-left:4px;
-
-    border-radius:10px;
-
-    background:#fff0e7;
-
-    color:var(--vinho);
-
-    font-weight:700;
-
-    font-size:12px;
-}
-
-.price-value{
-    display:inline-flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    padding:6px 9px;
-
-    margin-left:4px;
-
-    border-radius:10px;
-
-    background:#fff0e7;
-
-    color:var(--vinho);
-
-    font-weight:700;
-
-    font-size:12px;
-}
-
-.tag{
-    padding:6px 9px;
-
-    border-radius:10px;
-
-    font-size:10px;
-
-    font-weight:700;
-}
-
-.ok{
-    background:#dff7e5;
-
-    color:#23753a;
-}
-
-.off{
-    background:#ffe0e0;
-
-    color:#a52b2b;
-}
-
-.acoes{
-    display:flex;
-
-    gap:6px;
-
-    padding:11px 14px;
-
-    border-top:1px solid #f5d5df;
-}
-
-.acoes .btn{
-    flex:1;
-
-    min-width:0;
-
-    padding:8px 5px;
-
-    font-size:10px;
-}
-
-
-/* RESPONSIVO */
-
-@media(max-width:1250px){
-
-    .product-grid{
-        grid-template-columns:repeat(2,minmax(0,1fr));
-    }
-
-}
-
-@media(max-width:1050px){
-
-    .grid{
-        grid-template-columns:1fr;
-    }
-
-    .product-grid{
-        grid-template-columns:repeat(3,minmax(0,1fr));
-    }
-
-}
-
-@media(max-width:800px){
-
-    body{
-        padding:12px;
-    }
-
-    .header-inner{
-        flex-direction:column;
-
-        gap:15px;
-
-        text-align:center;
-    }
-
-    .logo{
-        flex-wrap:wrap;
-
-        justify-content:center;
-    }
-
-    .user{
-        justify-content:center;
-    }
-
-    .product-grid{
-        grid-template-columns:repeat(2,minmax(0,1fr));
-    }
-
-    .catalog-tools{
-        width:100%;
-    }
-
-    .search-box{
-        width:100%;
-    }
-
-}
-
-@media(max-width:560px){
-
-    .card{
-        padding:18px;
-    }
-
-    .product-grid{
-        grid-template-columns:1fr;
-    }
-
-    .summary{
-        flex-direction:column;
-    }
-
-}
-
-</style>
+<link rel="stylesheet" href="public/assets/css/cherry.css">
 
 </head>
 
 
-<body>
+<body class="pg-produtos">
 
 
 <div class="header">
@@ -892,9 +120,6 @@ textarea.input{
 <div class="grid">
 
 
-    <!-- ========================= -->
-    <!-- FORMULÁRIO -->
-    <!-- ========================= -->
 
     <div class="card">
 
@@ -922,7 +147,6 @@ textarea.input{
             >
 
 
-            <!-- CATEGORIA -->
 
             <div class="form-group">
 
@@ -965,7 +189,6 @@ textarea.input{
 
 
 
-            <!-- NOME -->
 
             <div class="form-group">
 
@@ -989,7 +212,6 @@ textarea.input{
 
 
 
-            <!-- MARCA -->
 
             <div class="form-group">
 
@@ -1013,7 +235,6 @@ textarea.input{
 
 
 
-            <!-- DESCRIÇÃO -->
 
             <div class="form-group">
 
@@ -1035,7 +256,6 @@ textarea.input{
 
 
 
-            <!-- IMAGEM -->
 
             <div class="form-group">
 
@@ -1060,7 +280,6 @@ textarea.input{
 
 
 
-            <!-- ESTOQUE -->
 
             <div class="form-group">
 
@@ -1087,7 +306,6 @@ textarea.input{
 
 
 
-            <!-- PREÇO -->
 
             <div class="form-group">
 
@@ -1126,8 +344,6 @@ textarea.input{
 
 
 
-            <!-- BOTÕES -->
-
             <div class="actions">
 
                 <button
@@ -1153,10 +369,6 @@ textarea.input{
     </div>
 
 
-
-    <!-- ========================= -->
-    <!-- LISTA DE PRODUTOS -->
-    <!-- ========================= -->
 
     <div class="card products-card">
 
@@ -1193,7 +405,6 @@ textarea.input{
 
 
 
-        <!-- RESUMO -->
 
         <div class="summary">
 
@@ -1243,8 +454,6 @@ textarea.input{
 
 
 
-        <!-- PRODUTOS -->
-
         <div class="product-grid">
 
 
@@ -1278,7 +487,6 @@ textarea.input{
                         <div class="product-head">
 
 
-                            <!-- IMAGEM -->
 
                             <img
                                 class="product-image"
@@ -1290,7 +498,6 @@ textarea.input{
                             <div class="product-info">
 
 
-                                <!-- ID -->
 
                                 <div class="product-id">
 
@@ -1300,7 +507,6 @@ textarea.input{
 
 
 
-                                <!-- NOME -->
 
                                 <div class="product-name">
 
@@ -1310,7 +516,6 @@ textarea.input{
 
 
 
-                                <!-- MARCA -->
 
                                 <div class="product-brand">
 
@@ -1320,7 +525,6 @@ textarea.input{
 
 
 
-                                <!-- SKU -->
 
                                 <?php if (!empty($p['sku'])): ?>
 
@@ -1338,7 +542,6 @@ textarea.input{
 
 
 
-                                <!-- CATEGORIA -->
 
                                 <span class="category-tag">
 
@@ -1353,8 +556,6 @@ textarea.input{
                         </div>
 
 
-
-                        <!-- ESTOQUE / PREÇO / STATUS -->
 
                         <div class="product-meta">
 
@@ -1423,8 +624,6 @@ textarea.input{
                     </div>
 
 
-
-                    <!-- AÇÕES -->
 
                     <div class="acoes">
 
