@@ -1,51 +1,13 @@
 <?php
 
-$nome = $_SESSION['nome'] ?? 'Usuário';
-$perfil = $_SESSION['perfil'] ?? 'vendedor';
-
-$vendas = $vendas ?? [];
-$produtos = $produtos ?? [];
+$nome      = $_SESSION['nome'] ?? 'Usuário';
+$perfil    = $_SESSION['perfil'] ?? 'vendedor';
+$produtos  = $produtos ?? [];
 $vendedores = $vendedores ?? [];
-
-/*
- * O controller envia todas as vendas.
- * Cada venda deve possuir:
- *
- * id
- * data
- * quantidade
- * created_at
- * produto_id
- * produto_nome
- * vendedor_id
- * vendedor_nome
- */
-
-// Todas as vendas
-$vendasTodosMeses = $vendas;
-
-/*
- * Ordena da venda mais recente para a mais antiga.
- */
-usort($vendasTodosMeses, function ($a, $b) {
-
-    $dataA = ($a['data'] ?? '') . ' ' . ($a['created_at'] ?? '');
-    $dataB = ($b['data'] ?? '') . ' ' . ($b['created_at'] ?? '');
-
-    return strcmp($dataB, $dataA);
-});
-
-/*
- * Soma todas as vendas.
- */
-$totalVendas = (int)($totalVendas ?? array_sum(
-    array_map(function ($venda) {
-        return (int)($venda['quantidade'] ?? 0);
-    }, $vendasTodosMeses)
-));
-
+$variacoes = $variacoes ?? [];
+$vendas    = $vendas ?? [];
+$flash     = $flash ?? null;
 ?>
-
 <!doctype html>
 <html lang="pt-br">
 
@@ -57,7 +19,7 @@ $totalVendas = (int)($totalVendas ?? array_sum(
 
     <link
         rel="icon"
-        href="/lojacosmeticos_alalet/public/assets/img/cherry.png"
+        href="public/assets/img/cherry.png"
     >
 
     <title>Vendas | Cherry Make</title>
@@ -75,764 +37,18 @@ $totalVendas = (int)($totalVendas ?? array_sum(
         rel="stylesheet"
     >
 
+    <link rel="stylesheet" href="public/assets/css/cherry.css">
+
     <style>
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --vinho: #8B001F;
-            --vinho-escuro: #690016;
-            --rosa: #FFC1D6;
-            --rosa-medio: #F58AAA;
-            --rosa-claro: #FFF5F8;
-            --branco: #FFFFFF;
-            --texto: #5B1B2A;
-            --muted: #806F75;
-            --borda: #F4CBD7;
-        }
-
-        body {
-            min-height: 100vh;
-            padding: 28px;
-
-            font-family: "Poppins", Arial, sans-serif;
-
-            color: var(--texto);
-
-            background:
-                radial-gradient(
-                    circle at 3% 8%,
-                    var(--rosa) 0 6px,
-                    transparent 7px
-                ),
-                radial-gradient(
-                    circle at 97% 20%,
-                    var(--vinho) 0 6px,
-                    transparent 7px
-                ),
-                radial-gradient(
-                    circle at 4% 85%,
-                    var(--vinho) 0 5px,
-                    transparent 6px
-                ),
-                radial-gradient(
-                    circle at 96% 90%,
-                    var(--rosa) 0 7px,
-                    transparent 8px
-                ),
-                linear-gradient(
-                    135deg,
-                    #FFF9FB,
-                    #FFDCE7
-                );
-        }
-
-        .container {
-            width: 100%;
-            max-width: 1250px;
-
-            margin: auto;
-
-            overflow: hidden;
-
-            background: var(--branco);
-
-            border-radius: 30px;
-
-            box-shadow:
-                0 20px 50px rgba(139, 0, 31, .14);
-        }
-
-        .topbar {
-            min-height: 105px;
-
-            padding: 22px 40px;
-
-            display: flex;
-
-            justify-content: space-between;
-
-            align-items: center;
-
-            gap: 20px;
-
-            color: #fff;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    var(--vinho),
-                    var(--vinho-escuro)
-                );
-        }
-
-
-        .back-button{
-            width:44px;
-            height:44px;
-            min-width:44px;
-            border-radius:50%;
-            background:#fff0f4;
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            color:var(--vinho);
-            font-size:20px;
-            text-decoration:none;
-            margin-right:2px;
-            transition:.2s;
-            border:1px solid rgba(242,183,199,.6);
-        }
-
-        .back-button:hover{
-            background:var(--vinho);
-            color:#fff;
-            transform:translateX(-3px);
-        }
-
-        .brand {
-            display: flex;
-
-            align-items: center;
-
-            gap: 15px;
-        }
-
-        .brand-logo {
-            width: 58px;
-            height: 58px;
-
-            border-radius: 50%;
-
-            overflow: hidden;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            background:
-                rgba(255, 193, 214, .15);
-
-            border:
-                1px solid rgba(255, 255, 255, .25);
-        }
-
-        .brand-logo img {
-            width: 140%;
-            height: 140%;
-
-            object-fit: contain;
-
-            padding: 5px;
-        }
-
-        .brand h1 {
-            font-family:
-                "Bodoni Moda",
-                Georgia,
-                serif;
-
-            font-size: 31px;
-
-            line-height: 1;
-        }
-
-        .brand small {
-            display: block;
-
-            margin-top: 5px;
-
-            color: var(--rosa);
-
-            font-size: 9px;
-
-            letter-spacing: 3px;
-
-            text-transform: uppercase;
-        }
-
-        .pill {
-            padding: 11px 17px;
-
-            border-radius: 25px;
-
-            background:
-                rgba(255, 255, 255, .12);
-
-            border:
-                1px solid rgba(255, 255, 255, .13);
-
-            font-size: 11px;
-
-            white-space: nowrap;
-        }
-
-        .pill a {
-            color: var(--rosa);
-
-            text-decoration: none;
-
-            font-weight: 700;
-
-            margin-left: 6px;
-        }
-
-        .content {
-            padding: 42px 52px 52px;
-
-            background: #FFF9FB;
-        }
-
-        .welcome {
-            display: flex;
-
-            justify-content: space-between;
-
-            align-items: center;
-
-            gap: 30px;
-
-            margin-bottom: 30px;
-        }
-
-        .welcome h2 {
-            font-family:
-                "Bodoni Moda",
-                Georgia,
-                serif;
-
-            font-size: 43px;
-
-            line-height: 1.1;
-
-            color: var(--vinho);
-        }
-
-        .welcome h2 span {
-            color: var(--rosa-medio);
-        }
-
-        .welcome p {
-            margin-top: 7px;
-
-            color: var(--muted);
-
-            font-size: 13px;
-        }
-
-        .decoracao {
-            width: 547px;
-
-            margin-top: 14px;
-
-            border-top:
-                3px dotted var(--rosa-medio);
-
-            position: relative;
-        }
-
-        .decoracao:after {
-            content: "♡";
-
-            position: absolute;
-
-            right: -14px;
-
-            top: -18px;
-
-            color: var(--rosa-medio);
-
-            font-size: 25px;
-        }
-
-        .logo-destaque {
-            width: 100px;
-            height: 100px;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-        }
-
-        .logo-destaque img {
-            width: 110px;
-            height: 110px;
-
-            object-fit: contain;
-        }
-
-        .resumo {
-            display: grid;
-
-            grid-template-columns: 1fr;
-
-            gap: 18px;
-
-            margin-bottom: 22px;
-        }
-
-        .resumo-card {
-            min-height: 125px;
-
-            padding: 24px 28px;
-
-            border-radius: 20px;
-
-            display: flex;
-
-            flex-direction: column;
-
-            justify-content: center;
-
-            position: relative;
-
-            overflow: hidden;
-        }
-
-        .resumo-card:first-child {
-            color: #fff;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    var(--vinho),
-                    var(--vinho-escuro)
-                );
-        }
-
-        .resumo-card:after {
-            content: "♡";
-
-            position: absolute;
-
-            right: 25px;
-
-            bottom: -8px;
-
-            font-size: 62px;
-
-            color:
-                rgba(255, 255, 255, .45);
-        }
-
-        .resumo-label {
-            font-size: 12px;
-
-            font-weight: 500;
-        }
-
-        .resumo-value {
-            margin-top: 4px;
-
-            font-family:
-                "Bodoni Moda",
-                Georgia,
-                serif;
-
-            font-size: 40px;
-
-            font-weight: 600;
-        }
-
-        .resumo-sub {
-            font-size: 11px;
-
-            opacity: .8;
-        }
-
-        .box {
-            background: #fff;
-
-            border:
-                1px solid var(--borda);
-
-            border-radius: 20px;
-
-            padding: 25px;
-
-            margin-top: 18px;
-        }
-
-        .box-title {
-            display: flex;
-
-            align-items: center;
-
-            gap: 10px;
-
-            margin-bottom: 20px;
-
-            color: var(--vinho);
-
-            font-family:
-                "Bodoni Moda",
-                Georgia,
-                serif;
-
-            font-size: 23px;
-
-            font-weight: 600;
-        }
-
-        .box-title span {
-            font-family:
-                "Poppins",
-                Arial,
-                sans-serif;
-
-            color: var(--rosa-medio);
-
-            font-size: 21px;
-        }
-
-        /*
-         * FORMULÁRIO
-         */
-        .form {
-            display: grid;
-
-            grid-template-columns:
-                1fr 1fr 150px 120px auto;
-
-            gap: 15px;
-
-            align-items: end;
-        }
-
-        .field label {
-            display: block;
-
-            margin-bottom: 7px;
-
-            color: var(--texto);
-
-            font-size: 11px;
-
-            font-weight: 600;
-        }
-
-        .field input,
-        .field select {
-            width: 100%;
-
-            height: 45px;
-
-            padding: 0 13px;
-
-            border:
-                1px solid var(--borda);
-
-            border-radius: 11px;
-
-            outline: none;
-
-            color: var(--texto);
-
-            background: #fff;
-
-            font-family:
-                "Poppins",
-                Arial,
-                sans-serif;
-        }
-
-        .field select {
-            cursor: pointer;
-        }
-
-        .field input:focus,
-        .field select:focus {
-            border-color: var(--rosa-medio);
-
-            box-shadow:
-                0 0 0 3px
-                rgba(255, 193, 214, .25);
-        }
-
-        .btn {
-            height: 45px;
-
-            padding: 0 22px;
-
-            border: 0;
-
-            border-radius: 11px;
-
-            font-family:
-                "Poppins",
-                Arial,
-                sans-serif;
-
-            font-weight: 600;
-
-            cursor: pointer;
-
-            transition: .2s;
-        }
-
-        .btn-add {
-            color: #fff;
-
-            background: var(--vinho);
-
-            box-shadow:
-                0 8px 18px
-                rgba(139, 0, 31, .16);
-        }
-
-        .btn-add:hover {
-            transform: translateY(-1px);
-
-            background:
-                var(--vinho-escuro);
-        }
-
-        .btn-clear {
-            margin-top: 15px;
-
-            color: var(--vinho);
-
-            background: #fff;
-
-            border:
-                1px solid var(--rosa-medio);
-        }
-
-        .btn-clear:hover {
-            background:
-                var(--rosa-claro);
-        }
-
-        /*
-         * TABELA
-         */
-        .table-wrap {
-            overflow: auto;
-
-            border:
-                1px solid #F5DCE4;
-
-            border-radius: 14px;
-        }
-
-        table {
-            width: 100%;
-
-            border-collapse: collapse;
-
-            min-width: 850px;
-        }
-
-        th,
-        td {
-            padding: 15px 17px;
-
-            border-bottom:
-                1px solid #F7E8ED;
-
-            text-align: left;
-
-            font-size: 12px;
-        }
-
-        th {
-            color: var(--vinho);
-
-            background: #FFF7F9;
-
-            font-size: 10px;
-
-            text-transform: uppercase;
-
-            letter-spacing: .5px;
-        }
-
-        tr:last-child td {
-            border-bottom: 0;
-        }
-
-        .qtd {
-            color: var(--vinho);
-
-            font-weight: 800;
-        }
-
-        .horario {
-            color: var(--muted);
-
-            font-size: 11px;
-
-            white-space: nowrap;
-        }
-
-        .produto {
-            font-weight: 600;
-
-            color: var(--texto);
-        }
-
-        .vendedor {
-            color: var(--texto);
-        }
-
-        .delete {
-            min-width: 82px;
-            height: 32px;
-            padding: 0 14px;
-
-            border: 0;
-            border-radius: 18px;
-
-            background: #8B001F;
-            color: #FFFFFF;
-
-            cursor: pointer;
-
-            font-family:
-                "Poppins",
-                Arial,
-                sans-serif;
-
-            font-size: 10px;
-            font-weight: 600;
-
-            transition: .2s;
-        }
-
-        .delete:hover {
-            background: #690016;
-
-            transform: translateY(-1px);
-
-            box-shadow:
-                0 5px 12px
-                rgba(139, 0, 31, .18);
-        }
-
-        .empty {
-            padding: 28px;
-
-            text-align: center;
-
-            color: var(--muted);
-
-            font-size: 12px;
-        }
-
-        .footer {
-            margin-top: 25px;
-
-            text-align: center;
-
-            color: var(--rosa-medio);
-
-            font-family:
-                "Bodoni Moda",
-                Georgia,
-                serif;
-
-            font-style: italic;
-
-            font-size: 16px;
-        }
-
-        @media (max-width: 1100px) {
-
-            .form {
-                grid-template-columns:
-                    1fr 1fr;
-            }
-
-            .btn-add,
-            .btn-clear {
-                width: 100%;
-            }
-        }
-
-        @media (max-width: 900px) {
-
-            body {
-                padding: 14px;
-            }
-
-            .content {
-                padding: 30px 25px;
-            }
-
-            .topbar {
-                padding: 20px 25px;
-            }
-
-            .form {
-                grid-template-columns:
-                    1fr 1fr;
-            }
-
-            .btn-add {
-                width: 100%;
-            }
-        }
-
-        @media (max-width: 650px) {
-
-            .topbar {
-                flex-direction: column;
-
-                align-items: flex-start;
-            }
-
-            .pill {
-                width: 100%;
-
-                text-align: center;
-
-                white-space: normal;
-            }
-
-            .welcome {
-                flex-direction: column;
-
-                align-items: flex-start;
-            }
-
-            .welcome h2 {
-                font-size: 35px;
-            }
-
-            .logo-destaque {
-                align-self: center;
-            }
-
-            .decoracao {
-                width: 100%;
-            }
-
-            .resumo {
-                grid-template-columns: 1fr;
-            }
-
-            .form {
-                grid-template-columns: 1fr;
-            }
-
-            .content {
-                padding: 25px 17px 35px;
-            }
-        }
-
+        .pg-vendas .pdv-cliente { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
+        .pg-vendas .pdv-cliente .pdv-input { width: 100%; box-sizing: border-box; }
+        .pg-vendas .select-produto, .pg-vendas .select-variacao { width: 100%; min-width: 170px; }
+        .pg-vendas .btn-mais { margin-top: 14px; }
     </style>
 
 </head>
 
-<body>
+<body class="pg-vendas">
 
 <div class="container">
 
@@ -845,491 +61,248 @@ $totalVendas = (int)($totalVendas ?? array_sum(
             </a>
 
             <div class="brand-logo">
-
-                <img
-                    src="/lojacosmeticos_alalet/public/assets/img/cherry2.png"
-                    alt="Cherry Make"
-                >
-
+                <img src="public/assets/img/cherry2.png" alt="Cherry Make">
             </div>
 
             <div>
-
                 <h1>Cherry Make</h1>
-
-                <small>
-                    Maquiagem que realça você
-                </small>
-
+                <small>Terminal de Caixa (PDV)</small>
             </div>
 
         </div>
 
         <div class="pill">
-
-            Logado como
-
-            <strong>
-                <?php echo htmlspecialchars($nome); ?>
-            </strong>
-
-            (<?php echo htmlspecialchars($perfil); ?>)
-
-            •
-
-            <a
-                href="/lojacosmeticos_alalet/index.php?controller=auth&action=logout"
-            >
-                Sair
-            </a>
-
+            Logado como <strong><?= htmlspecialchars($nome) ?></strong>
+            (<?= htmlspecialchars($perfil) ?>)
+            &bull; <a href="index.php?controller=auth&amp;action=logout">Sair</a>
         </div>
 
     </header>
-
 
     <main class="content">
 
         <section class="welcome">
 
             <div>
-
-                <div class="welcome h2">
-
-                    <h2>
-
-                        Olá,
-
-                        <span>
-                            <?php echo htmlspecialchars($nome); ?>!
-                        </span>
-
-                    </h2>
-
-                </div>
-
-                <p>
-                    Registre suas vendas abaixo.
-                </p>
-
+                <h2>Caixa <span>PDV</span></h2>
+                <p>Atendimento de balcão e fechamento de venda.</p>
                 <div class="decoracao"></div>
-
             </div>
-
 
             <div class="logo-destaque">
-
-                <img
-                    src="/lojacosmeticos_alalet/public/assets/img/cherrysemfundo.png"
-                    alt="Cherry Make"
-                >
-
+                <img src="public/assets/img/cherrysemfundo.png" alt="Cherry Make">
             </div>
 
         </section>
 
+        <nav class="pdv-links">
+            <a class="btn btn-secundario" href="index.php?controller=notafiscal&amp;action=index">Notas fiscais</a>
+            <a class="btn btn-secundario" href="index.php?controller=auth&amp;action=dashboard">Voltar ao dashboard</a>
+        </nav>
 
-        <section class="resumo">
+        <?php if (!empty($flash)): ?>
+            <div class="pdv-alerta <?= ($flash['tipo'] ?? '') === 'success' ? 'pdv-alerta-sucesso' : 'pdv-alerta-erro' ?>">
+                <?= htmlspecialchars($flash['texto'] ?? '') ?>
+            </div>
+        <?php endif; ?>
 
-            <div class="resumo-card">
 
-                <div class="resumo-label">
-                    Vendas Totais
-                </div>
 
-                <div class="resumo-value">
-                    <?php echo $totalVendas; ?>
-                </div>
+        <form method="POST" action="index.php?controller=venda&amp;action=salvar" id="form-caixa">
 
-                <div class="resumo-sub">
-                    vendas registradas
-                </div>
+            <div class="pdv-grid">
+
+                
+
+                <section class="box">
+
+                    <div class="box-title">
+                        <span>🍒</span>
+                        1. Identificação &amp; Itens
+                    </div>
+
+                    <div class="field">
+                        <label for="cliente_cpf">CPF do cliente comprador</label>
+                        <div class="pdv-busca">
+                            <input class="pdv-input" type="text" id="cliente_cpf" name="cliente_cpf"
+                                   placeholder="Somente números" maxlength="14" inputmode="numeric" required>
+                            <button type="button" class="btn btn-clear-inline" id="btn-buscar-cpf">Buscar</button>
+                        </div>
+                        <small id="msg-busca-cpf" class="pdv-msg"></small>
+                    </div>
+
+                    <div class="pdv-cliente">
+                        <div class="field">
+                            <label for="cliente_nome">Nome do cliente comprador</label>
+                            <input class="pdv-input" type="text" id="cliente_nome" name="cliente_nome"
+                                   placeholder="Nome completo" maxlength="100" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="vendedor_id">Vendedor</label>
+                            <select id="vendedor_id" name="vendedor_id" required>
+                                <option value="">-- Selecione o vendedor --</option>
+                                <?php foreach ($vendedores as $vend): ?>
+                                    <option value="<?= (int) $vend['id'] ?>"><?= htmlspecialchars($vend['nome']) ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                    </div>
+
+                    <h3 class="pdv-subtitulo">Passagem de produtos</h3>
+
+                    <div class="table-wrap">
+                        <table class="pdv-table" id="tabela-itens">
+                            <thead>
+                                <tr>
+                                    <th>Produto</th>
+                                    <th>Variação (SKU)</th>
+                                    <th class="pdv-c" style="width:95px;">Estoque</th>
+                                    <th style="width:100px;">Qtd</th>
+                                    <th style="width:120px;">Preço (R$)</th>
+                                    <th style="width:130px;">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php for ($linha = 0; $linha < 5; $linha++): ?>
+                                <tr>
+                                    <td>
+                                        <select class="select-produto">
+                                            <option value="">-- Nenhum item --</option>
+                                            <?php foreach ($produtos as $p): ?>
+                                                <option value="<?= (int) $p['id'] ?>"><?= htmlspecialchars($p['nome']) ?></option>
+                                            <?php endforeach; ?>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="select-variacao" name="variacao_id[]">
+                                            <option value="" data-preco="0" data-estoque="0">-- Variação --</option>
+                                            <?php foreach ($variacoes as $v): ?>
+                                                <option value="<?= (int) $v['id'] ?>"
+                                                        data-produto="<?= (int) $v['produto_id'] ?>"
+                                                        data-preco="<?= number_format((float) $v['preco'], 2, '.', '') ?>"
+                                                        data-estoque="<?= (int) $v['estoque_qtd'] ?>">
+                                                    <?= htmlspecialchars($v['sku']) ?>
+                                                    <?php $rot = trim(implode(' / ', array_filter([(string) ($v['tamanho'] ?? ''), (string) ($v['cor'] ?? '')], 'strlen'))); ?>
+                                                    <?= $rot !== '' ? '(' . htmlspecialchars($rot) . ')' : '' ?>
+                                                    | Estoque: <?= (int) $v['estoque_qtd'] ?> un.
+                                                </option>
+                                            <?php endforeach; ?>
+                                        </select>
+                                    </td>
+                                    <td class="pdv-c">
+                                        <span class="badge-estoque badge-empty cell-estoque">-</span>
+                                    </td>
+                                    <td>
+                                        <input class="pdv-input pdv-qtd input-qtd" type="number" min="0" step="1"
+                                               name="quantidade[]" value="0">
+                                    </td>
+                                    <td>
+                                        <span class="cell-preco pdv-preco">—</span>
+                                    </td>
+                                    <td class="cell-subtotal pdv-destaque">R$ 0,00</td>
+                                </tr>
+                                <?php endfor; ?>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <button type="button" class="btn btn-secundario btn-mais" id="btn-mais-item">+ Adicionar mais produtos</button>
+
+                    <p class="pdv-nota">
+                        O preço vem do cadastro da variação e é calculado pelo sistema.
+                        Quantidade acima do estoque bloqueia a venda.
+                    </p>
+
+                </section>
+
+
+
+                <aside class="pdv-lateral">
+
+                    <div class="visor-caixa">
+
+                        <div class="visor-label">Total a pagar</div>
+
+                        <div class="visor-valor" id="total-geral-display">R$ 0,00</div>
+
+                        <div class="visor-info">
+                            <div>
+                                <span>Operador</span>
+                                <strong><?= htmlspecialchars($nome) ?></strong>
+                            </div>
+                            <div>
+                                <span>Unidades</span>
+                                <strong id="total-itens-count">0 un.</strong>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-add btn-finalizar" type="submit">
+                            🛒 Finalizar venda
+                        </button>
+
+                    </div>
+
+                    <div id="msg-form" class="pdv-msg-form" role="alert"></div>
+
+                </aside>
 
             </div>
 
-        </section>
+        </form>
 
 
-        <!-- REGISTRAR VENDA -->
+        
 
         <section class="box">
 
             <div class="box-title">
-
-                <span>🍒</span>
-
-                Registrar Venda
-
-            </div>
-
-
-            <form
-                class="form"
-                method="POST"
-                action="/lojacosmeticos_alalet/index.php?controller=venda&action=store"
-                id="formVenda"
-            >
-
-                <!-- VENDEDOR -->
-
-                <div class="field">
-
-                    <label for="vendedor_id">
-                        Vendedor
-                    </label>
-
-                    <select
-                        id="vendedor_id"
-                        name="vendedor_id"
-                        required
-                    >
-
-                        <option value="">
-                            Selecione o vendedor
-                        </option>
-
-                        <?php foreach ($vendedores as $vendedor): ?>
-
-                            <option
-                                value="<?php echo (int)$vendedor['id']; ?>"
-                            >
-                                <?php
-                                echo htmlspecialchars(
-                                    $vendedor['nome']
-                                );
-                                ?>
-                            </option>
-
-                        <?php endforeach; ?>
-
-                    </select>
-
-                </div>
-
-
-                <!-- PRODUTO -->
-
-                <div class="field">
-
-                    <label for="produto_id">
-                        Produto
-                    </label>
-
-                    <select
-                        id="produto_id"
-                        name="produto_id"
-                        required
-                    >
-
-                        <option value="">
-                            Selecione o produto
-                        </option>
-
-                        <?php foreach ($produtos as $produto): ?>
-
-                            <option
-                                value="<?php echo (int)$produto['id']; ?>"
-                            >
-                                <?php
-                                echo htmlspecialchars(
-                                    $produto['nome']
-                                );
-                                ?>
-                            </option>
-
-                        <?php endforeach; ?>
-
-                    </select>
-
-                </div>
-
-
-                <!-- DATA -->
-
-                <div class="field">
-
-                    <label for="data">
-                        Data da Venda
-                    </label>
-
-                    <input
-                        type="date"
-                        id="data"
-                        name="data"
-                        value="<?php echo date('Y-m-d'); ?>"
-                        required
-                    >
-
-                </div>
-
-
-                <!-- QUANTIDADE -->
-
-                <div class="field">
-
-                    <label for="quantidade">
-                        Quantidade
-                    </label>
-
-                    <input
-                        type="number"
-                        id="quantidade"
-                        name="quantidade"
-                        min="1"
-                        value="1"
-                        required
-                    >
-
-                </div>
-
-
-                <!-- LIMPAR -->
-
-                <button
-                    type="button"
-                    class="btn btn-clear"
-                    onclick="limparFormulario()"
-                >
-                    Limpar
-                </button>
-
-
-                <!-- ADICIONAR -->
-
-                <button
-                    type="submit"
-                    class="btn btn-add"
-                >
-                    +&nbsp; Adicionar Venda
-                </button>
-
-            </form>
-
-        </section>
-
-
-        <!-- REGISTROS -->
-
-        <section class="box">
-
-            <div class="box-title">
-
                 <span>▣</span>
-
-                Todos os Registros de Vendas
-
+                Histórico do caixa (vendas recentes)
             </div>
-
 
             <div class="table-wrap">
 
-                <table>
+                <table class="pdv-table">
 
                     <thead>
-
                         <tr>
-
-                            <th>
-                                Data
-                            </th>
-
-                            <th>
-                                Horário
-                            </th>
-
-                            <th>
-                                Vendedor
-                            </th>
-
-                            <th>
-                                Produto
-                            </th>
-
-                            <th>
-                                Quantidade
-                            </th>
-
-                            <th>
-                                Ação
-                            </th>
-
+                            <th>Venda</th>
+                            <th>Cliente</th>
+                            <th>Vendedor</th>
+                            <th>Data</th>
+                            <th>Valor total</th>
+                            <th>Ações de nota fiscal</th>
                         </tr>
-
                     </thead>
 
-
                     <tbody>
-
-                    <?php if (empty($vendasTodosMeses)): ?>
-
+                    <?php if (empty($vendas)): ?>
                         <tr>
-
                             <td colspan="6">
-
-                                <div class="empty">
-
-                                    ♡<br>
-
-                                    Nenhuma venda registrada ainda.
-
-                                </div>
-
+                                <div class="empty">♡<br>Nenhuma venda registrada ainda.</div>
                             </td>
-
                         </tr>
-
                     <?php else: ?>
-
-                        <?php foreach ($vendasTodosMeses as $venda): ?>
-
+                        <?php foreach ($vendas as $v): ?>
                             <tr>
-
-                                <!-- DATA -->
-
-                                <td>
-
-                                    <?php
-
-                                    echo date(
-                                        'd/m/Y',
-                                        strtotime($venda['data'])
-                                    );
-
-                                    ?>
-
-                                </td>
-
-
-                                <!-- HORÁRIO -->
-
-                                <td class="horario">
-
-                                    <?php
-
-                                    if (!empty($venda['created_at'])) {
-
-                                        echo date(
-                                            'H:i:s',
-                                            strtotime(
-                                                $venda['created_at']
-                                            )
-                                        );
-
-                                    } else {
-
-                                        echo '—';
-
-                                    }
-
-                                    ?>
-
-                                </td>
-
-
-                                <!-- VENDEDOR -->
-
-                                <td class="vendedor">
-
-                                    <?php
-
-                                    echo htmlspecialchars(
-                                        $venda['vendedor_nome']
-                                        ?? 'Não informado'
-                                    );
-
-                                    ?>
-
-                                </td>
-
-
-                                <!-- PRODUTO -->
-
-                                <td class="produto">
-
-                                    <?php
-
-                                    echo htmlspecialchars(
-                                        $venda['produto_nome']
-                                        ?? 'Não informado'
-                                    );
-
-                                    ?>
-
-                                </td>
-
-
-                                <!-- QUANTIDADE -->
-
-                                <td class="qtd">
-
-                                    <?php
-
-                                    $quantidade = (int)(
-                                        $venda['quantidade']
-                                        ?? 0
-                                    );
-
-                                    echo $quantidade;
-
-                                    ?>
-
-                                    <?php
-
-                                    echo $quantidade === 1
-                                        ? ' venda'
-                                        : ' vendas';
-
-                                    ?>
-
-                                </td>
-
-
-                                <!-- EXCLUIR -->
-
-                                <td>
-
-                                    <?php if (!empty($venda['id'])): ?>
-
-                                        <form
-                                            method="POST"
-                                            action="/lojacosmeticos_alalet/index.php?controller=venda&action=delete"
-                                            onsubmit="return confirm('Deseja excluir este registro?');"
-                                        >
-
-                                            <input
-                                                type="hidden"
-                                                name="id"
-                                                value="<?php echo (int)$venda['id']; ?>"
-                                            >
-
-                                            <button
-                                                class="delete"
-                                                type="submit"
-                                                title="Excluir esta venda"
-                                            >
-                                                Excluir
-                                            </button>
-
-                                        </form>
-
+                                <td>#<?= (int) $v['id'] ?></td>
+                                <td><?= htmlspecialchars($v['cliente_nome'] ?? 'Não informado') ?></td>
+                                <td><?= htmlspecialchars($v['vendedor_nome'] ?? 'Não informado') ?></td>
+                                <td><?= date('d/m/Y H:i', strtotime($v['data'])) ?></td>
+                                <td><strong>R$ <?= number_format((float) $v['valor_total'], 2, ',', '.') ?></strong></td>
+                                <td class="pdv-acoes">
+                                    <?php if (empty($v['nota_id'])): ?>
+                                        <a class="acao-btn" href="index.php?controller=venda&amp;action=emitirNota&amp;venda_id=<?= (int) $v['id'] ?>">Emitir NF</a>
                                     <?php else: ?>
-
-                                        <span
-                                            style="color:#D8B4C0"
-                                        >
-                                            —
-                                        </span>
-
+                                        <span class="badge-estoque badge-ok">NF nº <?= htmlspecialchars($v['nota_numero']) ?></span>
+                                        <a class="acao-btn acao-secundario" href="index.php?controller=venda&amp;action=verNota&amp;venda_id=<?= (int) $v['id'] ?>">Ver NF</a>
+                                        <a class="acao-btn" href="index.php?controller=notafiscal&amp;action=pdf&amp;venda_id=<?= (int) $v['id'] ?>">PDF</a>
                                     <?php endif; ?>
-
                                 </td>
-
                             </tr>
-
                         <?php endforeach; ?>
-
                     <?php endif; ?>
-
                     </tbody>
 
                 </table>
@@ -1340,9 +313,7 @@ $totalVendas = (int)($totalVendas ?? array_sum(
 
 
         <div class="footer">
-
             Maquiagem que realça você ♡
-
         </div>
 
     </main>
@@ -1351,57 +322,168 @@ $totalVendas = (int)($totalVendas ?? array_sum(
 
 
 <script>
+(function () {
+    const tabela = document.getElementById('tabela-itens');
+    const msgForm = document.getElementById('msg-form');
+    const visorTotal = document.getElementById('total-geral-display');
+    const visorUnidades = document.getElementById('total-itens-count');
 
-function limparFormulario() {
+    const corpo = tabela.querySelector('tbody');
+    const modelo = corpo.querySelector('tr').cloneNode(true);
+    const todasVariacoes = Array.from(modelo.querySelectorAll('.select-variacao option[data-produto]'));
 
-    const data =
-        document.getElementById('data');
+    function filtrarVariacoes(tr) {
+        const produtoId = tr.querySelector('.select-produto').value;
+        const select = tr.querySelector('.select-variacao');
+        const opcoes = todasVariacoes.filter(function (o) {
+            return o.dataset.produto === produtoId;
+        });
 
-    const quantidade =
-        document.getElementById('quantidade');
+        select.length = 1;
+        opcoes.forEach(function (o) {
+            select.appendChild(o.cloneNode(true));
+        });
+        select.options[0].textContent = produtoId && !opcoes.length ? 'Sem variação cadastrada' : '-- Variação --';
+        select.selectedIndex = opcoes.length === 1 ? 1 : 0;
+        tr.querySelector('.input-qtd').value = select.value !== '' ? 1 : 0;
+    }
 
-    const produto =
-        document.getElementById('produto_id');
+    function formatarReais(valor) {
+        return 'R$ ' + valor.toFixed(2).replace('.', ',');
+    }
 
-    const vendedor =
-        document.getElementById('vendedor_id');
+   
+    function recalcularTotais() {
+        let totalGeral = 0;
+        let totalUnidades = 0;
+        let estoqueExcedido = false;
 
+        tabela.querySelectorAll('tbody tr').forEach(function (tr) {
+            const select = tr.querySelector('.select-variacao');
+            const inputQtd = tr.querySelector('.input-qtd');
+            const cellEstoque = tr.querySelector('.cell-estoque');
+            const cellPreco = tr.querySelector('.cell-preco');
+            const cellSubtotal = tr.querySelector('.cell-subtotal');
 
-    // Limpa vendedor
-    vendedor.value = '';
+            const option = select.options[select.selectedIndex];
+            const escolhido = select.value !== '';
+            const preco = parseFloat(option.dataset.preco || '0') || 0;
+            const estoque = parseInt(option.dataset.estoque || '0', 10) || 0;
 
+            cellEstoque.textContent = escolhido ? estoque : '-';
+            cellEstoque.className = 'badge-estoque cell-estoque ' + (escolhido && estoque > 0 ? 'badge-ok' : 'badge-empty');
 
-    // Limpa produto
-    produto.value = '';
+            let qtd = parseInt(inputQtd.value, 10) || 0;
+            if (qtd < 0) qtd = 0;
 
+            const excedeu = escolhido && qtd > estoque;
+            inputQtd.classList.toggle('pdv-qtd-erro', excedeu);
+            if (excedeu) estoqueExcedido = true;
 
-    // Limpa quantidade
-    quantidade.value = '';
+            cellPreco.textContent = escolhido ? formatarReais(preco) : '—';
+            const subtotal = escolhido ? qtd * preco : 0;
+            cellSubtotal.textContent = formatarReais(subtotal);
 
+            if (escolhido && qtd > 0) {
+                totalGeral += subtotal;
+                totalUnidades += qtd;
+            }
+        });
 
-    // Coloca a data atual novamente
-    const hoje = new Date();
+        visorTotal.textContent = formatarReais(totalGeral);
+        visorUnidades.textContent = totalUnidades + ' un.';
+        return estoqueExcedido;
+    }
 
-    const ano = hoje.getFullYear();
+    corpo.addEventListener('change', function (e) {
+        const tr = e.target.closest('tr');
+        if (e.target.classList.contains('select-produto')) {
+            filtrarVariacoes(tr);
+        } else if (e.target.classList.contains('select-variacao')) {
+            const inputQtd = tr.querySelector('.input-qtd');
+            if (e.target.value === '') {
+                inputQtd.value = 0;
+            } else if ((parseInt(inputQtd.value, 10) || 0) === 0) {
+                inputQtd.value = 1;
+            }
+        }
+        recalcularTotais();
+    });
 
-    const mes = String(
-        hoje.getMonth() + 1
-    ).padStart(2, '0');
+    corpo.addEventListener('input', recalcularTotais);
 
-    const dia = String(
-        hoje.getDate()
-    ).padStart(2, '0');
+    document.getElementById('btn-mais-item').addEventListener('click', function () {
+        const nova = modelo.cloneNode(true);
+        corpo.appendChild(nova);
+        filtrarVariacoes(nova);
+        recalcularTotais();
+    });
 
-    data.value =
-        `${ano}-${mes}-${dia}`;
+    document.getElementById('form-caixa').addEventListener('submit', function (e) {
+        const estoqueExcedido = recalcularTotais();
+        const temItem = Array.from(tabela.querySelectorAll('tbody tr')).some(function (tr) {
+            const select = tr.querySelector('.select-variacao');
+            const qtd = parseInt(tr.querySelector('.input-qtd').value, 10) || 0;
+            return select.value !== '' && qtd > 0;
+        });
 
+        if (!temItem) {
+            e.preventDefault();
+            msgForm.textContent = 'Informe ao menos um item com quantidade maior que zero.';
+            return;
+        }
+        if (estoqueExcedido) {
+            e.preventDefault();
+            msgForm.textContent = 'Há quantidade acima do estoque disponível. Ajuste as linhas em vermelho.';
+            return;
+        }
+        msgForm.textContent = '';
+    });
 
-    vendedor.focus();
-}
-
+    corpo.querySelectorAll('tr').forEach(filtrarVariacoes);
+    recalcularTotais();
+})();
 </script>
 
+<script>
+(function () {
+    const input = document.getElementById('cliente_cpf');
+    const msg = document.getElementById('msg-busca-cpf');
+
+    function mostrar(texto, ok) {
+        msg.textContent = texto;
+        msg.className = 'pdv-msg ' + (ok ? 'pdv-msg-ok' : 'pdv-msg-erro');
+    }
+
+    document.getElementById('btn-buscar-cpf').addEventListener('click', async function () {
+        const cpf = input.value.replace(/\D/g, '');
+
+        if (cpf.length !== 11) {
+            mostrar('Informe um CPF com 11 dígitos.', false);
+            return;
+        }
+
+        mostrar('Buscando...', true);
+
+        try {
+            const resp = await fetch('index.php?controller=venda&action=buscarClientePorCpf&cpf=' + encodeURIComponent(cpf), {
+                credentials: 'same-origin'
+            });
+            const dados = await resp.json();
+
+            if (!dados.encontrado) {
+                mostrar(dados.mensagem || 'Cliente não encontrado.', false);
+                return;
+            }
+
+            document.getElementById('cliente_nome').value = dados.nome;
+            mostrar('Cliente encontrado: ' + dados.nome, true);
+        } catch (err) {
+            mostrar('Erro ao buscar cliente.', false);
+        }
+    });
+})();
+</script>
 
 </body>
-
 </html>
