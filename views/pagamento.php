@@ -2,6 +2,11 @@
 
 session_start();
 
+
+$baseUrl = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/');
+$baseUrl = preg_replace('#/views$#', '', $baseUrl);
+$urlProdutos = $baseUrl . '/index.php?controller=site&action=index#produtos';
+
 $nomeCliente =
     $_SESSION['cliente_nome']
     ?? $_SESSION['nome']
@@ -12,7 +17,8 @@ $emailCliente =
     ?? '';
 
 $clienteCep =
-    $cliente['cep']
+    $cepCadastrado
+    ?? $cliente['cep']
     ?? '';
 
 ?>
@@ -33,7 +39,7 @@ $clienteCep =
 
 <link
     rel="icon"
-    href="/lojacosmeticos_alalet/public/assets/img/cherry.png"
+    href="<?= $baseUrl ?>/public/assets/img/cherry.png"
 >
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,9 +51,6 @@ $clienteCep =
 
 <style>
 
-/* =========================================================
-   RESET
-========================================================= */
 
 * {
     margin: 0;
@@ -87,10 +90,6 @@ body {
     min-height: 100vh;
 }
 
-
-/* =========================================================
-   HEADER
-========================================================= */
 
 .header {
 
@@ -208,10 +207,6 @@ body {
 }
 
 
-/* =========================================================
-   CONTAINER
-========================================================= */
-
 .page {
 
     width: 94%;
@@ -221,10 +216,6 @@ body {
     margin: 24px auto 60px;
 }
 
-
-/* =========================================================
-   TÍTULO
-========================================================= */
 
 .page-title {
 
@@ -295,10 +286,6 @@ body {
 }
 
 
-/* =========================================================
-   LAYOUT
-========================================================= */
-
 .checkout {
 
     display: grid;
@@ -313,10 +300,6 @@ body {
     align-items: start;
 }
 
-
-/* =========================================================
-   CARDS
-========================================================= */
 
 .box {
 
@@ -370,10 +353,6 @@ body {
     padding: 20px;
 }
 
-
-/* =========================================================
-   CARRINHO
-========================================================= */
 
 .cart-item {
 
@@ -477,10 +456,6 @@ body {
 }
 
 
-/* =========================================================
-   PAGAMENTO
-========================================================= */
-
 .payment-content {
     padding: 24px;
 }
@@ -538,10 +513,6 @@ body {
     margin-bottom: 20px;
 }
 
-
-/* =========================================================
-   MÉTODOS
-========================================================= */
 
 .payment-methods {
 
@@ -649,10 +620,6 @@ body {
     margin-top: 15px;
 }
 
-
-/* =========================================================
-   ENDEREÇO
-========================================================= */
 
 .address {
 
@@ -788,10 +755,6 @@ body {
 }
 
 
-/* =========================================================
-   FRETE
-========================================================= */
-
 .freight {
 
     margin-top: 18px;
@@ -867,10 +830,6 @@ body {
     font-size: 9px;
 }
 
-
-/* =========================================================
-   RESUMO
-========================================================= */
 
 .summary-content {
     padding: 22px;
@@ -997,12 +956,6 @@ body {
 }
 
 
-/* =========================================================
-   =========================================================
-   CARD FLUTUANTE DE PAGAMENTO
-   =========================================================
-========================================================= */
-
 .payment-overlay {
 
     position: fixed;
@@ -1043,10 +996,6 @@ body {
     }
 }
 
-
-/* =========================================================
-   CARD FLUTUANTE
-========================================================= */
 
 .payment-modal {
 
@@ -1096,10 +1045,6 @@ body {
     }
 }
 
-
-/* =========================================================
-   CABEÇALHO DO MODAL
-========================================================= */
 
 .modal-header {
 
@@ -1199,19 +1144,11 @@ body {
 }
 
 
-/* =========================================================
-   CONTEÚDO MODAL
-========================================================= */
-
 .modal-body {
 
     padding: 25px;
 }
 
-
-/* =========================================================
-   CARTÃO
-========================================================= */
 
 .card-preview {
 
@@ -1316,10 +1253,6 @@ body {
     text-transform: uppercase;
 }
 
-
-/* =========================================================
-   CAMPOS DO CARTÃO
-========================================================= */
 
 .modal-fields {
 
@@ -1433,10 +1366,6 @@ body {
     margin-top: 12px;
 }
 
-
-/* =========================================================
-   PIX MODAL
-========================================================= */
 
 .pix-modal-content {
     text-align: center;
@@ -1589,10 +1518,6 @@ body {
 }
 
 
-/* =========================================================
-   BOTÃO FECHAR
-========================================================= */
-
 .modal-cancel {
 
     width: 100%;
@@ -1617,10 +1542,6 @@ body {
     cursor: pointer;
 }
 
-
-/* =========================================================
-   RESPONSIVO
-========================================================= */
 
 @media(max-width:1150px) {
 
@@ -1714,10 +1635,6 @@ body {
 }
 
 
-/* =========================================================
-   PIX ANTIGO ESCONDIDO
-========================================================= */
-
 .pix-section {
     display: none;
 }
@@ -1729,19 +1646,15 @@ body {
 <body>
 
 
-<!-- =====================================================
-     HEADER
-===================================================== -->
-
 <header class="header">
 
     <a
-        href="/lojacosmeticos_alalet/views/site.php"
+        href="<?= $baseUrl ?>/index.php?controller=site&action=index"
         class="logo"
     >
 
         <img
-            src="/lojacosmeticos_alalet/public/assets/img/cherry.png"
+            src="<?= $baseUrl ?>/public/assets/img/cherry3.png"
             alt="Cherry Make"
         >
 
@@ -1769,7 +1682,7 @@ body {
         •
 
         <a
-            href="/lojacosmeticos_alalet/index.php?controller=cliente&action=logout"
+            href="index.php?controller=cliente&action=logout"
         >
             Sair
         </a>
@@ -1779,17 +1692,13 @@ body {
 </header>
 
 
-<!-- =====================================================
-     PÁGINA
-===================================================== -->
-
 <main class="page">
 
 
     <div class="page-title">
 
         <a
-            href="/lojacosmeticos_alalet/views/carrinho.php"
+            href="<?= $baseUrl ?>/views/carrinho.php"
             class="back-button"
             title="Voltar para o carrinho"
         >
@@ -1813,10 +1722,6 @@ body {
 
     <div class="checkout">
 
-
-        <!-- =================================================
-             CARRINHO
-        ================================================== -->
 
         <section class="box">
 
@@ -1843,7 +1748,7 @@ body {
             <div style="padding:0 20px 20px;">
 
                 <a
-                    href="/lojacosmeticos_alalet/views/site.php"
+                    href="<?= $urlProdutos ?>"
                     class="continue"
                 >
                     ← Continuar comprando
@@ -1853,10 +1758,6 @@ body {
 
         </section>
 
-
-        <!-- =================================================
-             PAGAMENTO
-        ================================================== -->
 
         <section class="box">
 
@@ -1887,8 +1788,6 @@ body {
                 >
 
 
-                    <!-- CARTÃO -->
-
                     <div
                         class="payment-card"
                         id="cardOption"
@@ -1918,7 +1817,7 @@ body {
                     </div>
 
 
-                    <!-- PIX -->
+                    
 
                     <div
                         class="payment-card"
@@ -1952,10 +1851,6 @@ body {
                 </div>
 
 
-                <!-- =================================================
-                     ENDEREÇO
-                ================================================== -->
-
                 <div class="address">
 
                     <div class="address-title">
@@ -1981,20 +1876,7 @@ body {
                         </div>
 
 
-                        <div class="field full">
-
-                            <label>
-                                E-mail
-                            </label>
-
-                            <input
-                                type="email"
-                                value="<?= htmlspecialchars($emailCliente) ?>"
-                                readonly
-                            >
-
-                        </div>
-
+                     
 
                         <div class="field">
 
@@ -2124,7 +2006,7 @@ body {
                     </div>
 
 
-                    <!-- FRETE -->
+                    
 
                     <div class="freight">
 
@@ -2153,10 +2035,6 @@ body {
 
         </section>
 
-
-        <!-- =================================================
-             RESUMO
-        ================================================== -->
 
         <aside class="box summary">
 
@@ -2270,10 +2148,6 @@ body {
 </main>
 
 
-<!-- =========================================================
-     MODAL CARTÃO
-========================================================= -->
-
 <div
     class="payment-overlay"
     id="cartaoModal"
@@ -2323,8 +2197,6 @@ body {
         <div class="modal-body">
 
 
-            <!-- CARTÃO VISUAL -->
-
             <div class="card-preview">
 
                 <div class="card-brand">
@@ -2365,8 +2237,6 @@ body {
 
             </div>
 
-
-            <!-- CAMPOS -->
 
             <div class="modal-fields">
 
@@ -2509,10 +2379,6 @@ body {
 </div>
 
 
-<!-- =========================================================
-     MODAL PIX
-========================================================= -->
-
 <div
     class="payment-overlay"
     id="pixModal"
@@ -2571,41 +2437,18 @@ body {
             </p>
 
 
-            <!-- QR CODE -->
-
             <div class="modal-qr">
 
 
                 <img
                     id="qrCodeModal"
-                    src="/lojacosmeticos_alalet/public/assets/img/qrcode-pix-ficticio.png"
+                    src="<?= $baseUrl ?>/public/assets/img/qrcode.png"
                     alt="QR Code PIX"
                     onerror="
                         this.style.display='none';
                         document.getElementById('qrModalPlaceholder').style.display='block';
                     "
                 >
-
-
-                <div
-                    class="modal-qr-placeholder"
-                    id="qrModalPlaceholder"
-                    style="display:none;"
-                >
-
-                    Adicione sua imagem de QR Code em:
-
-                    <br><br>
-
-                    <strong>
-                        /public/assets/img/
-                    </strong>
-
-                    <br>
-
-                    qrcode-pix-ficticio.png
-
-                </div>
 
 
             </div>
@@ -2699,9 +2542,6 @@ body {
 
 <script>
 
-/* =========================================================
-   CARRINHO
-========================================================= */
 
 let carrinho =
     JSON.parse(
@@ -2720,9 +2560,35 @@ let timerPix = 900;
 let timerAtivo = null;
 
 
-/* =========================================================
-   DINHEIRO
-========================================================= */
+const FRETE_FIXO = 15.00;
+
+const LIMITE_FRETE_GRATIS = 99.90;
+
+function freteDaLoja() {
+
+    if (subtotal <= 0) {
+
+        return 0;
+
+    }
+
+    return subtotal > LIMITE_FRETE_GRATIS
+        ? 0
+        : FRETE_FIXO;
+
+}
+
+function mostrarFreteResumo() {
+
+    document.getElementById(
+        'freteResumo'
+    ).textContent =
+        frete > 0
+        ? dinheiro(frete)
+        : 'Grátis';
+
+}
+
 
 function dinheiro(valor) {
 
@@ -2734,9 +2600,45 @@ function dinheiro(valor) {
 }
 
 
-/* =========================================================
-   PRODUTOS
-========================================================= */
+const BASE_URL = '<?= $baseUrl ?>';
+
+const PASTA_IMAGENS = '/public/assets/img/';
+
+const IMAGEM_PADRAO =
+    BASE_URL + PASTA_IMAGENS + 'cherry.png';
+
+
+function caminhoImagem(img) {
+
+    if (!img) {
+
+        return IMAGEM_PADRAO;
+
+    }
+
+    img = String(img).trim();
+
+    if (
+        /^(https?:)?\/\//.test(img) ||
+        img.indexOf('data:') === 0
+    ) {
+
+        return img;
+
+    }
+
+    const posicao = img.lastIndexOf('public/');
+
+    if (posicao !== -1) {
+
+        return BASE_URL + '/' + img.substring(posicao);
+
+    }
+
+    return BASE_URL + PASTA_IMAGENS + img.replace(/^(\.\.?\/|\/)+/, '');
+
+}
+
 
 function carregarProdutos() {
 
@@ -2766,6 +2668,15 @@ function carregarProdutos() {
             >
 
                 Seu carrinho está vazio.
+
+                <br><br>
+
+                <a
+                    href="<?= $urlProdutos ?>"
+                    class="continue"
+                >
+                    Adicionar itens
+                </a>
 
             </div>
 
@@ -2816,7 +2727,8 @@ function carregarProdutos() {
             <div class="cart-image">
 
                 <img
-                    src="${produto.imagem}"
+                    src="${caminhoImagem(produto.imagem)}"
+                    onerror="this.onerror=null;this.src=IMAGEM_PADRAO;"
                     alt="${produto.nome}"
                 >
 
@@ -2876,14 +2788,14 @@ function carregarProdutos() {
         dinheiro(subtotal);
 
 
+    frete = freteDaLoja();
+
+    mostrarFreteResumo();
+
     atualizarTotal();
 
 }
 
-
-/* =========================================================
-   TOTAL
-========================================================= */
 
 function atualizarTotal() {
 
@@ -2898,10 +2810,6 @@ function atualizarTotal() {
 
 }
 
-
-/* =========================================================
-   CEP
-========================================================= */
 
 const campoCEP =
     document.getElementById('cep');
@@ -2933,10 +2841,6 @@ campoCEP.addEventListener(
     }
 );
 
-
-/* =========================================================
-   BUSCAR CEP
-========================================================= */
 
 async function buscarCEP() {
 
@@ -3044,10 +2948,6 @@ async function buscarCEP() {
 }
 
 
-/* =========================================================
-   FRETE
-========================================================= */
-
 async function calcularFrete() {
 
     const container =
@@ -3091,7 +2991,7 @@ async function calcularFrete() {
 
         const resposta =
             await fetch(
-                '/lojacosmeticos_alalet/index.php?controller=checkout&action=frete',
+                '<?= $baseUrl ?>/index.php?controller=checkout&action=frete',
                 {
                     method: 'POST',
                     body: dados
@@ -3125,7 +3025,7 @@ async function calcularFrete() {
                     </span>
 
                     <strong>
-                        R$ 0,00
+                        ${dinheiro(freteDaLoja())}
                     </strong>
 
                 </div>
@@ -3133,14 +3033,9 @@ async function calcularFrete() {
             `;
 
 
-            frete = 0;
+            frete = freteDaLoja();
 
-
-            document.getElementById(
-                'freteResumo'
-            ).textContent =
-                'Grátis';
-
+            mostrarFreteResumo();
 
             atualizarTotal();
 
@@ -3240,7 +3135,7 @@ async function calcularFrete() {
                 </span>
 
                 <strong>
-                    Grátis
+                    ${freteDaLoja() > 0 ? dinheiro(freteDaLoja()) : 'Grátis'}
                 </strong>
 
             </div>
@@ -3248,14 +3143,9 @@ async function calcularFrete() {
         `;
 
 
-        frete = 0;
+        frete = freteDaLoja();
 
-
-        document.getElementById(
-            'freteResumo'
-        ).textContent =
-            'Grátis';
-
+        mostrarFreteResumo();
 
         atualizarTotal();
 
@@ -3263,10 +3153,6 @@ async function calcularFrete() {
 
 }
 
-
-/* =========================================================
-   SELECIONAR FRETE
-========================================================= */
 
 function selecionarFrete(
     valor,
@@ -3309,10 +3195,6 @@ function selecionarFrete(
 
 }
 
-
-/* =========================================================
-   SELECIONAR PAGAMENTO
-========================================================= */
 
 function selecionarPagamento(tipo) {
 
@@ -3374,10 +3256,6 @@ function selecionarPagamento(tipo) {
 }
 
 
-/* =========================================================
-   ABRIR MODAL
-========================================================= */
-
 function abrirModal(id) {
 
     document
@@ -3390,10 +3268,6 @@ function abrirModal(id) {
 
 }
 
-
-/* =========================================================
-   FECHAR MODAL
-========================================================= */
 
 function fecharModal(id) {
 
@@ -3434,10 +3308,6 @@ function fecharModal(id) {
 }
 
 
-/* =========================================================
-   FECHAR CLICANDO FORA
-========================================================= */
-
 function fecharModalFora(
     evento,
     id
@@ -3454,10 +3324,6 @@ function fecharModalFora(
 
 }
 
-
-/* =========================================================
-   FORMATAÇÃO CARTÃO
-========================================================= */
 
 function formatarCartao(input) {
 
@@ -3538,10 +3404,6 @@ function formatarCartao(input) {
 }
 
 
-/* =========================================================
-   NOME CARTÃO
-========================================================= */
-
 function atualizarNomeCartao(input) {
 
     let nome =
@@ -3561,10 +3423,6 @@ function atualizarNomeCartao(input) {
 
 }
 
-
-/* =========================================================
-   VALIDADE
-========================================================= */
 
 function formatarValidade(input) {
 
@@ -3595,10 +3453,6 @@ function formatarValidade(input) {
 
 }
 
-
-/* =========================================================
-   CONFIRMAR CARTÃO
-========================================================= */
 
 function confirmarCartao() {
 
@@ -3696,10 +3550,6 @@ function confirmarCartao() {
 }
 
 
-/* =========================================================
-   COPIAR PIX
-========================================================= */
-
 function copiarPIXModal() {
 
     const campo =
@@ -3742,10 +3592,6 @@ function copiarPIXModal() {
 
 }
 
-
-/* =========================================================
-   TIMER PIX
-========================================================= */
 
 function iniciarTimerPIX() {
 
@@ -3826,10 +3672,6 @@ function atualizarTimer() {
 }
 
 
-/* =========================================================
-   CONFIRMAR PIX
-========================================================= */
-
 function confirmarPIX() {
 
     alert(
@@ -3841,10 +3683,6 @@ function confirmarPIX() {
 
 }
 
-
-/* =========================================================
-   FINALIZAR PEDIDO
-========================================================= */
 
 function finalizarPedido() {
 
@@ -3947,10 +3785,6 @@ function finalizarPedido() {
 }
 
 
-/* =========================================================
-   LIMPAR CARRINHO
-========================================================= */
-
 function limparCarrinho() {
 
     if (
@@ -3973,10 +3807,6 @@ function limparCarrinho() {
 
 }
 
-
-/* =========================================================
-   ESC PARA FECHAR
-========================================================= */
 
 document.addEventListener(
     'keydown',
@@ -4026,10 +3856,6 @@ document.addEventListener(
     }
 );
 
-
-/* =========================================================
-   INICIAR
-========================================================= */
 
 document.addEventListener(
     'DOMContentLoaded',
