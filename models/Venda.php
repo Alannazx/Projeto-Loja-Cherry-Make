@@ -1,348 +1,265 @@
 <?php
+require_once __DIR__ . '/../config/db.php';
 
 class Venda
 {
-    private PDO $db;
-    private string $table = 'vendas';
+    private PDO $conn;
 
-    public function __construct(PDO $db)
+    public function __construct()
     {
-        $this->db = $db;
-
-        $this->db->setAttribute(
-            PDO::ATTR_ERRMODE,
-            PDO::ERRMODE_EXCEPTION
-        );
-
-        $this->db->setAttribute(
-            PDO::ATTR_DEFAULT_FETCH_MODE,
-            PDO::FETCH_ASSOC
-        );
+        $this->conn = Database::getConnection();
     }
 
-    /**
-     * Registra uma nova venda.
-     *
-     * O created_at NÃO é enviado.
-     * O banco registra automaticamente a data e horário.
-     */
-    public function criar(
-        string $data,
-        int $quantidade,
-        int $produtoId,
-        int $vendedorId
-    ): bool {
-
-        if ($quantidade < 1) {
-            throw new InvalidArgumentException(
-                'A quantidade deve ser maior que zero.'
-            );
-        }
-
-        if ($produtoId < 1) {
-            throw new InvalidArgumentException(
-                'Produto inválido.'
-            );
-        }
-
-        if ($vendedorId < 1) {
-            throw new InvalidArgumentException(
-                'Vendedor inválido.'
-            );
-        }
-
-        $sql = "
-            INSERT INTO {$this->table}
-            (
-                data,
-                quantidade,
-                produto_id,
-                vendedor_id
-            )
-            VALUES
-            (
-                :data,
-                :quantidade,
-                :produto_id,
-                :vendedor_id
-            )
-        ";
-
-        $stmt = $this->db->prepare($sql);
-
-        return $stmt->execute([
-            ':data' => $data,
-            ':quantidade' => $quantidade,
-            ':produto_id' => $produtoId,
-            ':vendedor_id' => $vendedorId
-        ]);
-    }
-
-    /**
-     * Retorna todas as vendas.
-     *
-     * Também busca o nome do produto
-     * e o nome do vendedor.
-     */
-    public function listarTodos(): array
+   
+    public function listarClientes(): array
     {
-        $sql = "
-            SELECT
-                v.id,
-                v.data,
-                v.quantidade,
-                v.created_at,
-
-                v.produto_id,
-                p.nome AS produto_nome,
-
-                v.vendedor_id,
-                u.nome AS vendedor_nome
-
-            FROM {$this->table} v
-
-            LEFT JOIN produto p
-                ON p.id = v.produto_id
-
-            LEFT JOIN usuario u
-                ON u.id = v.vendedor_id
-
-            ORDER BY
-                v.data DESC,
-                v.created_at DESC,
-                v.id DESC
-        ";
-
-        $stmt = $this->db->query($sql);
-
-        return $stmt->fetchAll();
+        return $this->conn
+            ->query("SELECT id, nome, cpf FROM cliente ORDER BY nome ASC")
+            ->fetchAll();
     }
 
-    /**
-     * Retorna todas as vendas de determinado mês.
-     */
-    public function listarPorMes(string $mes): array
+    public function listarVariacoesComEstoque(): array
     {
-        if (!preg_match('/^\d{4}-\d{2}$/', $mes)) {
-            throw new InvalidArgumentException(
-                'Mês inválido. Use o formato YYYY-MM.'
-            );
-        }
-
-        $sql = "
-            SELECT
-                v.id,
-                v.data,
-                v.quantidade,
-                v.created_at,
-
-                v.produto_id,
-                p.nome AS produto_nome,
-
-                v.vendedor_id,
-                u.nome AS vendedor_nome
-
-            FROM {$this->table} v
-
-            LEFT JOIN produto p
-                ON p.id = v.produto_id
-
-            LEFT JOIN usuario u
-                ON u.id = v.vendedor_id
-
-            WHERE DATE_FORMAT(v.data, '%Y-%m') = :mes
-
-            ORDER BY
-                v.data DESC,
-                v.created_at DESC,
-                v.id DESC
-        ";
-
-        $stmt = $this->db->prepare($sql);
-
-        $stmt->execute([
-            ':mes' => $mes
-        ]);
-
-        return $stmt->fetchAll();
+        return $this->conn->query("
+            SELECT v.id, v.produto_id, v.sku, v.tamanho, v.cor, v.preco,
+                   p.nome AS produto_nome,
+                   COALESCE(e.quantidade, 0) AS estoque_qtd
+            FROM variacao v
+            INNER JOIN produto p ON p.id = v.produto_id
+            LEFT JOIN estoque e ON e.variacao_id = v.id
+            WHERE p.ativo = 1
+            ORDER BY p.nome ASC, v.sku ASC
+        ")->fetchAll();
     }
 
-    /**
-     * Total de vendas de determinado mês.
-     */
-    public function totalPorMes(string $mes): int
-    {
-        if (!preg_match('/^\d{4}-\d{2}$/', $mes)) {
-            throw new InvalidArgumentException(
-                'Mês inválido. Use o formato YYYY-MM.'
-            );
-        }
-
-        $sql = "
-            SELECT COALESCE(SUM(quantidade), 0)
-            FROM {$this->table}
-            WHERE DATE_FORMAT(data, '%Y-%m') = :mes
-        ";
-
-        $stmt = $this->db->prepare($sql);
-
-        $stmt->execute([
-            ':mes' => $mes
-        ]);
-
-        return (int) $stmt->fetchColumn();
-    }
-
-    /**
-     * Total geral de vendas.
-     */
-    public function total(): int
-    {
-        $sql = "
-            SELECT COALESCE(SUM(quantidade), 0)
-            FROM {$this->table}
-        ";
-
-        return (int) $this->db
-            ->query($sql)
-            ->fetchColumn();
-    }
-
-    /**
-     * Busca uma venda pelo ID.
-     */
-    public function buscarPorId(int $id): ?array
-    {
-        $sql = "
-            SELECT
-                v.id,
-                v.data,
-                v.quantidade,
-                v.created_at,
-
-                v.produto_id,
-                p.nome AS produto_nome,
-
-                v.vendedor_id,
-                u.nome AS vendedor_nome
-
-            FROM {$this->table} v
-
-            LEFT JOIN produto p
-                ON p.id = v.produto_id
-
-            LEFT JOIN usuario u
-                ON u.id = v.vendedor_id
-
-            WHERE v.id = :id
-
-            LIMIT 1
-        ";
-
-        $stmt = $this->db->prepare($sql);
-
-        $stmt->execute([
-            ':id' => $id
-        ]);
-
-        $venda = $stmt->fetch();
-
-        return $venda ?: null;
-    }
-
-    /**
-     * Exclui uma venda.
-     */
-    public function excluir(int $id): bool
-    {
-        $sql = "
-            DELETE FROM {$this->table}
-            WHERE id = :id
-        ";
-
-        $stmt = $this->db->prepare($sql);
-
-        $stmt->execute([
-            ':id' => $id
-        ]);
-
-        return $stmt->rowCount() > 0;
-    }
-
-    /**
-     * Atualiza uma venda.
-     */
-    public function atualizar(
-        int $id,
-        string $data,
-        int $quantidade,
-        int $produtoId,
-        int $vendedorId
-    ): bool {
-
-        if ($quantidade < 1) {
-            throw new InvalidArgumentException(
-                'A quantidade deve ser maior que zero.'
-            );
-        }
-
-        $sql = "
-            UPDATE {$this->table}
-            SET
-                data = :data,
-                quantidade = :quantidade,
-                produto_id = :produto_id,
-                vendedor_id = :vendedor_id
-            WHERE id = :id
-        ";
-
-        $stmt = $this->db->prepare($sql);
-
-        $stmt->execute([
-            ':id' => $id,
-            ':data' => $data,
-            ':quantidade' => $quantidade,
-            ':produto_id' => $produtoId,
-            ':vendedor_id' => $vendedorId
-        ]);
-
-        return $stmt->rowCount() > 0;
-    }
-
-    /**
-     * Lista os produtos cadastrados.
-     */
     public function listarProdutos(): array
     {
-        $sql = "
-            SELECT
-                id,
-                nome
-            FROM produto
-            WHERE ativo = 1
-            ORDER BY nome ASC
-        ";
-
-        return $this->db
-            ->query($sql)
+        return $this->conn
+            ->query("SELECT id, nome FROM produto WHERE ativo = 1 ORDER BY nome ASC")
             ->fetchAll();
     }
 
-    /**
-     * Lista os vendedores/usuários cadastrados.
-     */
     public function listarVendedores(): array
     {
-        $sql = "
-            SELECT
-                id,
-                nome
+        return $this->conn->query("
+            SELECT id, nome
             FROM usuario
+            WHERE LOWER(perfil) IN ('admin', 'adm', 'administrador')
             ORDER BY nome ASC
-        ";
+        ")->fetchAll();
+    }
 
-        return $this->db
-            ->query($sql)
-            ->fetchAll();
+    public function listarRecentes(int $limite = 30): array
+    {
+        $stmt = $this->conn->prepare("
+            SELECT v.id, v.data, v.status, v.valor_total,
+                   c.nome AS cliente_nome,
+                   u.nome AS vendedor_nome,
+                   nf.id AS nota_id,
+                   nf.numero AS nota_numero
+            FROM venda v
+            LEFT JOIN cliente c ON c.id = v.cliente_id
+            LEFT JOIN usuario u ON u.id = v.usuario_id
+            LEFT JOIN nota_fiscal_venda nf ON nf.venda_id = v.id
+            ORDER BY v.id DESC
+            LIMIT :limite
+        ");
+        $stmt->bindValue(':limite', $limite, PDO::PARAM_INT);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+
+    public function buscarPorId(int $id): ?array
+    {
+        $stmt = $this->conn->prepare("
+            SELECT v.id, v.usuario_id, v.cliente_id, v.data, v.status, v.valor_total,
+                   c.nome AS cliente_nome,
+                   c.cpf AS cliente_cpf,
+                   u.nome AS vendedor_nome
+            FROM venda v
+            LEFT JOIN cliente c ON c.id = v.cliente_id
+            LEFT JOIN usuario u ON u.id = v.usuario_id
+            WHERE v.id = :id
+        ");
+        $stmt->execute([':id' => $id]);
+        $venda = $stmt->fetch();
+
+        if (!$venda) {
+            return null;
+        }
+
+        $stmtItens = $this->conn->prepare("
+            SELECT vi.id, vi.variacao_id, vi.quantidade, vi.preco_unitario,
+                   var.sku, var.tamanho, var.cor,
+                   p.nome AS produto_nome
+            FROM venda_item vi
+            INNER JOIN variacao var ON var.id = vi.variacao_id
+            INNER JOIN produto p ON p.id = var.produto_id
+            WHERE vi.venda_id = :venda_id
+            ORDER BY vi.id ASC
+        ");
+        $stmtItens->execute([':venda_id' => $id]);
+        $venda['itens'] = $stmtItens->fetchAll();
+
+        return $venda;
+    }
+
+    public function buscarClientePorCpf(string $cpfDigitos): ?array
+    {
+        $stmt = $this->conn->query("SELECT id, nome, cpf FROM cliente");
+        foreach ($stmt->fetchAll() as $cliente) {
+            if (preg_replace('/\D+/', '', (string) $cliente['cpf']) === $cpfDigitos) {
+                return $cliente;
+            }
+        }
+        return null;
+    }
+
+    public function registrar(int $usuarioId, int $clienteId, array $itens, ?array $novoCliente = null): int
+    {
+       $quantidades = [];
+        foreach ($itens as $item) {
+            $variacaoId = (int) ($item['variacao_id'] ?? 0);
+            $quantidade = (int) ($item['quantidade'] ?? 0);
+            if ($variacaoId <= 0 || $quantidade <= 0) {
+                continue;
+            }
+            $quantidades[$variacaoId] = ($quantidades[$variacaoId] ?? 0) + $quantidade;
+        }
+
+        if (empty($quantidades)) {
+            throw new InvalidArgumentException("Informe ao menos um item com quantidade maior que zero.");
+        }
+
+        $this->conn->beginTransaction();
+
+        try {
+            if ($clienteId <= 0 && $novoCliente !== null) {
+                $stmtNovo = $this->conn->prepare("INSERT INTO cliente (nome, cpf) VALUES (:nome, :cpf)");
+                $stmtNovo->execute([
+                    ':nome' => $novoCliente['nome'],
+                    ':cpf'  => $novoCliente['cpf'],
+                ]);
+                $clienteId = (int) $this->conn->lastInsertId();
+            }
+
+            $stmtCliente = $this->conn->prepare("SELECT id FROM cliente WHERE id = :id");
+            $stmtCliente->execute([':id' => $clienteId]);
+            if (!$stmtCliente->fetch()) {
+                throw new RuntimeException("Cliente não encontrado.");
+            }
+
+            $stmtVariacao = $this->conn->prepare("
+                SELECT v.id, v.sku, v.preco, p.nome AS produto_nome, p.ativo,
+                       COALESCE(e.quantidade, 0) AS estoque_qtd
+                FROM variacao v
+                INNER JOIN produto p ON p.id = v.produto_id
+                LEFT JOIN estoque e ON e.variacao_id = v.id
+                WHERE v.id = :id
+                FOR UPDATE
+            ");
+
+            $linhas = [];
+            $valorTotal = 0.0;
+
+            foreach ($quantidades as $variacaoId => $quantidade) {
+                $stmtVariacao->execute([':id' => $variacaoId]);
+                $variacao = $stmtVariacao->fetch();
+                $stmtVariacao->closeCursor();
+
+                if (!$variacao) {
+                    throw new RuntimeException("Uma das variações informadas não existe mais.");
+                }
+                if ((int) $variacao['ativo'] !== 1) {
+                    throw new RuntimeException("O produto {$variacao['produto_nome']} está inativo e não pode ser vendido.");
+                }
+
+                $disponivel = (int) $variacao['estoque_qtd'];
+                if ($quantidade > $disponivel) {
+                    throw new RuntimeException(
+                        "Estoque insuficiente para {$variacao['produto_nome']} ({$variacao['sku']}): "
+                        . "disponível {$disponivel} un., solicitado {$quantidade} un."
+                    );
+                }
+
+                $precoUnitario = round((float) $variacao['preco'], 2);
+                $valorTotal += $quantidade * $precoUnitario;
+
+                $linhas[] = [
+                    'variacao_id'    => (int) $variacao['id'],
+                    'quantidade'     => $quantidade,
+                    'preco_unitario' => $precoUnitario,
+                ];
+            }
+
+            $stmtVenda = $this->conn->prepare("
+                INSERT INTO venda (usuario_id, cliente_id, data, status, valor_total)
+                VALUES (:usuario_id, :cliente_id, NOW(), 'finalizada', :valor_total)
+            ");
+            $stmtVenda->execute([
+                ':usuario_id'  => $usuarioId,
+                ':cliente_id'  => $clienteId,
+                ':valor_total' => round($valorTotal, 2),
+            ]);
+            $vendaId = (int) $this->conn->lastInsertId();
+
+            $stmtItem = $this->conn->prepare("
+                INSERT INTO venda_item (venda_id, variacao_id, quantidade, preco_unitario)
+                VALUES (:venda_id, :variacao_id, :quantidade, :preco_unitario)
+            ");
+            $stmtBaixa = $this->conn->prepare("
+                UPDATE estoque
+                SET quantidade = quantidade - :quantidade
+                WHERE variacao_id = :variacao_id
+            ");
+            $stmtMov = $this->conn->prepare("
+                INSERT INTO movimento_estoque (variacao_id, tipo, quantidade, origem, origem_id, data)
+                VALUES (:variacao_id, 'saida', :quantidade, 'venda', :origem_id, NOW())
+            ");
+
+            foreach ($linhas as $linha) {
+                $stmtItem->execute([
+                    ':venda_id'       => $vendaId,
+                    ':variacao_id'    => $linha['variacao_id'],
+                    ':quantidade'     => $linha['quantidade'],
+                    ':preco_unitario' => $linha['preco_unitario'],
+                ]);
+
+                $stmtBaixa->execute([
+                    ':quantidade'  => $linha['quantidade'],
+                    ':variacao_id' => $linha['variacao_id'],
+                ]);
+
+                $stmtMov->execute([
+                    ':variacao_id' => $linha['variacao_id'],
+                    ':quantidade'  => $linha['quantidade'],
+                    ':origem_id'   => $vendaId,
+                ]);
+            }
+
+            $stmtSync = $this->conn->prepare("
+                UPDATE produto p
+                INNER JOIN variacao v ON v.produto_id = p.id
+                SET p.estoque = (
+                    SELECT COALESCE(SUM(e.quantidade), 0)
+                    FROM variacao v2
+                    LEFT JOIN estoque e ON e.variacao_id = v2.id
+                    WHERE v2.produto_id = p.id
+                )
+                WHERE v.id = :variacao_id
+            ");
+            foreach ($linhas as $linha) {
+                $stmtSync->execute([':variacao_id' => $linha['variacao_id']]);
+            }
+
+            $this->conn->commit();
+            return $vendaId;
+
+        } catch (Throwable $e) {
+            if ($this->conn->inTransaction()) {
+                $this->conn->rollBack();
+            }
+            throw $e;
+        }
     }
 }
