@@ -42,15 +42,13 @@ class ProdutoController
         $descricao = trim($_POST['descricao'] ?? '');
 
 
-        // Recebe a quantidade de estoque
         $estoque = max(
             0,
             (int)($_POST['estoque'] ?? 0)
         );
 
 
-        // Recebe o preço do formulário.
-        // Aceita tanto 29.90 quanto 29,90.
+     
         $precoInformado = trim(
             (string)($_POST['preco'] ?? '0')
         );
@@ -83,13 +81,11 @@ class ProdutoController
         $produtoModel = new Produto();
 
 
-        // =========================
-        // EDITAR PRODUTO
-        // =========================
+       
 
         if ($id > 0) {
 
-            // Atualiza produto  + estoque + preço
+          
             $produtoModel->atualizar(
                 $id,
                 $categoriaId,
@@ -101,21 +97,14 @@ class ProdutoController
             );
 
 
-            // Salva/troca a imagem
+       
             $this->salvarImagemDoProduto($id);
 
-            // Mantém a variação (site, caixa, NF) alinhada com preço/estoque
             $this->sincronizarVariacao($id, $preco, $estoque);
 
 
         } else {
 
-            // =========================
-            // CADASTRAR NOVO PRODUTO
-            // =========================
-
-            // Insere produto + estoque + preço
-            // e pega o ID para nomear a imagem
             $novoId = $produtoModel->inserir(
                 $categoriaId,
                 $nome,
