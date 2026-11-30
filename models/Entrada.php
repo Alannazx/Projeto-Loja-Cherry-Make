@@ -10,12 +10,7 @@ class Entrada
     {
         $this->conn = Database::getConnection();
     }
-
-
-    // =========================
-    // LISTAR ENTRADAS
-    // =========================
-
+    
     public function listarTodos(): array
     {
         $stmt = $this->conn->query("
@@ -33,11 +28,6 @@ class Entrada
 
         return $stmt->fetchAll();
     }
-
-
-    // =========================
-    // BUSCAR POR ID
-    // =========================
 
     public function buscarPorId(int $id): ?array
     {
@@ -63,11 +53,6 @@ class Entrada
         return $resultado ?: null;
     }
 
-
-    // =========================
-    // LISTAR FORNECEDORES
-    // =========================
-
     public function listarFornecedores(): array
     {
         $stmt = $this->conn->query("
@@ -80,11 +65,6 @@ class Entrada
 
         return $stmt->fetchAll();
     }
-
-
-    // =========================
-    // INSERIR
-    // =========================
 
     public function inserir(
         int $fornecedor,
@@ -116,11 +96,6 @@ class Entrada
         return (int)$this->conn->lastInsertId();
     }
 
-
-    // =========================
-    // ATUALIZAR
-    // =========================
-
     public function atualizar(
         int $id,
         int $fornecedor,
@@ -144,11 +119,6 @@ class Entrada
             ':data' => $data
         ]);
     }
-
-
-    // =========================
-    // REMOVER
-    // =========================
 
     public function remover(int $id): void
     {
