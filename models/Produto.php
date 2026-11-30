@@ -11,7 +11,6 @@ class Produto
         $this->conn = Database::getConnection();
     }
 
-
     public function listarComCategoria(bool $somenteAtivos = false): array
     {
         $sql = "
@@ -38,7 +37,6 @@ class Produto
         return $this->conn->query($sql)->fetchAll();
     }
 
-
     public function buscarPorId(int $id): ?array
     {
         $stmt = $this->conn->prepare("
@@ -55,7 +53,6 @@ class Produto
 
         return $r ?: null;
     }
-
 
     public function inserir(
         int $categoriaId,
@@ -101,7 +98,6 @@ class Produto
         return (int)$this->conn->lastInsertId();
     }
 
-
     public function atualizar(
         int $id,
         int $categoriaId,
@@ -135,7 +131,6 @@ class Produto
         ]);
     }
 
-
     public function remover(int $id): void
     {
         $stmt = $this->conn->prepare("
@@ -147,7 +142,6 @@ class Produto
             ':id' => $id
         ]);
     }
-
 
     public function setAtivo(int $id, bool $ativo): void
     {
