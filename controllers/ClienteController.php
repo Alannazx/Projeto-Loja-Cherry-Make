@@ -1,268 +1,104 @@
 <?php
 
-require_once __DIR__ . '/../models/Cliente.php';
+require_once __DIR__ . '/../models/ClienteSite.php';
 
-class ClienteController
+class ClienteSite
 {
-    private Cliente $cliente;
+  
+    public const VALIDAR_CPF = false;
+
+    private PDO $db;
 
     public function __construct()
     {
-        $this->cliente = new Cliente();
+        $this->db = Database::getConnection();
     }
 
-
-    // =====================================================
-    // PÁGINA DE LOGIN
-    // =====================================================
-
-    public function login()
+    public static function somenteDigitos(string $valor): string
     {
-        require __DIR__ . '/../views/cliente_login.php';
+        return preg_replace('/\D+/', '', $valor) ?? '';
     }
 
-
-    // =====================================================
-    // PÁGINA DE CADASTRO
-    // =====================================================
-
-    public function cadastro()
+    public static function validarCpf(string $cpf): bool
     {
-        require __DIR__ . '/../views/cliente_cadastro.php';
+        if (strlen($cpf) !== 11 || !ctype_digit($cpf)) {
+            return false;
+        }
+
+        if (!self::VALIDAR_CPF) {
+            return true;
+        }
+
+        if (preg_match('/^(\d)\1{10}$/', $cpf)) {
+            return false;
+        }
+        for ($t = 9; $t < 11; $t++) {
+            $soma = 0;
+            for ($i = 0; $i < $t; $i++) {
+                $soma += (int) $cpf[$i] * (($t + 1) - $i);
+            }
+            $digito = ((10 * $soma) % 11) % 10;
+            if ((int) $cpf[$t] !== $digito) {
+                return false;
+            }
+        }
+        return true;
     }
 
-
-    // =====================================================
-    // PROCESSAR CADASTRO
-    // =====================================================
-
-    public function cadastrar()
+    public function buscarPorCpf(string $cpf): ?array
     {
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header(
-                'Location: index.php?controller=cliente&action=cadastro'
-            );
-            exit;
-        }
+        $stmt = $this->db->prepare("SELECT * FROM cliente_site WHERE cpf = :cpf LIMIT 1");
+        $stmt->execute([':cpf' => $cpf]);
+        return $stmt->fetch() ?: null;
+    }
 
+    public function emailEmUso(string $email, ?string $cpfAtual = null): bool
+    {
+        $stmt = $this->db->prepare("SELECT cpf FROM cliente_site WHERE email = :email LIMIT 1");
+        $stmt->execute([':email' => $email]);
+        $cpf = $stmt->fetchColumn();
+        return $cpf !== false && $cpf !== $cpfAtual;
+    }
 
-        $nome = trim($_POST['nome'] ?? '');
-        $cpf = trim($_POST['cpf'] ?? '');
-        $telefone = trim($_POST['telefone'] ?? '');
-        $email = trim($_POST['email'] ?? '');
-        $cep = trim($_POST['cep'] ?? '');
-        $senha = $_POST['senha'] ?? '';
-        $dataNascimento = trim($_POST['data_nascimento'] ?? '');
-
-
-        // =================================================
-        // VALIDAÇÕES
-        // =================================================
-
-        if (
-            empty($nome) ||
-            empty($cpf) ||
-            empty($telefone) ||
-            empty($email) ||
-            empty($cep) ||
-            empty($senha) ||
-            empty($dataNascimento)
-        ) {
-
-            $_SESSION['erro_cliente'] =
-                'Preencha todos os campos obrigatórios.';
-
-            header(
-                'Location: index.php?controller=cliente&action=cadastro'
-            );
-            exit;
-        }
-
-
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-
-            $_SESSION['erro_cliente'] =
-                'Digite um e-mail válido.';
-
-            header(
-                'Location: index.php?controller=cliente&action=cadastro'
-            );
-            exit;
-        }
-
-
-        if (strlen($senha) < 6) {
-
-            $_SESSION['erro_cliente'] =
-                'A senha deve possuir pelo menos 6 caracteres.';
-
-            header(
-                'Location: index.php?controller=cliente&action=cadastro'
-            );
-            exit;
-        }
-
-
-        // =================================================
-        // VERIFICAR EMAIL EXISTENTE
-        // =================================================
-
-        if ($this->cliente->buscarPorEmail($email)) {
-
-            $_SESSION['erro_cliente'] =
-                'Este e-mail já está cadastrado.';
-
-            header(
-                'Location: index.php?controller=cliente&action=cadastro'
-            );
-            exit;
-        }
-
-
-        // =================================================
-        // VERIFICAR CPF EXISTENTE
-        // =================================================
-
-        if ($this->cliente->buscarPorCpf($cpf)) {
-
-            $_SESSION['erro_cliente'] =
-                'Este CPF já está cadastrado.';
-
-            header(
-                'Location: index.php?controller=cliente&action=cadastro'
-            );
-            exit;
-        }
-
-
-        // =================================================
-        // CRIPTOGRAFAR SENHA
-        // =================================================
-
-        $senhaHash = password_hash(
-            $senha,
-            PASSWORD_DEFAULT
+    public function criar(array $d): void
+    {
+        $stmt = $this->db->prepare(
+            "INSERT INTO cliente_site (cpf, nome, email, senha_hash, endereco, telefone)
+             VALUES (:cpf, :nome, :email, :senha_hash, :endereco, :telefone)"
         );
-
-
-        // =================================================
-        // CADASTRAR
-        // =================================================
-
-        try {
-
-            $this->cliente->cadastrar(
-                $nome,
-                $cpf,
-                $telefone,
-                $email,
-                $cep,
-                $senhaHash,
-                $dataNascimento
-            );
-
-            $_SESSION['sucesso_cliente'] =
-                'Conta criada com sucesso! Agora faça seu login.';
-
-            header(
-                'Location: index.php?controller=cliente&action=login'
-            );
-            exit;
-
-        } catch (PDOException $e) {
-
-            $_SESSION['erro_cliente'] =
-                'Não foi possível realizar o cadastro.';
-
-            header(
-                'Location: index.php?controller=cliente&action=cadastro'
-            );
-            exit;
-        }
+        $stmt->execute([
+            ':cpf'        => $d['cpf'],
+            ':nome'       => $d['nome'],
+            ':email'      => $d['email'],
+            ':senha_hash' => password_hash($d['senha'], PASSWORD_DEFAULT),
+            ':endereco'   => $d['endereco'],
+            ':telefone'   => ($d['telefone'] ?? '') !== '' ? $d['telefone'] : null,
+        ]);
     }
 
-
-    // =====================================================
-    // PROCESSAR LOGIN
-    // =====================================================
-
-    public function entrar()
+    public function autenticar(string $email, string $senha): ?array
     {
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header(
-                'Location: index.php?controller=cliente&action=login'
-            );
-            exit;
+        $cliente = $this->buscarPorEmail($email);
+
+        static $hashFicticio = null;
+        $hashFicticio ??= password_hash(bin2hex(random_bytes(8)), PASSWORD_DEFAULT);
+        $ok = password_verify($senha, $cliente['senha_hash'] ?? $hashFicticio);
+
+        if (!$cliente || !$ok) {
+            return null;
         }
-
-
-        $login = trim($_POST['login'] ?? '');
-        $senha = $_POST['senha'] ?? '';
-
-
-        if (empty($login) || empty($senha)) {
-
-            $_SESSION['erro_cliente'] =
-                'Informe seu e-mail ou CPF e sua senha.';
-
-            header(
-                'Location: index.php?controller=cliente&action=login'
-            );
-            exit;
+        if (password_needs_rehash($cliente['senha_hash'], PASSWORD_DEFAULT)) {
+            $stmt = $this->db->prepare("UPDATE cliente_site SET senha_hash = :h WHERE cpf = :cpf");
+            $stmt->execute([':h' => password_hash($senha, PASSWORD_DEFAULT), ':cpf' => $cliente['cpf']]);
         }
-
-
-        $cliente = $this->cliente->buscarPorLogin($login);
-
-
-        if (!$cliente || !password_verify($senha, $cliente['senha'])) {
-
-            $_SESSION['erro_cliente'] =
-                'E-mail/CPF ou senha incorretos.';
-
-            header(
-                'Location: index.php?controller=cliente&action=login'
-            );
-            exit;
-        }
-
-
-        // =================================================
-        // CRIAR SESSÃO DO CLIENTE
-        // =================================================
-
-        $_SESSION['cliente_id'] = $cliente['id'];
-        $_SESSION['cliente_nome'] = $cliente['nome'];
-        $_SESSION['cliente_email'] = $cliente['email'];
-
-        $_SESSION['perfil'] = 'cliente';
-        $_SESSION['nome'] = $cliente['nome'];
-
-
-        // =================================================
-        // IR PARA O SITE
-        // =================================================
-
-        header(
-            'Location: index.php?controller=site&action=index'
-        );
-        exit;
+        unset($cliente['senha_hash']);
+        return $cliente;
     }
 
-
-    // =====================================================
-    // LOGOUT DO CLIENTE
-    // =====================================================
-
-    public function logout()
+    private function buscarPorEmail(string $email): ?array
     {
-        unset($_SESSION['cliente_id']);
-        unset($_SESSION['cliente_nome']);
-        unset($_SESSION['cliente_email']);
-
-        header(
-            'Location: index.php?controller=cliente&action=login'
-        );
-        exit;
+        $stmt = $this->db->prepare("SELECT * FROM cliente_site WHERE email = :email LIMIT 1");
+        $stmt->execute([':email' => $email]);
+        return $stmt->fetch() ?: null;
     }
 }
