@@ -4,7 +4,7 @@ require_once __DIR__ . '/../models/ClienteSite.php';
 class ClienteController
 {
     private const SENHA_MIN = 8;
-    private const SENHA_MAX = 72; // limite do bcrypt
+    private const SENHA_MAX = 72;
 
     public static function csrfToken(): string
     {
@@ -144,7 +144,7 @@ class ClienteController
         ];
     }
 
-    /** Valida nome, CPF, e-mail, CEP, endereço e telefone. $cpfAtual: CPF do próprio cliente (edição). */
+ 
     private function validarDados(array $d, ?string $cpfAtual, ClienteSite $model): array
     {
         $erros = [];
@@ -185,7 +185,7 @@ class ClienteController
         return $erros;
     }
 
-    /** Grava o endereço em uma linha só, terminando em "- CEP 00000-000" (lido de volta no pagamento). */
+    
     private function montarEndereco(string $texto, string $cep): string
     {
         return $texto . ' - CEP ' . substr($cep, 0, 5) . '-' . substr($cep, 5, 3);
