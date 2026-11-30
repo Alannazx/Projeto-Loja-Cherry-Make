@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../models/ClienteSite.php';
 
 class CheckoutController
 {
@@ -9,41 +10,34 @@ class CheckoutController
         $this->db = Database::getConnection();
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | PÁGINA DE PAGAMENTO
-    |--------------------------------------------------------------------------
-    */
-
     public function index(): void
     {
         $cliente = null;
+        $cepCadastrado = '';
 
-        /*
-         * Se houver cliente logado, podemos aproveitar
-         * os dados dele futuramente.
-         *
-         * Mas NÃO bloqueamos o acesso à página.
-         */
+        if (!empty($_SESSION['cliente_site_cpf'])) {
+            $cliente = (new ClienteSite())->buscarPorCpf((string) $_SESSION['cliente_site_cpf']);
 
-        if (!empty($_SESSION['cliente_id'])) {
+            if ($cliente) {
+                unset($cliente['senha_hash']);
+                // O endereço cadastrado termina em "- CEP 00000-000" (ver ClienteController).
+                if (preg_match('/CEP\s+(\d{5})-?(\d{3})\s*$/i', (string) $cliente['endereco'], $m)) {
+                    $cepCadastrado = $m[1] . '-' . $m[2];
+                }
+            } else {
+                // cadastro removido com a sessão aberta
+                unset($_SESSION['cliente_site_cpf'], $_SESSION['cliente_site_nome']);
+            }
+        }
 
-            $model = new Checkout($this->db);
-
-            $cliente = $model->buscarCliente(
-                (int)$_SESSION['cliente_id']
-            );
+        if (!$cliente) {
+            // depois de entrar, o cliente volta para cá
+            $_SESSION['redirect_apos_login'] = 'index.php?controller=checkout&action=index';
         }
 
         require __DIR__ . '/../views/pagamento.php';
     }
 
-
-    /*
-    |--------------------------------------------------------------------------
-    | CALCULAR FRETE
-    |--------------------------------------------------------------------------
-    */
 
     public function frete(): void
     {
@@ -100,18 +94,12 @@ class CheckoutController
     }
 
 
-    /*
-    |--------------------------------------------------------------------------
-    | FINALIZAR
-    |--------------------------------------------------------------------------
-    */
-
     public function finalizar(): void
     {
         $_SESSION['compra_finalizada'] = true;
 
         header(
-            'Location: /lojacosmeticos_alalet/index.php?controller=checkout&action=index&sucesso=1'
+            'Location: index.php?controller=checkout&action=index&sucesso=1'
         );
 
         exit;
