@@ -1,339 +1,138 @@
 <?php
-
 require_once __DIR__ . '/../models/Venda.php';
-require_once __DIR__ . '/../config/db.php';
 
 class VendaController
 {
-    private Venda $venda;
-
-    public function __construct()
-    {
-        $pdo = Database::getConnection();
-
-        $this->venda = new Venda($pdo);
-    }
-
-    /**
-     * Página de vendas.
-     */
     public function index(): void
     {
         $this->verificarLogin();
 
-        // Todas as vendas de todos os meses
-        $vendas = $this->venda->listarTodos();
+        $vendaModel = new Venda();
 
-        // Total geral
-        $totalVendas = $this->venda->total();
+        $produtos   = $vendaModel->listarProdutos();
+        $vendedores = $vendaModel->listarVendedores();
+        $variacoes  = $vendaModel->listarVariacoesComEstoque();
+        $vendas     = $vendaModel->listarRecentes();
+        $flash      = $this->pegarFlash();
 
-        // Produtos cadastrados
-        $produtos = $this->venda->listarProdutos();
-
-        // Vendedores cadastrados
-        $vendedores = $this->venda->listarVendedores();
-
-        require __DIR__ . '/../views/vendas.php';
+        require_once __DIR__ . '/../views/vendas.php';
     }
 
-    /**
-     * Registra uma nova venda.
-     */
-    public function store(): void
+    public function salvar(): void
     {
         $this->verificarLogin();
 
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            $this->redirecionar();
+            $this->redirecionarCaixa();
         }
 
-        $data = trim($_POST['data'] ?? '');
+        $cpf         = preg_replace('/\D+/', '', (string) ($_POST['cliente_cpf'] ?? ''));
+        $nomeCliente = trim((string) ($_POST['cliente_nome'] ?? ''));
+        $vendedorId  = (int) ($_POST['vendedor_id'] ?? 0);
+        $variacaoIds = is_array($_POST['variacao_id'] ?? null) ? $_POST['variacao_id'] : [];
+        $quantidades = is_array($_POST['quantidade'] ?? null) ? $_POST['quantidade'] : [];
 
-        $quantidade = filter_var(
-            $_POST['quantidade'] ?? null,
-            FILTER_VALIDATE_INT
-        );
-
-        $produtoId = filter_var(
-            $_POST['produto_id'] ?? null,
-            FILTER_VALIDATE_INT
-        );
-
-        $vendedorId = filter_var(
-            $_POST['vendedor_id'] ?? null,
-            FILTER_VALIDATE_INT
-        );
-
-        if (!$this->dataValida($data)) {
-            $this->mensagem(
-                'error',
-                'Informe uma data válida.'
-            );
-
-            $this->redirecionar();
+        if (strlen($cpf) !== 11 || $nomeCliente === '') {
+            $this->mensagem('error', 'Informe o CPF com 11 dígitos e o nome do cliente.');
+            $this->redirecionarCaixa();
         }
 
-        if ($quantidade === false || $quantidade < 1) {
-            $this->mensagem(
-                'error',
-                'A quantidade de vendas deve ser maior que zero.'
-            );
+        $vendaModel = new Venda();
 
-            $this->redirecionar();
+        if (!in_array($vendedorId, array_map('intval', array_column($vendaModel->listarVendedores(), 'id')), true)) {
+            $this->mensagem('error', 'Selecione o vendedor.');
+            $this->redirecionarCaixa();
         }
 
-        if ($produtoId === false || $produtoId < 1) {
-            $this->mensagem(
-                'error',
-                'Selecione um produto.'
-            );
-
-            $this->redirecionar();
-        }
-
-        if ($vendedorId === false || $vendedorId < 1) {
-            $this->mensagem(
-                'error',
-                'Selecione um vendedor.'
-            );
-
-            $this->redirecionar();
+        $itens = [];
+        foreach ($variacaoIds as $i => $variacaoId) {
+            $itens[] = [
+                'variacao_id' => (int) $variacaoId,
+                'quantidade'  => (int) ($quantidades[$i] ?? 0),
+            ];
         }
 
         try {
-
-            /*
-             * O horário NÃO é enviado aqui.
-             *
-             * O campo created_at do banco possui:
-             *
-             * DEFAULT CURRENT_TIMESTAMP
-             *
-             * Portanto o banco registra automaticamente
-             * o momento em que a venda foi cadastrada.
-             */
-
-            $this->venda->criar(
-                $data,
-                $quantidade,
-                $produtoId,
-                $vendedorId
+            $cliente = $vendaModel->buscarClientePorCpf($cpf);
+            $vendaId = $vendaModel->registrar(
+                $vendedorId,
+                (int) ($cliente['id'] ?? 0),
+                $itens,
+                ['nome' => $nomeCliente, 'cpf' => $cpf]
             );
-
-            $this->mensagem(
-                'success',
-                'Venda registrada com sucesso!'
-            );
-
+            $this->mensagem('success', "Venda #{$vendaId} finalizada com sucesso no caixa!");
+        } catch (InvalidArgumentException | RuntimeException $e) {
+            $this->mensagem('error', 'Não foi possível concluir a venda: ' . $e->getMessage());
         } catch (Throwable $e) {
-
-            error_log(
-                'Erro ao registrar venda: ' .
-                $e->getMessage()
-            );
-
-            $this->mensagem(
-                'error',
-                'Não foi possível registrar a venda.'
-            );
+            error_log('Erro ao registrar venda: ' . $e->getMessage());
+            $this->mensagem('error', 'Erro no caixa ao registrar a venda. Tente novamente.');
         }
 
-        $this->redirecionar();
+        $this->redirecionarCaixa();
     }
 
-    /**
-     * Exclui uma venda.
-     */
-    public function delete(): void
+    public function emitirNota(): void
     {
         $this->verificarLogin();
-
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            $this->redirecionar();
-        }
-
-        $id = filter_var(
-            $_POST['id'] ?? null,
-            FILTER_VALIDATE_INT
-        );
-
-        if ($id === false || $id < 1) {
-            $this->mensagem(
-                'error',
-                'Registro de venda inválido.'
-            );
-
-            $this->redirecionar();
-        }
-
-        try {
-
-            if ($this->venda->excluir($id)) {
-
-                $this->mensagem(
-                    'success',
-                    'Registro excluído com sucesso!'
-                );
-
-            } else {
-
-                $this->mensagem(
-                    'error',
-                    'Venda não encontrada.'
-                );
-            }
-
-        } catch (Throwable $e) {
-
-            error_log(
-                'Erro ao excluir venda: ' .
-                $e->getMessage()
-            );
-
-            $this->mensagem(
-                'error',
-                'Não foi possível excluir a venda.'
-            );
-        }
-
-        $this->redirecionar();
+        require_once __DIR__ . '/NotafiscalController.php';
+        (new NotafiscalController())->emitir('venda');
     }
 
-    /**
-     * Atualiza uma venda.
-     */
-    public function update(): void
+    public function verNota(): void
     {
         $this->verificarLogin();
-
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            $this->redirecionar();
-        }
-
-        $id = filter_var(
-            $_POST['id'] ?? null,
-            FILTER_VALIDATE_INT
-        );
-
-        $data = trim($_POST['data'] ?? '');
-
-        $quantidade = filter_var(
-            $_POST['quantidade'] ?? null,
-            FILTER_VALIDATE_INT
-        );
-
-        $produtoId = filter_var(
-            $_POST['produto_id'] ?? null,
-            FILTER_VALIDATE_INT
-        );
-
-        $vendedorId = filter_var(
-            $_POST['vendedor_id'] ?? null,
-            FILTER_VALIDATE_INT
-        );
-
-        if (
-            $id === false ||
-            $id < 1 ||
-            !$this->dataValida($data) ||
-            $quantidade === false ||
-            $quantidade < 1 ||
-            $produtoId === false ||
-            $produtoId < 1 ||
-            $vendedorId === false ||
-            $vendedorId < 1
-        ) {
-            $this->mensagem(
-                'error',
-                'Dados da venda inválidos.'
-            );
-
-            $this->redirecionar();
-        }
-
-        try {
-
-            $this->venda->atualizar(
-                $id,
-                $data,
-                $quantidade,
-                $produtoId,
-                $vendedorId
-            );
-
-            $this->mensagem(
-                'success',
-                'Venda atualizada com sucesso!'
-            );
-
-        } catch (Throwable $e) {
-
-            error_log(
-                'Erro ao atualizar venda: ' .
-                $e->getMessage()
-            );
-
-            $this->mensagem(
-                'error',
-                'Não foi possível atualizar a venda.'
-            );
-        }
-
-        $this->redirecionar();
+        require_once __DIR__ . '/NotafiscalController.php';
+        (new NotafiscalController())->ver('venda');
     }
 
-    /**
-     * Verifica se o usuário está logado.
-     */
+    public function buscarClientePorCpf(): void
+    {
+        $this->verificarLogin();
+        header('Content-Type: application/json; charset=utf-8');
+
+        $cpf = preg_replace('/\D+/', '', (string) ($_GET['cpf'] ?? ''));
+        if (strlen($cpf) !== 11) {
+            echo json_encode(['encontrado' => false, 'mensagem' => 'Informe um CPF com 11 dígitos.']);
+            exit;
+        }
+
+        $cliente = (new Venda())->buscarClientePorCpf($cpf);
+        if (!$cliente) {
+            echo json_encode(['encontrado' => false, 'mensagem' => 'CPF não cadastrado. Digite o nome e o cliente será cadastrado ao finalizar a venda.']);
+            exit;
+        }
+
+        echo json_encode([
+            'encontrado' => true,
+            'id'         => (int) $cliente['id'],
+            'nome'       => $cliente['nome'],
+        ]);
+        exit;
+    }
+
     private function verificarLogin(): void
     {
-        if (empty($_SESSION['nome'])) {
-
-            header(
-                'Location: /lojacosmeticos_alalet/index.php?controller=auth&action=form'
-            );
-
+        if (!isset($_SESSION['usuario_id'])) {
+            header('Location: index.php?controller=auth&action=form');
             exit;
         }
     }
 
-    /**
-     * Valida a data.
-     */
-    private function dataValida(string $data): bool
+    private function mensagem(string $tipo, string $texto): void
     {
-        $date = DateTime::createFromFormat(
-            'Y-m-d',
-            $data
-        );
-
-        return $date !== false &&
-               $date->format('Y-m-d') === $data;
+        $_SESSION['flash'] = ['tipo' => $tipo, 'texto' => $texto];
     }
 
-    /**
-     * Mensagem flash.
-     */
-    private function mensagem(
-        string $tipo,
-        string $texto
-    ): void {
-
-        $_SESSION['flash'] = [
-            'tipo' => $tipo,
-            'texto' => $texto
-        ];
+    private function pegarFlash(): ?array
+    {
+        $flash = $_SESSION['flash'] ?? null;
+        unset($_SESSION['flash']);
+        return is_array($flash) ? $flash : null;
     }
 
-    /**
-     * Redireciona para a página de vendas.
-     */
-    private function redirecionar(): void
+    private function redirecionarCaixa(): void
     {
-        header(
-            'Location: /lojacosmeticos_alalet/index.php?controller=venda&action=index'
-        );
-
+        header('Location: index.php?controller=venda&action=index');
         exit;
     }
 }
