@@ -1,5 +1,9 @@
 <?php
 session_start();
+
+$baseUrl = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/');
+$baseUrl = preg_replace('#/views$#', '', $baseUrl);
+$urlProdutos = $baseUrl . '/index.php?controller=site&action=index#produtos';
 ?>
 
 <!DOCTYPE html>
@@ -13,7 +17,7 @@ session_start();
 
 <title>Cherry Make | Carrinho</title>
 
-<link rel="icon" href="/lojacosmeticos_alalet/public/assets/img/cherry.png">
+<link rel="icon" href="<?= $baseUrl ?>/public/assets/img/cherry.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,93 +56,61 @@ session_start();
         color: inherit;
     }
 
-    /* =========================
-       TOPO
-    ========================= */
 
     .top-strip {
         height: 28px;
-
         display: flex;
         align-items: center;
         justify-content: center;
-
-        background: linear-gradient(
-            90deg,
-            #99001f,
-            #b9003b,
-            #99001f
-        );
-
+        background: linear-gradient(90deg, #99001f, #b9003b, #99001f);
         color: #fff;
-
         font-size: 10px;
         font-weight: 600;
-
         letter-spacing: .8px;
     }
 
 
-    /* =========================
-       HEADER
-    ========================= */
-
     .header {
         height: 100px;
-
         padding: 0 5%;
-
         display: flex;
         align-items: center;
         justify-content: space-between;
-
         background: rgba(255, 250, 252, .97);
-
         border-bottom: 1px solid #f3d6de;
     }
 
     .logo {
         display: flex;
         align-items: center;
-
         gap: 8px;
     }
 
     .logo img {
         width: 70px;
         height: 70px;
-
         object-fit: contain;
     }
 
     .logo-text {
         color: var(--vinho);
-
         font-family: "Bodoni Moda", Georgia, serif;
-
         font-size: 35px;
-
         line-height: .8;
     }
 
     .logo-text span {
         display: block;
-
         margin-left: 13px;
-
         color: var(--rosa);
-
         font-family: "Allura", cursive;
-
         font-size: 32px;
     }
 
     .back {
         color: var(--vinho);
-
         font-size: 12px;
         font-weight: 600;
-
         transition: .2s;
     }
 
@@ -147,94 +119,60 @@ session_start();
     }
 
 
-    /* =========================
-       CONTEÚDO
-    ========================= */
-
     .container {
         width: 90%;
         max-width: 1200px;
-
         margin: 55px auto;
     }
 
     .title {
         text-align: center;
-
         margin-bottom: 40px;
     }
 
     .title h1 {
         color: var(--vinho);
-
         font-family: "Bodoni Moda", Georgia, serif;
-
         font-size: 32px;
-
         letter-spacing: 1px;
     }
 
     .title p {
         color: #87626c;
-
         font-size: 12px;
-
         margin-top: 7px;
     }
 
 
-    /* =========================
-       LAYOUT
-    ========================= */
-
     .cart-layout {
         display: grid;
-
         grid-template-columns: 1fr 350px;
-
         gap: 30px;
-
         align-items: start;
     }
 
 
-    /* =========================
-       LISTA
-    ========================= */
-
     .cart-products {
         background: #fff;
-
         border: 1px solid var(--borda);
-
         border-radius: 15px;
-
         overflow: hidden;
     }
 
     .cart-header {
         padding: 18px 25px;
-
         border-bottom: 1px solid #f2dce2;
-
         color: var(--vinho);
-
         font-family: "Bodoni Moda", Georgia, serif;
-
         font-size: 17px;
     }
 
     .cart-item {
         padding: 20px;
-
         display: grid;
-
         grid-template-columns: 100px 1fr auto;
-
         gap: 20px;
-
         align-items: center;
-
         border-bottom: 1px solid #f3e3e7;
     }
 
@@ -242,94 +180,60 @@ session_start();
         border-bottom: 0;
     }
 
-
-    /* =========================
-       IMAGEM
-    ========================= */
+  
 
     .product-image {
         width: 100px;
         height: 100px;
-
         border-radius: 12px;
-
         background: var(--rosa-claro);
-
         display: flex;
-
         align-items: center;
         justify-content: center;
-
         overflow: hidden;
     }
 
     .product-image img {
         width: 100%;
         height: 100%;
-
         object-fit: contain;
     }
 
-
-    /* =========================
-       INFORMAÇÕES
-    ========================= */
-
     .product-info h3 {
         color: var(--texto);
-
         font-family: "Bodoni Moda", Georgia, serif;
-
         font-size: 17px;
-
         margin-bottom: 8px;
     }
 
     .product-price {
         color: var(--rosa);
-
         font-size: 13px;
-
         font-weight: 600;
     }
 
 
-    /* =========================
-       AÇÕES
-    ========================= */
-
     .actions {
         display: flex;
-
         align-items: center;
-
         gap: 20px;
     }
 
     .quantity {
         display: flex;
-
         align-items: center;
-
         border: 1px solid #e5c4ce;
-
         border-radius: 7px;
-
         overflow: hidden;
     }
 
     .quantity button {
         width: 30px;
         height: 30px;
-
         border: 0;
-
         background: #fff;
-
         color: var(--vinho);
-
         font-size: 16px;
-
         cursor: pointer;
     }
 
@@ -339,37 +243,25 @@ session_start();
 
     .quantity span {
         width: 30px;
-
         text-align: center;
-
         font-size: 12px;
-
         font-weight: 600;
     }
 
     .subtotal {
         min-width: 85px;
-
         text-align: right;
-
         color: var(--vinho);
-
         font-size: 14px;
-
         font-weight: 700;
     }
 
     .remove {
         border: 0;
-
         background: transparent;
-
         color: #b77a88;
-
         font-size: 18px;
-
         cursor: pointer;
-
         transition: .2s;
     }
 
@@ -378,43 +270,27 @@ session_start();
     }
 
 
-    /* =========================
-       RESUMO
-    ========================= */
-
     .summary {
         background: #fff;
-
         border: 1px solid var(--borda);
-
         border-radius: 15px;
-
         padding: 27px;
-
         position: sticky;
-
         top: 25px;
     }
 
     .summary h2 {
         color: var(--vinho);
-
         font-family: "Bodoni Moda", Georgia, serif;
-
         font-size: 21px;
-
         margin-bottom: 25px;
     }
 
     .summary-row {
         display: flex;
-
         justify-content: space-between;
-
         margin-bottom: 14px;
-
         font-size: 12px;
-
         color: #76535e;
     }
 
@@ -424,95 +300,59 @@ session_start();
 
     .line {
         height: 1px;
-
         background: #f1dce2;
-
         margin: 22px 0;
     }
 
     .total {
         display: flex;
-
         justify-content: space-between;
-
         align-items: center;
     }
 
     .total span {
         font-size: 14px;
-
         font-weight: 600;
     }
 
     .total strong {
         color: var(--vinho);
-
         font-size: 23px;
     }
 
 
-    /* =========================
-       BOTÃO FINALIZAR
-    ========================= */
-
     .checkout {
         width: 100%;
-
         margin-top: 25px;
-
         height: 45px;
-
         border: 0;
-
         border-radius: 8px;
-
         background: var(--vinho);
-
         color: #fff;
-
         font-size: 11px;
-
         font-weight: 700;
-
         letter-spacing: .5px;
-
         cursor: pointer;
-
         transition: .2s;
     }
 
     .checkout:hover {
         background: var(--vinho2);
-
         transform: translateY(-2px);
     }
 
 
-    /* =========================
-       LIMPAR
-    ========================= */
-
     .clear {
         width: 100%;
-
         margin-top: 10px;
-
         height: 40px;
-
         border: 1px solid #e2bbc7;
-
         border-radius: 8px;
-
         background: #fff;
-
         color: var(--vinho);
-
         font-size: 10px;
-
         font-weight: 600;
-
         cursor: pointer;
-
         transition: .2s;
     }
 
@@ -521,87 +361,53 @@ session_start();
     }
 
 
-    /* =========================
-       CONTINUAR
-    ========================= */
-
     .continue {
         display: block;
-
         text-align: center;
-
         margin-top: 15px;
-
         color: var(--rosa);
-
         font-size: 10px;
-
         font-weight: 600;
     }
 
 
-    /* =========================
-       CARRINHO VAZIO
-    ========================= */
-
     .empty {
         display: none;
-
         background: #fff;
-
         border: 1px solid var(--borda);
-
         border-radius: 15px;
-
         padding: 70px 20px;
-
         text-align: center;
     }
 
     .empty-icon {
         font-size: 45px;
-
         margin-bottom: 15px;
     }
 
     .empty h2 {
         color: var(--vinho);
-
         font-family: "Bodoni Moda", Georgia, serif;
-
         font-size: 24px;
-
         margin-bottom: 8px;
     }
 
     .empty p {
         color: #87626c;
-
         font-size: 12px;
-
         margin-bottom: 22px;
     }
 
     .empty a {
         display: inline-block;
-
         padding: 12px 25px;
-
         border-radius: 7px;
-
         background: var(--vinho);
-
         color: #fff;
-
         font-size: 11px;
-
         font-weight: 600;
     }
 
-
-    /* =========================
-       RESPONSIVO
-    ========================= */
 
     @media(max-width: 850px) {
 
@@ -615,18 +421,15 @@ session_start();
 
     }
 
-
     @media(max-width: 600px) {
 
         .header {
             height: 80px;
-
             padding: 0 4%;
         }
 
         .logo img {
             width: 52px;
-
             height: 52px;
         }
 
@@ -640,7 +443,6 @@ session_start();
 
         .container {
             width: 94%;
-
             margin: 35px auto;
         }
 
@@ -650,13 +452,11 @@ session_start();
 
         .product-image {
             width: 75px;
-
             height: 75px;
         }
 
         .actions {
             grid-column: 1 / -1;
-
             justify-content: space-between;
         }
 
@@ -674,25 +474,17 @@ session_start();
 <body>
 
 
-<!-- =========================
-     TOPO
-========================= -->
-
 <div class="top-strip">
 
-    ♥ FRETE GRÁTIS PARA TODO O BRASIL EM COMPRAS ACIMA DE R$150,00 ♥
+    ♥ FRETE GRÁTIS PARA TODO O BRASIL EM COMPRAS ACIMA DE R$99,90 ♥
 
 </div>
 
 
-<!-- =========================
-     HEADER
-========================= -->
-
 <header class="header">
 
     <a
-        href="/lojacosmeticos_alalet/"
+        href="<?= $baseUrl ?>/index.php?controller=site&action=index"
         class="logo"
     >
 
@@ -710,9 +502,8 @@ session_start();
 
 
     <a
-        href="/lojacosmeticos_alalet/views/site.php"
-        class="back"
-    >
+        href="<?= $urlProdutos ?>"
+        class="back">
 
         ← CONTINUAR COMPRANDO
 
@@ -720,10 +511,6 @@ session_start();
 
 </header>
 
-
-<!-- =========================
-     CONTEÚDO
-========================= -->
 
 <main class="container">
 
@@ -741,17 +528,11 @@ session_start();
     </div>
 
 
-    <!-- =========================
-         CARRINHO
-    ========================= -->
-
     <div
         class="cart-layout"
         id="cartLayout"
     >
 
-
-        <!-- PRODUTOS -->
 
         <section class="cart-products">
 
@@ -768,10 +549,6 @@ session_start();
 
         </section>
 
-
-        <!-- =========================
-             RESUMO
-        ========================= -->
 
         <aside class="summary">
 
@@ -813,8 +590,8 @@ session_start();
                     Frete
                 </span>
 
-                <strong>
-                    A calcular
+                <strong id="frete">
+                    R$ 0,00
                 </strong>
 
             </div>
@@ -835,8 +612,6 @@ session_start();
 
             </div>
 
-
-            <!-- BOTÃO QUE AGORA ABRE O PAGAMENTO -->
 
             <button
                 type="button"
@@ -860,10 +635,7 @@ session_start();
             </button>
 
 
-            <a
-                href="/lojacosmeticos_alalet/views/site.php"
-                class="continue"
-            >
+            <a href="<?= $urlProdutos ?>" class="continue">
 
                 ← Continuar comprando
 
@@ -875,10 +647,6 @@ session_start();
 
     </div>
 
-
-    <!-- =========================
-         CARRINHO VAZIO
-    ========================= -->
 
     <div
         class="empty"
@@ -900,15 +668,9 @@ session_start();
             Que tal escolher alguns produtos incríveis?
         </p>
 
-
-        <a
-            href="/lojacosmeticos_alalet/views/site.php#produtos"
-        >
-
+        <a href="<?= $urlProdutos ?>">
             VER PRODUTOS
-
         </a>
-
 
     </div>
 
@@ -919,9 +681,122 @@ session_start();
 <script>
 
 
-    /* =========================================
-       CARREGAR CARRINHO
-    ========================================= */
+    const BASE_URL = '<?= $baseUrl ?>';
+
+ 
+    const PASTA_IMAGENS = '/public/assets/img/';
+
+    const IMAGEM_PADRAO =
+        BASE_URL + PASTA_IMAGENS + 'cherry.png';
+
+
+    function caminhoImagem(img) {
+
+        if (!img) {
+
+            return IMAGEM_PADRAO;
+
+        }
+
+        img = String(img).trim();
+
+        if (
+            /^(https?:)?\/\//.test(img) ||
+            img.indexOf('data:') === 0
+        ) {
+
+            return img;
+
+        }
+
+        const posicao = img.lastIndexOf('public/');
+
+        if (posicao !== -1) {
+
+            return BASE_URL + '/' + img.substring(posicao);
+
+        }
+
+        return BASE_URL + PASTA_IMAGENS + img.replace(/^(\.\.?\/|\/)+/, '');
+
+    }
+
+
+    const IMAGENS_TENTATIVAS = {};
+
+    function listaCaminhos(img) {
+
+        const lista = [caminhoImagem(img)];
+
+        if (img) {
+
+            let nome = String(img).trim().split('?')[0];
+
+            nome = nome.substring(nome.lastIndexOf('/') + 1);
+
+            if (nome) {
+
+                [
+                    '/public/assets/img/',
+                    '/public/assets/img/produtos/',
+                    '/public/uploads/',
+                    '/public/uploads/produtos/',
+                    '/uploads/',
+                    '/assets/img/',
+                    '/img/'
+                ].forEach(function(pasta) {
+
+                    const candidato = BASE_URL + pasta + nome;
+
+                    if (lista.indexOf(candidato) === -1) {
+
+                        lista.push(candidato);
+
+                    }
+
+                });
+
+            }
+
+        }
+
+        lista.push(IMAGEM_PADRAO);
+
+        return lista;
+
+    }
+
+    function tentarProximaImagem(el, index) {
+
+        const lista = IMAGENS_TENTATIVAS[index] || [IMAGEM_PADRAO];
+
+        const pos =
+            Number(el.getAttribute('data-tentativa') || 0) + 1;
+
+        if (pos >= lista.length) {
+
+            el.onerror = null;
+
+            return;
+
+        }
+
+        el.setAttribute('data-tentativa', pos);
+
+        el.src = lista[pos];
+
+    }
+
+    function escaparHtml(texto) {
+
+      
+        const caixa = document.createElement('div');
+
+        caixa.textContent = String(texto);
+
+        return caixa.innerHTML.replace(/"/g, '&quot;');
+
+    }
 
     function obterCarrinho() {
 
@@ -944,11 +819,6 @@ session_start();
 
     }
 
-
-    /* =========================================
-       SALVAR CARRINHO
-    ========================================= */
-
     function salvarCarrinho(carrinho) {
 
         localStorage.setItem(
@@ -959,10 +829,25 @@ session_start();
     }
 
 
-    /* =========================================
-       FORMATAR PREÇO
-    ========================================= */
+    const FRETE_FIXO = 15.00;
 
+    const LIMITE_FRETE_GRATIS = 99.90;
+
+    function calcularFreteLoja(subtotal) {
+
+        if (subtotal <= 0) {
+
+            return 0;
+
+        }
+
+        return subtotal > LIMITE_FRETE_GRATIS
+            ? 0
+            : FRETE_FIXO;
+
+    }
+
+    
     function formatarPreco(preco) {
 
         return 'R$ ' +
@@ -972,10 +857,6 @@ session_start();
 
     }
 
-
-    /* =========================================
-       MOSTRAR CARRINHO
-    ========================================= */
 
     function mostrarCarrinho() {
 
@@ -1002,10 +883,6 @@ session_start();
         cartItems.innerHTML = '';
 
 
-        /* =========================
-           CARRINHO VAZIO
-        ========================= */
-
         if (
             !Array.isArray(carrinho) ||
             carrinho.length === 0
@@ -1024,10 +901,6 @@ session_start();
 
         emptyCart.style.display = 'none';
 
-
-        /* =========================
-           PRODUTOS
-        ========================= */
 
         carrinho.forEach(
             function(produto, index) {
@@ -1053,6 +926,31 @@ session_start();
                 quantidadeTotal += quantidade;
 
 
+                const imagemOriginal =
+                    produto.imagem ||
+                    produto.foto ||
+                    produto.img ||
+                    produto.imagem_url ||
+                    produto.imagem_principal ||
+                    produto.foto_principal ||
+                    produto.url_imagem ||
+                    produto.image ||
+                    '';
+
+                IMAGENS_TENTATIVAS[index] =
+                    listaCaminhos(imagemOriginal);
+
+                const imagemSrc =
+                    escaparHtml(
+                        IMAGENS_TENTATIVAS[index][0]
+                    );
+
+                const nomeSeguro =
+                    escaparHtml(
+                        produto.nome || 'Produto'
+                    );
+
+
                 const item =
                     document.createElement('div');
 
@@ -1066,8 +964,9 @@ session_start();
                     <div class="product-image">
 
                         <img
-                            src="${produto.imagem || ''}"
-                            alt="${produto.nome || 'Produto'}"
+                            src="${imagemSrc}"
+                            alt="${nomeSeguro}"
+                            onerror="tentarProximaImagem(this, ${index})"
                         >
 
                     </div>
@@ -1076,7 +975,7 @@ session_start();
                     <div class="product-info">
 
                         <h3>
-                            ${produto.nome || 'Produto'}
+                            ${nomeSeguro}
                         </h3>
 
                         <div class="product-price">
@@ -1154,10 +1053,6 @@ session_start();
         );
 
 
-        /* =========================
-           ATUALIZAR RESUMO
-        ========================= */
-
         document.getElementById('totalItens')
             .textContent =
             quantidadeTotal;
@@ -1168,16 +1063,21 @@ session_start();
             formatarPreco(total);
 
 
+        const valorFrete =
+            calcularFreteLoja(total);
+
+        document.getElementById('frete')
+            .textContent =
+            valorFrete > 0
+            ? formatarPreco(valorFrete)
+            : 'Grátis';
+
         document.getElementById('total')
             .textContent =
-            formatarPreco(total);
+            formatarPreco(total + valorFrete);
 
     }
 
-
-    /* =========================================
-       AUMENTAR QUANTIDADE
-    ========================================= */
 
     function aumentarQuantidade(index) {
 
@@ -1185,9 +1085,7 @@ session_start();
             obterCarrinho();
 
 
-        if (
-            !carrinho[index]
-        ) {
+        if (!carrinho[index]) {
 
             return;
 
@@ -1206,19 +1104,13 @@ session_start();
     }
 
 
-    /* =========================================
-       DIMINUIR QUANTIDADE
-    ========================================= */
-
     function diminuirQuantidade(index) {
 
         const carrinho =
             obterCarrinho();
 
 
-        if (
-            !carrinho[index]
-        ) {
+        if (!carrinho[index]) {
 
             return;
 
@@ -1248,20 +1140,14 @@ session_start();
 
     }
 
-
-    /* =========================================
-       REMOVER PRODUTO
-    ========================================= */
-
+    
     function removerProduto(index) {
 
         const carrinho =
             obterCarrinho();
 
 
-        if (
-            !carrinho[index]
-        ) {
+        if (!carrinho[index]) {
 
             return;
 
@@ -1281,10 +1167,6 @@ session_start();
 
     }
 
-
-    /* =========================================
-       LIMPAR CARRINHO
-    ========================================= */
 
     function limparCarrinho() {
 
@@ -1306,17 +1188,11 @@ session_start();
     }
 
 
-    /* =========================================
-       FINALIZAR COMPRA
-    ========================================= */
-
     function finalizarCompra() {
 
         const carrinho =
             obterCarrinho();
 
-
-        /* Verifica se o carrinho possui produtos */
 
         if (
             !Array.isArray(carrinho) ||
@@ -1332,22 +1208,11 @@ session_start();
         }
 
 
-        /*
-         * O carrinho já está salvo no localStorage.
-         *
-         * Agora o cliente vai diretamente
-         * para a página de pagamento.
-         */
-
         window.location.href =
-            '/lojacosmeticos_alalet/views/pagamento.php';
+            BASE_URL + '/index.php?controller=checkout&action=index';
 
     }
 
-
-    /* =========================================
-       INICIAR
-    ========================================= */
 
     document.addEventListener(
         'DOMContentLoaded',
