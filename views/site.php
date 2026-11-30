@@ -2,15 +2,6 @@
 
 $nome = $_SESSION['nome'] ?? 'Cliente';
 
-/*
-|--------------------------------------------------------------------------
-| Produtos vindos do banco
-|--------------------------------------------------------------------------
-| O SiteController envia os produtos encontrados na tabela `produto`.
-| As imagens e preços abaixo são apenas fallback para manter o visual
-| original enquanto esses campos não existirem na tabela.
-*/
-
 $produtos = $produtos ?? [];
 $categorias = $categorias ?? [];
 
@@ -33,22 +24,20 @@ $imagensProdutos = [
     'Hidratante Labial - Lip Kiss' => 'public/assets/img/hidratantelabial.png',
     'Paleta 3 em 1 - Berry Dreams' => 'public/assets/img/paleta2.png',
     'Necessaire - Beauty Case' => 'public/assets/img/bolsa.png',
-    'Blush - Rosé Kiss' => 'public/assets/img/blushliquido.png',
-    'Batom Líquido - Ruby' => 'public/assets/img/batomliquido.png',
+    'Blush - Rosé Kiss' => 'public/assets/img/bliquido.png',
+    'Batom Líquido - Ruby' => 'public/assets/img/batons.png',
     'Curvex - Lash Curl' => 'public/assets/img/curvex.png',
     'Delineador - Eye Crush' => 'public/assets/img/delineador.png',
     'Espelho - Beauty Mirror' => 'public/assets/img/espelho.png',
     'Faixa de cabelo - Sweet Band' => 'public/assets/img/faixa.png',
     'Primer  - Velvet Blur' => 'public/assets/img/primercreme.png',
-    'Gloss Rosa - Candy Gloss' => 'public/assets/img/glossrosa.png',
+    'Gloss Rosa - Candy Gloss' => 'public/assets/img/grosa.png',
     'Sérum Primer Hidratante  - Glass Skin' => 'public/assets/img/serum.png',
-    'Gloss Vermelho - Love Potion' => 'public/assets/img/glosspotion.png',
+    'Gloss Vermelho - Love Potion' => 'public/assets/img/gpotion.png',
     'Cherry Mystery Box' => 'public/assets/img/cherrybox.png',
     'Cola de Cílios - Super Glue' => 'public/assets/img/cola.png',
 ];
 
-// Normaliza espaços para que pequenos erros de digitação no banco não
-// façam vários produtos caírem na mesma imagem padrão.
 $imagensProdutosNormalizadas = [];
 foreach ($imagensProdutos as $nome => $caminho) {
     $chave = mb_strtolower(preg_replace('/\s+/', ' ', trim($nome)), 'UTF-8');
@@ -68,6 +57,7 @@ $precosProdutos = [
     'Corretivo líquido - Flawless' => '29,90',
     'Gloss - Cherry Glow' => '39,90',
     'Sérum Primer Hidratante - Glass Skin' => '39,90',
+    'Gloss Rosa - Candy Gloss' => '25.00',
     'Esponja de Maquiagem - Red Blend' => '9,90',
     'Gel de Sobrancelha - Beaty Brows' => '9,90',
     'Iluminador Prateado - Metalic Cherry' => '19,90',
@@ -79,11 +69,6 @@ $precosProdutos = [
     'Cherry Mystery Box' => '59,90',
 ];
 
-/*
-|--------------------------------------------------------------------------
-| Imagens do carrossel
-|--------------------------------------------------------------------------
-*/
 
 $heroImagens = [
     'public/assets/img/carrossel10.png',
@@ -104,7 +89,7 @@ $heroImagens = [
 
     <title>Cherry Make | Site Oficial</title>
 
-    <link rel="icon" href="/lojacosmeticos_alalet/public/assets/img/cherry.png">
+    <link rel="icon" href="public/assets/img/cherry.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
 
@@ -115,1018 +100,31 @@ $heroImagens = [
         rel="stylesheet"
     >
 
-    <style>
+    <link rel="stylesheet" href="public/assets/css/cherry.css">
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    <link rel="stylesheet" href="public/assets/css/site_variacoes.css">
 
-        :root {
-            --vinho: #a9002c;
-            --vinho2: #82001f;
-            --rosa: #e85d83;
-            --rosa-claro: #fff4f7;
-            --rosa-bg: #fde8ee;
-            --texto: #4d202b;
-            --branco: #fff;
-            --borda: #f0c8d2;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: "Poppins", Arial, sans-serif;
-            color: var(--texto);
-            background: #fff;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        button {
-            font-family: inherit;
-        }
-
-        /* =====================================================
-           TOPO
-        ===================================================== */
-
-        .top-strip {
-            height: 28px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(
-                90deg,
-                #99001f,
-                #b9003b,
-                #99001f
-            );
-            color: #fff;
-            font-size: 10px;
-            font-weight: 600;
-            letter-spacing: .8px;
-        }
-
-        /* =====================================================
-           HEADER
-        ===================================================== */
-
-        .header {
-            min-height: 92px;
-            padding: 0 3.8%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-            background: rgba(255, 250, 252, .98);
-            border-bottom: 1px solid #f3d6de;
-            position: relative;
-            z-index: 20;
-        }
-
-        .site-brand-group {
-            display: flex;
-            align-items: center;
-            min-width: 245px;
-            flex: 0 0 245px;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            min-width: 230px;
-        }
-
-        .logo img {
-            width: 68px;
-            height: 68px;
-            object-fit: contain;
-            border-radius: 50%;
-        }
-
-        .logo-text {
-            color: var(--vinho);
-            font-family: "Bodoni Moda", Georgia, serif;
-            font-size: 32px;
-            line-height: .8;
-        }
-
-        .logo-text span {
-            display: block;
-            margin-left: 11px;
-            color: var(--rosa);
-            font-family: "Allura", cursive;
-            font-size: 29px;
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 12px;
-            margin-left: auto;
-        }
-
-        .header-action {
-            height: 42px;
-            min-width: 42px;
-            padding: 0 15px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            border: 1px solid #efc8d3;
-            border-radius: 24px;
-            background: #fff;
-            color: var(--vinho);
-            font-size: 11px;
-            font-weight: 700;
-            transition: .2s;
-            box-shadow: 0 2px 8px rgba(120,0,30,.04);
-        }
-
-        .header-action:hover {
-            background: #fff0f4;
-            border-color: #eab4c4;
-            transform: translateY(-1px);
-        }
-
-        .header-action.login {
-            padding-right: 17px;
-        }
-
-        .header-action svg {
-            width: 18px;
-            height: 18px;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 1.8;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        .header-action.cart {
-            width: 42px;
-            padding: 0;
-            position: relative;
-        }
-
-        .header-action.cart svg {
-            width: 19px;
-            height: 19px;
-        }
-
-        .cart-badge {
-            position: absolute;
-            right: -5px;
-            top: -6px;
-            width: 17px;
-            height: 17px;
-            border-radius: 50%;
-            background: var(--vinho);
-            color: #fff;
-            font-size: 9px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-        }
-
-        /* =====================================================
-           PESQUISA
-        ===================================================== */
-
-        .header-search {
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            width: min(620px, calc(100% - 520px));
-            max-width: 620px;
-            min-width: 320px;
-            height: 46px;
-            display: flex;
-            align-items: center;
-            border: 1px solid #efcfd8;
-            border-radius: 25px;
-            background: #fff;
-            overflow: hidden;
-            box-shadow: 0 2px 10px rgba(120,0,30,.05);
-        }
-
-        .header-search input {
-            flex: 1;
-            height: 100%;
-            border: 0;
-            outline: 0;
-            background: transparent;
-            padding: 0 18px 0 22px;
-            color: #6e4a55;
-            font-family: inherit;
-            font-size: 12px;
-        }
-
-        .header-search input::placeholder { color: #8791a5; }
-
-        .header-search button {
-            width: 44px;
-            height: 44px;
-            margin-right: 1px;
-            border: 0;
-            border-radius: 50%;
-            background: var(--vinho);
-            color: #fff;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .header-search button:hover { background: var(--vinho2); }
-
-        .search-icon {
-            width: 18px;
-            height: 18px;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 2;
-            stroke-linecap: round;
-        }
-
-        /* =====================================================
-           CATEGORIAS VINDAS DO BANCO
-        ===================================================== */
-
-        .categories-bar {
-            min-height: 68px;
-            padding: 9px 3.8%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            background: #fff6f8;
-            border-bottom: 1px solid #f3d6de;
-            overflow-x: auto;
-            scrollbar-width: none;
-        }
-
-        .categories-bar::-webkit-scrollbar { display: none; }
-
-        .category-item {
-            flex: 0 0 auto;
-            min-width: 116px;
-            height: 42px;
-            padding: 0 22px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-            border: 1px solid #f0d3dc;
-            border-radius: 24px;
-            background: #fff;
-            color: var(--vinho);
-            font-size: 10px;
-            font-weight: 600;
-            white-space: nowrap;
-            transition: .2s;
-        }
-
-        .category-item:hover, .category-item.active {
-            background: var(--vinho);
-            border-color: var(--vinho);
-            color: #fff;
-        }
-
-        .category-icon {
-            width: 17px;
-            height: 17px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .category-icon svg {
-            width: 17px;
-            height: 17px;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 1.7;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        .category-empty {
-            width: 100%;
-            text-align: center;
-            color: #80616a;
-            font-size: 11px;
-        }
-
-        /* =====================================================
-           CARROSSEL
-        ===================================================== */
-
-        .hero {
-            position: relative;
-            width: 100%;
-            height: 540px;
-            overflow: hidden;
-            background: #fde8ee;
-        }
-
-        .hero-slider {
-            position: relative;
-            width: 100%;
-            height: 100%;
-        }
-
-        .hero-slide {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 1s ease, visibility 1s ease;
-        }
-
-        .hero-slide.active {
-            opacity: 1;
-            visibility: visible;
-            z-index: 1;
-        }
-
-        .hero-slide img {
-            width: 100%;
-            height: 100%;
-            display: block;
-            object-fit: cover;
-            object-position: center;
-        }
-
-        .hero-controls {
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 20px;
-            z-index: 5;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .hero-dot {
-            width: 10px;
-            height: 10px;
-            padding: 0;
-            border: 2px solid #fff;
-            border-radius: 50%;
-            background: rgba(169, 0, 44, .35);
-            cursor: pointer;
-            transition: .25s;
-        }
-
-        .hero-dot.active {
-            width: 28px;
-            border-radius: 20px;
-            background: var(--vinho);
-        }
-
-        .hero-arrow {
-            position: absolute;
-            top: 50%;
-            z-index: 5;
-            transform: translateY(-50%);
-            width: 42px;
-            height: 42px;
-            border: 0;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, .82);
-            color: var(--vinho);
-            font-size: 24px;
-            line-height: 1;
-            cursor: pointer;
-            box-shadow: 0 5px 18px rgba(80, 0, 20, .12);
-            transition: .2s;
-        }
-
-        .hero-arrow:hover {
-            background: #fff;
-            transform: translateY(-50%) scale(1.05);
-        }
-
-        .hero-prev {
-            left: 22px;
-        }
-
-        .hero-next {
-            right: 22px;
-        }
-
-        /* =====================================================
-           BENEFÍCIOS
-        ===================================================== */
-
-        .benefits {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            padding: 22px 7%;
-            background: #fff9fb;
-            border-bottom: 1px solid #f3dce2;
-        }
-
-        .benefit {
-            min-height: 72px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            text-align: left;
-            border-right: 1px solid #f0ccd6;
-        }
-
-        .benefit:last-child {
-            border: 0;
-        }
-
-        .benefit-icon {
-            color: var(--rosa);
-            font-size: 25px;
-        }
-
-        .benefit strong {
-            display: block;
-            color: var(--vinho);
-            font-size: 10px;
-            letter-spacing: .3px;
-            margin-bottom: 5px;
-        }
-
-        .benefit span {
-            display: block;
-            font-size: 9px;
-            color: #6f4a53;
-            line-height: 1.5;
-        }
-
-        /* =====================================================
-           PRODUTOS
-        ===================================================== */
-
-        .products-section {
-            padding: 64px 4.5% 55px;
-            background: #fff;
-        }
-
-        .section-title {
-            text-align:center; color:var(--vinho); font-family:"Bodoni Moda",Georgia,serif;
-            font-size:38px; line-height:1.15; font-weight:600; letter-spacing:.2px; margin-bottom:8px;
-        }
-
-        .product-grid {
-            max-width: 1250px;
-            margin: 28px auto 0;
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 18px;
-        }
-
-        .product-card {
-            min-height: 305px;
-            padding: 14px 12px 16px;
-            border-radius: 12px;
-            background: #fff;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-end;
-            transition: .25s;
-        }
-
-        .product-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 25px rgba(120, 0, 30, .08);
-        }
-
-        .product-image {
-            width: 100%;
-            height: 190px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 8px;
-        }
-
-        .product-image img {
-            width: 100%;
-            height: 190px;
-            max-width: 100%;
-            max-height: 190px;
-            object-fit: contain;
-            display: block;
-        }
-
-        .product-name {
-            min-height: 38px;
-            text-align: center;
-            font-size: 10px;
-            line-height: 1.45;
-            color: #3f3336;
-        }
-
-        .price {
-            color: var(--rosa);
-            font-weight: 600;
-            font-size: 11px;
-            margin: 5px 0 9px;
-        }
-
-        .buy {
-            width: 100%;
-            border: 0;
-            border-radius: 5px;
-            background: var(--vinho);
-            color: #fff;
-            height: 28px;
-            font-size: 9px;
-            font-weight: 700;
-            letter-spacing: .5px;
-            cursor: pointer;
-            transition: .2s;
-        }
-
-        .buy:hover {
-            background: #7c001d;
-        }
-
-        /* =====================================================
-           CARD DE DETALHES DO PRODUTO
-        ===================================================== */
-
-        .product-card {
-            cursor: pointer;
-        }
-
-        .product-modal {
-            position: fixed;
-            inset: 0;
-            z-index: 99999;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            background: rgba(60, 0, 20, .55);
-        }
-
-        .product-modal.active {
-            display: flex;
-        }
-
-        .product-modal-box {
-            position: relative;
-            width: min(760px, 95vw);
-            max-height: 90vh;
-            overflow: auto;
-            display: grid;
-            grid-template-columns: 42% 58%;
-            background: #fff;
-            border-radius: 18px;
-            box-shadow: 0 20px 60px rgba(80, 0, 20, .25);
-        }
-
-        .product-modal-image {
-            min-height: 390px;
-            padding: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--rosa-claro);
-        }
-
-        .product-modal-image img {
-            width: 100%;
-            max-height: 350px;
-            object-fit: contain;
-        }
-
-        .product-modal-content {
-            padding: 38px;
-        }
-
-        .product-modal-close {
-            position: absolute;
-            top: 12px;
-            right: 15px;
-            width: 34px;
-            height: 34px;
-            border: 0;
-            border-radius: 50%;
-            background: #fff;
-            color: var(--vinho);
-            font-size: 23px;
-            cursor: pointer;
-            box-shadow: 0 3px 12px rgba(80, 0, 20, .12);
-        }
-
-        .product-modal-category {
-            color: var(--rosa);
-            font-size: 10px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 8px;
-        }
-
-        .product-modal-content h2 {
-            color: var(--vinho);
-            font-family: "Bodoni Moda", Georgia, serif;
-            font-size: 25px;
-            line-height: 1.25;
-            margin-bottom: 8px;
-        }
-
-        .product-modal-brand {
-            color: #80616a;
-            font-size: 11px;
-            margin-bottom: 18px;
-        }
-
-        .product-modal-description {
-            color: #5d4a50;
-            font-size: 12px;
-            line-height: 1.8;
-            margin-bottom: 18px;
-        }
-
-        .product-modal-stock {
-            display: inline-block;
-            padding: 7px 11px;
-            border-radius: 20px;
-            background: var(--rosa-claro);
-            color: var(--vinho);
-            font-size: 10px;
-            font-weight: 600;
-            margin-bottom: 18px;
-        }
-
-        .product-modal-buy {
-            width: 100%;
-            min-height: 42px;
-            border: 0;
-            border-radius: 7px;
-            background: var(--vinho);
-            color: #fff;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: .6px;
-            cursor: pointer;
-        }
-
-        .product-modal-buy:disabled {
-            background: #c8b5bb;
-            cursor: not-allowed;
-        }
-
-        @media(max-width:700px) {
-            .product-modal-box {
-                grid-template-columns: 1fr;
-            }
-
-            .product-modal-image {
-                min-height: 240px;
-            }
-
-            .product-modal-image img {
-                max-height: 220px;
-            }
-
-            .product-modal-content {
-                padding: 25px;
-            }
-        }
-
-        /* =====================================================
-           NEWSLETTER
-        ===================================================== */
-
-        .newsletter {
-            min-height: 92px;
-            padding: 20px 8%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 55px;
-
-            background:
-                radial-gradient(
-                    circle at 4% 50%,
-                    #c51d48 0 4px,
-                    transparent 5px
-                ),
-                radial-gradient(
-                    circle at 8% 75%,
-                    #ef8da6 0 3px,
-                    transparent 4px
-                ),
-                linear-gradient(
-                    90deg,
-                    #fff0f4,
-                    #ffe4eb,
-                    #fff0f4
-                );
-        }
-
-        .newsletter h3 {
-            color: var(--vinho);
-            font-size: 13px;
-            letter-spacing: 1px;
-        }
-
-        .newsletter p {
-            font-size: 9px;
-            margin-top: 3px;
-        }
-
-        .news-form {
-            display: flex;
-            width: 360px;
-            height: 34px;
-        }
-
-        .news-form input {
-            flex: 1;
-            border: 0;
-            outline: 0;
-            border-radius: 18px 0 0 18px;
-            padding: 0 16px;
-            font-size: 9px;
-        }
-
-        .news-form button {
-            width: 115px;
-            border: 0;
-            border-radius: 0 18px 18px 0;
-            background: var(--vinho);
-            color: #fff;
-            font-size: 9px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        /* =====================================================
-           FOOTER
-        ===================================================== */
-
-        .footer {
-            padding: 42px 8% 15px;
-            color: #fff;
-            background: linear-gradient(
-                110deg,
-                #99001f,
-                #b40035 55%,
-                #89001e
-            );
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns:
-                1.4fr
-                1fr
-                1fr
-                1.2fr
-                1.2fr;
-            gap: 35px;
-        }
-
-        .footer-brand {
-            font-family: "Bodoni Moda", Georgia, serif;
-            font-size: 27px;
-        }
-
-        .footer-brand span {
-            font-family: "Allura", cursive;
-            color: #f5a4b8;
-        }
-
-        .footer p,
-        .footer a {
-            font-size: 9px;
-            line-height: 2;
-            color: #ffeef3;
-        }
-
-        .footer h4 {
-            font-size: 10px;
-            margin-bottom: 10px;
-            letter-spacing: .5px;
-        }
-
-        .social {
-            display: flex;
-            gap: 10px;
-            margin-top: 10px;
-        }
-
-        .social span {
-            width: 22px;
-            height: 22px;
-            border: 1px solid #f7b1c3;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 10px;
-        }
-
-        .copyright {
-            margin-top: 22px;
-            padding-top: 12px;
-            text-align: center;
-            border-top: 1px solid rgba(255, 255, 255, .16);
-            font-size: 8px;
-            color: #f7cbd6;
-        }
-
-        /* =====================================================
-           RESPONSIVO
-        ===================================================== */
-
-        @media(max-width:1100px) {
-
-            .site-brand-group {min-width:210px;flex-basis:210px;}
-
-            .header {
-                padding: 0 3%;
-                gap: 16px;
-            }
-
-            .logo {
-                min-width: 190px;
-            }
-
-            .header-search {
-                width: min(520px, calc(100% - 440px));
-                min-width: 280px;
-            }
-
-            .product-grid {
-                grid-template-columns: repeat(4, 1fr);
-            }
-        }
-
-        @media(max-width:850px) {
-
-            .header {height:auto;min-height:82px;padding:12px 5%;gap:10px;}
-            .header-search {position:relative;left:auto;transform:none;width:100%;min-width:0;max-width:none;order:3;}
-            .header {flex-wrap:wrap;}
-
-            .site-brand-group {
-                min-width: 0;
-                flex: 1 1 auto;
-            }
-
-            .logo { min-width: auto; }
-
-            .header-actions { margin-left: 0; }
-            .header-action.login span { display:none; }
-            .header-action.login { width:42px; padding:0; }
-
-            .hero {height:300px;}
-            .categories-bar{min-height:64px;padding:9px 4%;justify-content:center;}
-            .category-item{min-width:108px;padding:0 16px;}
-
-            .benefits {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .benefit:nth-child(2) {
-                border-right: 0;
-            }
-
-            .benefit {
-                border-bottom: 1px solid #f0ccd6;
-            }
-
-            .product-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-
-            .footer-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media(max-width:560px) {
-
-            .top-strip {
-                font-size: 8px;
-            }
-
-            .logo-text {
-                font-size: 28px;
-            }
-
-            .logo-text span {
-                font-size: 27px;
-            }
-
-            .logo img {width:54px;height:54px;}
-            .logo-text {font-size:26px;}
-            .logo-text span {font-size:24px;}
-            .section-title{font-size:28px;}
-
-            .benefits {
-                grid-template-columns: 1fr;
-            }
-
-            .benefit {
-                border-right: 0;
-            }
-
-            .product-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 8px;
-            }
-
-            .product-card {
-                min-height: 280px;
-            }
-
-            .newsletter {
-                flex-direction: column;
-                gap: 12px;
-                text-align: center;
-            }
-
-            .news-form {
-                width: 90%;
-            }
-
-            .footer-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 25px;
-            }
-
-            .hero {
-                height: 300px;
-            }
-
-            .hero-arrow {
-                width: 34px;
-                height: 34px;
-                font-size: 19px;
-            }
-
-            .hero-prev {
-                left: 10px;
-            }
-
-            .hero-next {
-                right: 10px;
-            }
-
-            .hero-controls {
-                bottom: 12px;
-            }
-        }
-
-    </style>
+    <link rel="stylesheet" href="public/assets/css/popup_promocao.css">
 
     <script>
         window.imagensProdutosSite = <?php echo json_encode($imagensProdutos, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?>;
     </script>
-
 </head>
 
-<body>
+<body class="pg-site">
 
-    <!-- =====================================================
-         FAIXA SUPERIOR
-    ====================================================== -->
 
     <div class="top-strip">
         ♥ FRETE GRÁTIS PARA TODO O BRASIL EM COMPRAS ACIMA DE R$169,00 ♥
     </div>
 
 
-    <!-- =====================================================
-         HEADER
-    ====================================================== -->
 
     <header class="header">
 
         <div class="site-brand-group">
-            <a href="/lojacosmeticos_alalet/index.php?controller=site&action=index" class="logo" aria-label="Cherry Make - Início">
-                <img src="/lojacosmeticos_alalet/public/assets/img/cherry3.png" alt="Cherry Make">
+            <a href="index.php?controller=site&action=index" class="logo" aria-label="Cherry Make - Início">
+                <img src="public/assets/img/cherry3.png" alt="Cherry Make">
                 <div class="logo-text">Cherry<span>Make♡</span></div>
             </a>
         </div>
@@ -1142,15 +140,23 @@ $heroImagens = [
         </form>
 
         <div class="header-actions">
-            <a class="header-action login" href="/lojacosmeticos_alalet/index.php?controller=cliente&action=logincliente" title="Login">
+            <?php $clienteSiteNome = $_SESSION['cliente_site_nome'] ?? null; ?>
+            <?php if ($clienteSiteNome): ?>
+            <div class="cliente-sessao">
+                <span class="cliente-sessao__ola">Olá, <?= htmlspecialchars(explode(' ', trim($clienteSiteNome))[0], ENT_QUOTES, 'UTF-8') ?></span>
+                <a class="cliente-sessao__sair" href="index.php?controller=cliente&action=logout">Sair</a>
+            </div>
+            <?php else: ?>
+            <a class="header-action login" href="index.php?controller=cliente&action=login" title="Entrar">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <circle cx="12" cy="8" r="3.2"></circle>
                     <path d="M5.5 20c.7-3.5 2.9-5.2 6.5-5.2s5.8 1.7 6.5 5.2"></path>
                 </svg>
                 <span>Login</span>
             </a>
+            <?php endif; ?>
 
-            <a class="header-action cart" href="/lojacosmeticos_alalet/views/carrinho.php" title="Carrinho" aria-label="Carrinho">
+            <a class="header-action cart" href="views/carrinho.php" title="Carrinho" aria-label="Carrinho">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M4 5h2l1.6 9.2a2 2 0 0 0 2 1.7h7.8a2 2 0 0 0 1.9-1.4L21 8H7"></path>
                     <circle cx="10" cy="19" r="1.3"></circle>
@@ -1162,289 +168,166 @@ $heroImagens = [
 
     </header>
 
+    <?php
+$renderCard = function (array $produto) use ($imagensProdutosNormalizadas, $precosProdutos): void {
+    $id = (int)($produto['id'] ?? 0);
+    $nomeProduto = $produto['nome'] ?? 'Produto';
+    $estoqueProduto = (int)($produto['estoque'] ?? 0);
+    $categoriaIdProduto = (int)($produto['categoria_id'] ?? $produto['id_categoria'] ?? 0);
+    $categoriaNomeProduto = $produto['categoria_nome'] ?? $produto['categoria'] ?? '';
+    $chave = mb_strtolower(preg_replace('/\s+/', ' ', trim((string)$nomeProduto)), 'UTF-8');
+    $imagemProduto = !empty($produto['imagem'])
+        ? $produto['imagem']
+        : ($imagensProdutosNormalizadas[$chave] ?? 'public/assets/img/cherry.png');
+    $precoProduto = $produto['preco'] ?? ($precosProdutos[$nomeProduto] ?? null);
+    $temOpcoes = (int)($produto['total_variacoes'] ?? 0) > 1;
+    $js = fn($v) => htmlspecialchars(json_encode($v, JSON_UNESCAPED_UNICODE), ENT_QUOTES);
+?>
+        <article class="product-card"
+                 data-category-id="<?= $categoriaIdProduto ?>"
+                 data-category-name="<?= htmlspecialchars(mb_strtolower((string)$categoriaNomeProduto, 'UTF-8')) ?>"
+                 onclick="abrirProduto(<?= $id ?>)" title="Ver detalhes do produto">
+            <div class="product-image">
+                <?php if ($estoqueProduto <= 0): ?>
+                    <span class="badge badge--off">Esgotado</span>
+                <?php elseif ($estoqueProduto <= 5): ?>
+                    <span class="badge">Últimas unidades</span>
+                <?php endif; ?>
+                <img src="<?= htmlspecialchars($imagemProduto) ?>"
+                     alt="<?= htmlspecialchars($nomeProduto) ?>" loading="lazy">
+                <?php if ($temOpcoes && $estoqueProduto > 0): ?>
+                <button type="button" class="buy" onclick="event.stopPropagation(); abrirProduto(<?= $id ?>)">
+                    ESCOLHER OPÇÃO
+                </button>
+                <?php else: ?>
+                <button type="button" class="buy"
+                    onclick="event.stopPropagation(); adicionarCarrinho(<?= $js($nomeProduto) ?>, <?= $js((string)($precoProduto ?? '0,00')) ?>, <?= $js('/lojacosmeticos_alalet/' . $imagemProduto) ?>, <?= $estoqueProduto ?>)"
+                    <?= $estoqueProduto <= 0 ? 'disabled' : '' ?>>
+                    <?= $estoqueProduto <= 0 ? 'SEM ESTOQUE' : '+ ADICIONAR À SACOLA' ?>
+                </button>
+                <?php endif; ?>
+            </div>
+            <div class="product-name"><?= htmlspecialchars($nomeProduto) ?></div>
+            <?php if ($temOpcoes): ?>
+                <div class="product-options-tag"><?= (int)$produto['total_variacoes'] ?> opções</div>
+            <?php endif; ?>
+            <?php if ($precoProduto !== null && $precoProduto !== ''): ?>
+                <div class="price">R$ <?= htmlspecialchars((string)$precoProduto) ?></div>
+            <?php endif; ?>
+        </article>
+<?php }; ?>
+
     <main>
 
-
-        <!-- =================================================
-             CARROSSEL
-        ================================================== -->
-
-        <section
-            class="hero"
-            id="inicio"
-        >
-
-            <div
-                class="hero-slider"
-                id="heroSlider"
-            >
-
-                <?php foreach ($heroImagens as $i => $imagem): ?>
-
-                    <div
-                        class="hero-slide <?= $i === 0 ? 'active' : '' ?>"
-                    >
-
-                        <img
-                            src="/lojacosmeticos_alalet/<?= htmlspecialchars($imagem) ?>"
-                            alt="Banner Cherry Make <?= $i + 1 ?>"
-                        >
-
-                    </div>
-
-                <?php endforeach; ?>
-
-
-                <button
-                    class="hero-arrow hero-prev"
-                    type="button"
-                    aria-label="Imagem anterior"
-                >
-                    ‹
-                </button>
-
-
-                <button
-                    class="hero-arrow hero-next"
-                    type="button"
-                    aria-label="Próxima imagem"
-                >
-                    ›
-                </button>
-
-
-                <div
-                    class="hero-controls"
-                    aria-label="Navegação do carrossel"
-                >
-
-                    <?php foreach ($heroImagens as $i => $imagem): ?>
-
-                        <button
-                            type="button"
-                            class="hero-dot <?= $i === 0 ? 'active' : '' ?>"
-                            data-slide="<?= $i ?>"
-                            aria-label="Ir para imagem <?= $i + 1 ?>"
-                        ></button>
-
-                    <?php endforeach; ?>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =================================================
-             BENEFÍCIOS
-        ================================================== -->
-
-        <section class="benefits">
-
-            <div class="benefit">
-
-                <div class="benefit-icon">
-                    ✈
-                </div>
-
-                <div>
-                    <strong>FRETE GRÁTIS</strong>
-
-                    <span>
-                        para todo o Brasil em<br>
-                        compras acima de R$169
-                    </span>
-                </div>
-
-            </div>
-
-
-            <div class="benefit">
-
-                <div class="benefit-icon">
-                    ☺
-                </div>
-
-                <div>
-                    <strong>PARCELE EM ATÉ 6X</strong>
-
-                    <span>
-                        no cartão de crédito<br>
-                        com segurança
-                    </span>
-                </div>
-
-            </div>
-
-
-            <div class="benefit">
-
-                <div class="benefit-icon">
-                    ♡
-                </div>
-
-                <div>
-                    <strong>EMBALAGEM FOFA</strong>
-
-                    <span>
-                        seu pedido embalado<br>
-                        com todo carinho
-                    </span>
-                </div>
-
-            </div>
-
-
-            <div class="benefit">
-
-                <div class="benefit-icon">
-                    ✔
-                </div>
-
-                <div>
-                    <strong>COMPRA SEGURA</strong>
-
-                    <span>
-                        seus dados protegidos<br>
-                        do início ao fim
-                    </span>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =================================================
-             PRODUTOS
-        ================================================== -->
-
-<nav class="categories-bar" aria-label="Categorias de produtos">
-        <?php if (!empty($categorias)): ?>
+        <nav class="categories-bar" aria-label="Categorias de produtos">
+            <a class="category-item" href="#produtos" onclick="mostrarTodos(event)">Todos</a>
             <?php foreach ($categorias as $categoria): ?>
                 <?php
                     $categoriaId = (int)($categoria['id'] ?? 0);
                     $categoriaNome = $categoria['nome'] ?? $categoria['descricao'] ?? 'Categoria';
                 ?>
-                <a
-                    class="category-item"
-                    href="#produtos"
-                    data-category-id="<?= $categoriaId ?>"
-                    data-category-name="<?= htmlspecialchars(mb_strtolower((string)$categoriaNome, 'UTF-8')) ?>"
-                    onclick="filtrarCategoria(event, <?= $categoriaId ?>, <?= htmlspecialchars(json_encode((string)$categoriaNome, JSON_UNESCAPED_UNICODE), ENT_QUOTES) ?>)"
-                >
-                    <span class="category-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M5 7.5h14M7 12h10M9 16.5h6"></path>
-                        </svg>
-                    </span>
-                    <span><?= htmlspecialchars((string)$categoriaNome) ?></span>
+                <a class="category-item" href="#produtos"
+                   data-category-id="<?= $categoriaId ?>"
+                   onclick="filtrarCategoria(event, <?= $categoriaId ?>, <?= htmlspecialchars(json_encode((string)$categoriaNome, JSON_UNESCAPED_UNICODE), ENT_QUOTES) ?>)">
+                    <?= htmlspecialchars((string)$categoriaNome) ?>
                 </a>
             <?php endforeach; ?>
-        <?php else: ?>
-            <div class="category-empty">Nenhuma categoria cadastrada.</div>
-        <?php endif; ?>
-    </nav>
+        </nav>
 
-        <section
-            class="products-section"
-            id="produtos"
-        >
-
-            <h2 class="section-title">
-                Todos os Produtos ♥
-            </h2>
-
-
-            <div class="product-grid">
-
-                <?php if (empty($produtos)): ?>
-
-                    <p style="grid-column:1/-1;text-align:center;color:#80616a;font-size:12px;padding:40px 0;">
-                        Nenhum produto disponível no momento.
-                    </p>
-
-                <?php else: ?>
-
-                    <?php foreach ($produtos as $produto): ?>
-
-                        <?php
-                        $id = (int)($produto['id'] ?? 0);
-                        $nomeProduto = $produto['nome'] ?? 'Produto';
-                        $estoqueProduto = (int)($produto['estoque'] ?? 0);
-                        $categoriaIdProduto = (int)($produto['categoria_id'] ?? $produto['id_categoria'] ?? 0);
-                        $categoriaNomeProduto = $produto['categoria_nome'] ?? $produto['categoria'] ?? '';
-
-                        $nomeNormalizado = mb_strtolower(
-                            preg_replace('/\s+/', ' ', trim((string)$nomeProduto)),
-                            'UTF-8'
-                        );
-                        $imagemProduto = !empty($produto['imagem'])
-                            ? $produto['imagem']
-                            : ($imagensProdutosNormalizadas[$nomeNormalizado] ?? 'public/assets/img/cherry.png');
-
-                        $precoProduto = $produto['preco']
-                            ?? ($precosProdutos[$nomeProduto] ?? null);
-                        ?>
-
-                        <article
-                            class="product-card"
-                            data-category-id="<?= $categoriaIdProduto ?>"
-                            data-category-name="<?= htmlspecialchars(mb_strtolower((string)$categoriaNomeProduto, 'UTF-8')) ?>"
-                            onclick="abrirProduto(<?= $id ?>)"
-                            title="Ver detalhes do produto"
-                        >
-
-                            <div class="product-image">
-                                <img
-                                    src="/lojacosmeticos_alalet/<?= htmlspecialchars($imagemProduto) ?>"
-                                    alt="<?= htmlspecialchars($nomeProduto) ?>"
-                                    loading="lazy"
-                                >
-                            </div>
-
-                            <div class="product-name">
-                                <?= htmlspecialchars($nomeProduto) ?>
-                            </div>
-
-                            <?php if ($precoProduto !== null && $precoProduto !== ''): ?>
-                                <div class="price">
-                                    R$ <?= htmlspecialchars((string)$precoProduto) ?>
-                                </div>
-                            <?php endif; ?>
-
-                            <button
-                                type="button"
-                                class="buy"
-                                onclick="event.stopPropagation(); adicionarCarrinho(
-                                    <?= htmlspecialchars(json_encode($nomeProduto, JSON_UNESCAPED_UNICODE), ENT_QUOTES) ?>,
-                                    <?= htmlspecialchars(json_encode((string)($precoProduto ?? '0,00'), JSON_UNESCAPED_UNICODE), ENT_QUOTES) ?>,
-                                    <?= htmlspecialchars(json_encode('/lojacosmeticos_alalet/' . $imagemProduto, JSON_UNESCAPED_UNICODE), ENT_QUOTES) ?>,
-                                    <?= $estoqueProduto ?>
-                                )"
-                                <?= $estoqueProduto <= 0 ? 'disabled' : '' ?>
-                            >
-                                <?= $estoqueProduto <= 0 ? 'SEM ESTOQUE' : 'COMPRAR' ?>
-                            </button>
-
-                        </article>
-
+        
+        <section class="hero" id="inicio">
+            <div class="hero-slider" id="heroSlider">
+                <?php foreach ($heroImagens as $i => $imagem): ?>
+                    <div class="hero-slide <?= $i === 0 ? 'active' : '' ?>">
+                        
+                     <img src="<?= htmlspecialchars($imagem) ?>" alt="Banner Cherry Make <?= $i + 1 ?>">
+                        
+                    </div>
+                <?php endforeach; ?>
+                <button class="hero-arrow hero-prev" type="button" aria-label="Imagem anterior">‹</button>
+                <button class="hero-arrow hero-next" type="button" aria-label="Próxima imagem">›</button>
+                <div class="hero-controls" aria-label="Navegação do carrossel">
+                    <?php foreach ($heroImagens as $i => $imagem): ?>
+                        <button type="button" class="hero-dot <?= $i === 0 ? 'active' : '' ?>" data-slide="<?= $i ?>" aria-label="Ir para imagem <?= $i + 1 ?>"></button>
                     <?php endforeach; ?>
-
-                <?php endif; ?>
-
+                </div>
             </div>
-
         </section>
 
+       
+        <section class="benefits">
+            <?php foreach ([
+                ['✈', 'Frete grátis', 'acima de R$169 para todo o Brasil'],
+                ['☺', 'Até 6x', 'no cartão de crédito'],
+                ['♡', 'Embalagem fofa', 'feita com todo carinho'],
+                ['✔', 'Compra segura', 'seus dados protegidos'],
+            ] as [$icone, $titulo, $texto]): ?>
+                <div class="benefit">
+                    <div class="benefit-icon"><?= $icone ?></div>
+                    <div><strong><?= $titulo ?></strong><span><?= $texto ?></span></div>
+                </div>
+            <?php endforeach; ?>
+        </section>
+
+        
+        <?php if (!empty($categorias)): ?>
+        <section class="block">
+            <div class="section-head">
+                <h2 class="section-title">Compre por categoria</h2>
+            </div>
+            <div class="cat-tiles">
+                <?php foreach ($categorias as $categoria): ?>
+                    <?php
+                        $categoriaId = (int)($categoria['id'] ?? 0);
+                        $categoriaNome = $categoria['nome'] ?? $categoria['descricao'] ?? 'Categoria';
+                    ?>
+                    <a class="cat-tile" href="#produtos"
+                       onclick="filtrarCategoria(event, <?= $categoriaId ?>, <?= htmlspecialchars(json_encode((string)$categoriaNome, JSON_UNESCAPED_UNICODE), ENT_QUOTES) ?>)">
+                        <span class="cat-tile__heart">♥</span>
+                        <span class="cat-tile__name"><?= htmlspecialchars((string)$categoriaNome) ?></span>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+        </section>
+        <?php endif; ?>
+
+        
+        <?php $destaques = array_slice($produtos, 0, 10); ?>
+        <?php if ($destaques): ?>
+        <section class="block block--soft">
+            <div class="section-head">
+                <div>
+                    <h2 class="section-title">Queridinhos Cherry <span class="script">♥</span></h2>
+                    <p class="section-sub">Os favoritos da vitrine, direto para a sua sacola.</p>
+                </div>
+                <div class="rail-nav">
+                    <button type="button" aria-label="Anterior" onclick="document.getElementById('rail').scrollBy({left:-480,behavior:'smooth'})">‹</button>
+                    <button type="button" aria-label="Próximo" onclick="document.getElementById('rail').scrollBy({left:480,behavior:'smooth'})">›</button>
+                </div>
+            </div>
+            <div class="rail" id="rail">
+                <?php foreach ($destaques as $produto) { $renderCard($produto); } ?>
+            </div>
+        </section>
+        <?php endif; ?>
+
+       
+        <section class="block" id="produtos">
+            <div class="section-head">
+                <h2 class="section-title">Todos os produtos</h2>
+            </div>
+            <div class="product-grid">
+                <?php if (empty($produtos)): ?>
+                    <p class="empty-state">Nenhum produto disponível no momento.</p>
+                <?php else: ?>
+                    <?php foreach ($produtos as $produto) { $renderCard($produto); } ?>
+                <?php endif; ?>
+            </div>
+        </section>
 
     </main>
 
 
-    <!-- =====================================================
-         CARD DE DETALHES DO PRODUTO
-    ====================================================== -->
 
     <div
         class="product-modal"
@@ -1473,6 +356,13 @@ $heroImagens = [
 
                 <div class="product-modal-brand" id="modalMarca"></div>
 
+                <div class="product-modal-price" id="modalPreco"></div>
+
+                <div class="product-modal-options" id="modalOpcoes" hidden>
+                    <div class="product-modal-options-title" id="modalOpcoesTitulo">Escolha uma opção</div>
+                    <div class="product-modal-chips" id="modalChips"></div>
+                </div>
+
                 <div class="product-modal-description" id="modalDescricao">
                     Carregando informações...
                 </div>
@@ -1491,10 +381,6 @@ $heroImagens = [
 
     </div>
 
-
-    <!-- =====================================================
-         NEWSLETTER
-    ====================================================== -->
 
     <section class="newsletter">
 
@@ -1531,9 +417,6 @@ $heroImagens = [
     </section>
 
 
-    <!-- =====================================================
-         FOOTER
-    ====================================================== -->
 
     <footer class="footer">
 
@@ -1636,7 +519,7 @@ $heroImagens = [
                 </p>
 
                 <p>
-                    ◉ Seg. à Sex. 9h às 18h
+                    ◉ Seg. à Sex. 9h às 17h
                 </p>
 
             </div>
@@ -1649,7 +532,7 @@ $heroImagens = [
                 </h4>
 
                 <p style="font-size:16px;letter-spacing:3px">
-                    VISA ◉ elo ◉
+                    CARTÃO ◉Crédito ◉Débito
                 </p>
 
                 <p style="font-size:16px;letter-spacing:3px">
@@ -1671,21 +554,25 @@ $heroImagens = [
     </footer>
 
 
-    <!-- =====================================================
-         JAVASCRIPT
-    ====================================================== -->
 
     <script>
 
 
         function filtrarProdutos(){
             const termo=(document.getElementById('siteSearch')?.value||'').trim().toLowerCase();
-            document.querySelectorAll('.product-card').forEach(function(card){
+            document.querySelectorAll('#produtos .product-card').forEach(function(card){
                 const nome=(card.querySelector('.product-name')?.textContent||'').toLowerCase();
                 const categoria=(card.dataset.categoryName||'').toLowerCase();
                 card.style.display=(!termo||nome.includes(termo)||categoria.includes(termo))?'':'none';
             });
             document.querySelectorAll('.category-item').forEach(function(item){ item.classList.remove('active'); });
+            document.getElementById('produtos')?.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+
+        function mostrarTodos(evento){
+            if (evento) evento.preventDefault();
+            document.querySelectorAll('.category-item').forEach(function(i){ i.classList.remove('active'); });
+            document.querySelectorAll('#produtos .product-card').forEach(function(c){ c.style.display=''; });
             document.getElementById('produtos')?.scrollIntoView({behavior:'smooth',block:'start'});
         }
 
@@ -1695,7 +582,7 @@ $heroImagens = [
             document.querySelectorAll('.category-item').forEach(function(item){
                 item.classList.toggle('active', Number(item.dataset.categoryId) === Number(categoriaId));
             });
-            document.querySelectorAll('.product-card').forEach(function(card){
+            document.querySelectorAll('#produtos .product-card').forEach(function(card){
                 const id = Number(card.dataset.categoryId || 0);
                 const nome = (card.dataset.categoryName || '').toLowerCase();
                 card.style.display = (id === Number(categoriaId) || (!id && nome === termo)) ? '' : 'none';
@@ -1703,9 +590,6 @@ $heroImagens = [
             document.getElementById('produtos')?.scrollIntoView({behavior:'smooth',block:'start'});
         }
 
-        /* =====================================================
-           CARRINHO
-        ====================================================== */
 
         function obterCarrinho() {
 
@@ -1729,17 +613,13 @@ $heroImagens = [
         }
 
 
-        /*
-        |--------------------------------------------------------------------------
-        | ADICIONAR PRODUTO
-        |--------------------------------------------------------------------------
-        */
 
         function adicionarCarrinho(
             nomeProduto,
             precoProduto,
             imagemProduto,
-            estoqueProduto = 0
+            estoqueProduto = 0,
+            extra = {}
         ) {
 
             let carrinho = obterCarrinho();
@@ -1773,13 +653,13 @@ $heroImagens = [
 
             } else {
 
-                carrinho.push({
+                carrinho.push(Object.assign({
                     nome: nomeProduto,
                     preco: precoProduto,
                     imagem: imagemProduto,
                     estoque: Number(estoqueProduto),
                     quantidade: 1
-                });
+                }, extra));
 
             }
 
@@ -1795,11 +675,6 @@ $heroImagens = [
         }
 
 
-        /*
-        |--------------------------------------------------------------------------
-        | CARD DE DETALHES DO PRODUTO
-        |--------------------------------------------------------------------------
-        */
 
         async function abrirProduto(id) {
 
@@ -1813,8 +688,14 @@ $heroImagens = [
             const estoque = document.getElementById('modalEstoque');
             const imagem = document.getElementById('modalImagem');
             const comprar = document.getElementById('modalComprar');
+            const precoEl = document.getElementById('modalPreco');
+            const opcoesBox = document.getElementById('modalOpcoes');
+            const chipsBox = document.getElementById('modalChips');
 
             modal.classList.add('active');
+            precoEl.textContent = '';
+            opcoesBox.hidden = true;
+            chipsBox.innerHTML = '';
 
             nome.textContent = 'Carregando...';
             categoria.textContent = '';
@@ -1827,7 +708,7 @@ $heroImagens = [
             try {
 
                 const resposta = await fetch(
-                    '/lojacosmeticos_alalet/index.php?controller=site&action=produto&id=' +
+                    'index.php?controller=site&action=produto&id=' +
                     encodeURIComponent(id)
                 );
 
@@ -1852,12 +733,9 @@ $heroImagens = [
                 descricao.textContent = produto.descricao
                     || 'Este produto não possui uma descrição cadastrada.';
 
-                const quantidadeEstoque =
-                    Number(produto.estoque) || 0;
-
-                estoque.textContent = quantidadeEstoque > 0
-                    ? 'Em estoque: ' + quantidadeEstoque + ' unidade(s)'
-                    : 'Produto sem estoque';
+                const variacoes = Array.isArray(dados.variacoes) ? dados.variacoes : [];
+                const comOpcoes = variacoes.length > 1;
+                const unica = variacoes.length === 1 ? variacoes[0] : null;
 
                 const nomeImagemNormalizado = (produto.nome || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase('pt-BR');
                 const mapaImagens = window.imagensProdutosSite || {};
@@ -1865,29 +743,66 @@ $heroImagens = [
                     nome => nome.trim().replace(/\s+/g, ' ').toLocaleLowerCase('pt-BR') === nomeImagemNormalizado
                 );
                 const imagemMapeada = chaveImagem ? mapaImagens[chaveImagem] : 'public/assets/img/cherry.png';
-                const imagemProduto = produto.imagem
-                    ? (produto.imagem.startsWith('/') ? produto.imagem : '/lojacosmeticos_alalet/' + produto.imagem)
-                    : '/lojacosmeticos_alalet/' + imagemMapeada;
+                const montarCaminho = caminho => /^(https?:\/\/|\/|public\/)/.test(caminho)
+                    ? caminho
+                    : 'public/assets/img/' + caminho;
+                const imagemProduto = montarCaminho(produto.imagem || imagemMapeada);
+                const urlImagem = v => (v && v.imagem) ? montarCaminho(v.imagem) : imagemProduto;
 
-                imagem.src = imagemProduto;
                 imagem.alt = produto.nome || 'Produto';
 
-                comprar.disabled = quantidadeEstoque <= 0;
+                
+                function mostrar(v) {
+                    const qtd = v ? (Number(v.estoque) || 0) : (Number(produto.estoque) || 0);
+                    const preco = v ? v.preco : (produto.preco ?? '0,00');
+                    const precoTexto = v ? v.preco_texto : String(preco).replace('.', ',');
 
-                comprar.textContent = quantidadeEstoque > 0
-                    ? 'COMPRAR'
-                    : 'SEM ESTOQUE';
+                    imagem.src = urlImagem(v);
+                    precoEl.textContent = 'R$ ' + precoTexto;
+                    estoque.textContent = qtd > 0
+                        ? 'Em estoque: ' + qtd + ' unidade(s)'
+                        : (v ? 'Opção sem estoque' : 'Produto sem estoque');
 
-                comprar.onclick = function () {
+                    comprar.disabled = qtd <= 0;
+                    comprar.textContent = qtd > 0 ? 'COMPRAR' : 'SEM ESTOQUE';
+                    comprar.onclick = function () {
+                        const rotulo = v && v.rotulo ? ' — ' + v.rotulo : '';
+                        adicionarCarrinho(
+                            (produto.nome || 'Produto') + rotulo,
+                            preco,
+                            urlImagem(v).startsWith('public/') ? '/lojacosmeticos_alalet/' + urlImagem(v) : urlImagem(v),
+                            qtd,
+                            v ? { variacao_id: v.id, produto_id: produto.id, sku: v.sku } : { produto_id: produto.id }
+                        );
+                    };
+                }
 
-                    adicionarCarrinho(
-                        produto.nome || 'Produto',
-                        produto.preco ?? '0,00',
-                        imagemProduto,
-                        quantidadeEstoque
-                    );
+                if (comOpcoes) {
+                    opcoesBox.hidden = false;
+                    imagem.src = imagemProduto;
+                    precoEl.textContent = '';
+                    estoque.textContent = 'Escolha uma opção para ver o estoque';
+                    comprar.disabled = true;
+                    comprar.textContent = 'ESCOLHA UMA OPÇÃO';
+                    comprar.onclick = null;
 
-                };
+                    variacoes.forEach(function (v) {
+                        const chip = document.createElement('button');
+                        chip.type = 'button';
+                        chip.className = 'product-chip' + (Number(v.estoque) > 0 ? '' : ' esgotado');
+                        chip.textContent = v.rotulo || 'Padrão';
+                        chip.title = Number(v.estoque) > 0 ? '' : 'Sem estoque';
+                        chip.disabled = Number(v.estoque) <= 0;
+                        chip.addEventListener('click', function () {
+                            chipsBox.querySelectorAll('.product-chip').forEach(c => c.classList.remove('ativo'));
+                            chip.classList.add('ativo');
+                            mostrar(v);
+                        });
+                        chipsBox.appendChild(chip);
+                    });
+                } else {
+                    mostrar(unica);
+                }
 
             } catch (erro) {
 
@@ -1935,11 +850,7 @@ $heroImagens = [
         );
 
 
-        /*
-        |--------------------------------------------------------------------------
-        | ATUALIZAR BADGE
-        |--------------------------------------------------------------------------
-        */
+        
 
         function atualizarBadgeCarrinho() {
 
@@ -1973,18 +884,10 @@ $heroImagens = [
         }
 
 
-        /*
-        |--------------------------------------------------------------------------
-        | MENSAGEM DE PRODUTO ADICIONADO
-        |--------------------------------------------------------------------------
-        */
 
         function mostrarMensagemCarrinho(nomeProduto) {
 
-            /*
-            | Evita criar várias mensagens ao mesmo tempo
-            */
-
+            
             const mensagemAntiga = document.querySelector(
                 '.cart-message'
             );
@@ -2050,29 +953,17 @@ $heroImagens = [
         }
 
 
-        /* =====================================================
-           CARROSSEL
-        ====================================================== */
 
         document.addEventListener(
             'DOMContentLoaded',
             function () {
 
 
-                /*
-                |--------------------------------------------------------------------------
-                | Atualiza carrinho assim que a página abre
-                |--------------------------------------------------------------------------
-                */
+               
 
                 atualizarBadgeCarrinho();
 
 
-                /*
-                |--------------------------------------------------------------------------
-                | Elementos do carrossel
-                |--------------------------------------------------------------------------
-                */
 
                 const slides =
                     document.querySelectorAll(
@@ -2107,11 +998,6 @@ $heroImagens = [
                 let intervalo;
 
 
-                /*
-                |--------------------------------------------------------------------------
-                | Mostrar slide
-                |--------------------------------------------------------------------------
-                */
 
                 function mostrarSlide(indice) {
 
@@ -2146,12 +1032,6 @@ $heroImagens = [
                 }
 
 
-                /*
-                |--------------------------------------------------------------------------
-                | Iniciar carrossel
-                |--------------------------------------------------------------------------
-                | Cada imagem fica 8 segundos
-                */
 
                 function iniciarCarrossel() {
 
@@ -2172,11 +1052,7 @@ $heroImagens = [
                 }
 
 
-                /*
-                |--------------------------------------------------------------------------
-                | Próximo
-                |--------------------------------------------------------------------------
-                */
+                
 
                 if (nextButton) {
 
@@ -2196,11 +1072,6 @@ $heroImagens = [
                 }
 
 
-                /*
-                |--------------------------------------------------------------------------
-                | Anterior
-                |--------------------------------------------------------------------------
-                */
 
                 if (prevButton) {
 
@@ -2220,12 +1091,7 @@ $heroImagens = [
                 }
 
 
-                /*
-                |--------------------------------------------------------------------------
-                | Bolinhas
-                |--------------------------------------------------------------------------
-                */
-
+                
                 dots.forEach(
                     function (dot) {
 
@@ -2248,12 +1114,7 @@ $heroImagens = [
                 );
 
 
-                /*
-                |--------------------------------------------------------------------------
-                | Inicia
-                |--------------------------------------------------------------------------
-                */
-
+                
                 mostrarSlide(0);
 
                 iniciarCarrossel();
@@ -2264,6 +1125,8 @@ $heroImagens = [
 
     </script>
 
+
+    <?php require __DIR__ . '/popup_promocao.php'; ?>
 
 </body>
 
