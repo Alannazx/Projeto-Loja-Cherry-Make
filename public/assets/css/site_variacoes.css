@@ -1,0 +1,44 @@
+.pg-site .product-options-tag {
+    margin-top: 3px;
+    color: #80616a;
+    font-size: 10px;
+    letter-spacing: .3px;
+}
+.pg-site .product-modal-price {
+    margin-bottom: 14px;
+    color: var(--vinho, #a9002c);
+    font-size: 20px;
+    font-weight: 600;
+}
+.pg-site .product-modal-price:empty { display: none; }
+.pg-site .product-modal-options { margin-bottom: 16px; }
+.pg-site .product-modal-options[hidden] { display: none; }
+.pg-site .product-modal-options-title {
+    margin-bottom: 8px;
+    color: #5d4a50;
+    font-size: 11px;
+    font-weight: 600;
+}
+.pg-site .product-modal-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pg-site .product-chip {
+    padding: 8px 13px;
+    border: 1px solid #f2b7c7;
+    border-radius: 20px;
+    background: #fff;
+    color: #65182a;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: .15s;
+}
+.pg-site .product-chip:hover:not(:disabled) { border-color: #a9002c; }
+.pg-site .product-chip.ativo {
+    border-color: #a9002c;
+    background: #a9002c;
+    color: #fff;
+}
+.pg-site .product-chip.esgotado {
+    color: #b9a5ab;
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
