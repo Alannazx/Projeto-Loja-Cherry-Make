@@ -1,17 +1,12 @@
 <?php
-
 session_start();
 
 require_once __DIR__ . '/config/db.php';
 Database::getConnection();
 
-
-// Roteamento simples via GET
 $controller = $_GET['controller'] ?? 'auth';
 $action = $_GET['action'] ?? 'form';
 
-
-// Carregar controller
 switch ($controller) {
 
     case 'auth':
@@ -20,7 +15,7 @@ switch ($controller) {
         break;
 
 
-    // CRUD PRODUTOS
+    // PRODUTOS
     case 'produto':
         require_once __DIR__ . '/controllers/ProdutoController.php';
         $c = new ProdutoController();
@@ -38,6 +33,13 @@ switch ($controller) {
     case 'venda':
         require_once __DIR__ . '/controllers/VendaController.php';
         $c = new VendaController();
+        break;
+
+
+    // NOTA FISCAL DE VENDA
+    case 'notafiscal':
+        require_once __DIR__ . '/controllers/NotafiscalController.php';
+        $c = new NotafiscalController();
         break;
 
 
@@ -109,8 +111,13 @@ case 'cliente':
     require_once __DIR__ . '/controllers/VariacaoController.php';
     $c = new VariacaoController();
     break;
-
-
+ 
+        
+        //PROMOÇÃO
+case 'promocao':
+    require_once __DIR__ . '/controllers/PromocaoController.php';
+    $c = new PromocaoController();
+    break;
 
 //CHECKOUT
 case 'checkout':
@@ -138,23 +145,16 @@ case 'checkout':
 
     }
 
-    break;
+    exit;
 
-
-
-    // Caminho padrão caso o controller não exista
     default:
         die("Controller inválido.");
 }
 
-
-// Verificar se a ação existe
 if (!method_exists($c, $action)) {
     die("Ação inválida.");
 }
 
-
-// Executar ação UMA ÚNICA VEZ
 $c->$action();
 
 ?>
