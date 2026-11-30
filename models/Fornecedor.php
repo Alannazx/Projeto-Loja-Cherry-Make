@@ -1,5 +1,4 @@
 <?php
-
 require_once __DIR__ . '/../config/db.php';
 
 class Fornecedor
@@ -22,9 +21,7 @@ class Fornecedor
         );
     }
 
-    /**
-     * Lista todos os fornecedores
-     */
+   
     public function listarTodos(): array
     {
         $sql = "
@@ -45,9 +42,7 @@ class Fornecedor
         return $stmt->fetchAll();
     }
 
-    /**
-     * Cadastra um fornecedor
-     */
+   
     public function criar(
         string $nome,
         string $cnpj,
@@ -90,9 +85,7 @@ class Fornecedor
         ]);
     }
 
-    /**
-     * Exclui um fornecedor
-     */
+    
     public function excluir(int $id): bool
     {
         $sql = "
