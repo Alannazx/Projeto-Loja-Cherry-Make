@@ -1,5 +1,4 @@
 <?php
-
 require_once __DIR__ . '/../config/db.php';
 
 class Relatorio
@@ -22,9 +21,6 @@ class Relatorio
         );
     }
 
-    /**
-     * Busca somente usuários com perfil ADMIN.
-     */
     public function listarAdmins(): array
     {
         $sql = "
@@ -39,9 +35,6 @@ class Relatorio
         return $stmt->fetchAll();
     }
 
-    /**
-     * Cria um novo relatório.
-     */
     public function criar(
         int $usuarioId,
         string $data,
@@ -90,9 +83,6 @@ class Relatorio
         ]);
     }
 
-    /**
-     * Lista todos os relatórios.
-     */
     public function listarTodos(): array
     {
         $sql = "
@@ -116,9 +106,37 @@ class Relatorio
         return $stmt->fetchAll();
     }
 
-    /**
-     * Exclui um relatório.
-     */
+    public function buscarPorId(int $id): ?array
+    {
+        if ($id <= 0) {
+            return null;
+        }
+
+        $sql = "
+            SELECT
+                r.id,
+                r.usuario_id,
+                r.data,
+                r.relatorio,
+                r.created_at,
+                u.nome AS usuario_nome
+            FROM {$this->table} r
+            INNER JOIN usuario u
+                ON u.id = r.usuario_id
+            WHERE r.id = :id
+            LIMIT 1
+        ";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([
+            ':id' => $id
+        ]);
+
+        $registro = $stmt->fetch();
+
+        return $registro ?: null;
+    }
+
     public function excluir(int $id): bool
     {
         if ($id <= 0) {
