@@ -223,7 +223,7 @@ body.pg-login .btn-site-arrow { color:#fff !important; font-size:32px !important
 
             </div>
 
-            <!-- Botão para abrir a vitrine pública da Cherry Make -->
+          
             <a href="/index.php?controller=site&action=index" class="btn-site" aria-label="Visitar o site da Cherry Make">
                 <span class="btn-site-icon" aria-hidden="true">♡</span>
                 <span class="btn-site-text">
