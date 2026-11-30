@@ -20,18 +20,18 @@ class CheckoutController
 
             if ($cliente) {
                 unset($cliente['senha_hash']);
-                // O endereço cadastrado termina em "- CEP 00000-000" (ver ClienteController).
+                
                 if (preg_match('/CEP\s+(\d{5})-?(\d{3})\s*$/i', (string) $cliente['endereco'], $m)) {
                     $cepCadastrado = $m[1] . '-' . $m[2];
                 }
             } else {
-                // cadastro removido com a sessão aberta
+               
                 unset($_SESSION['cliente_site_cpf'], $_SESSION['cliente_site_nome']);
             }
         }
 
         if (!$cliente) {
-            // depois de entrar, o cliente volta para cá
+            
             $_SESSION['redirect_apos_login'] = 'index.php?controller=checkout&action=index';
         }
 
