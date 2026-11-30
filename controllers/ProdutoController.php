@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/../models/Produto.php';
 require_once __DIR__ . '/../models/Categoria.php';
+require_once __DIR__ . '/../models/Variacao.php';
 
 class ProdutoController
 {
@@ -103,6 +104,9 @@ class ProdutoController
             // Salva/troca a imagem
             $this->salvarImagemDoProduto($id);
 
+            // Mantém a variação (site, caixa, NF) alinhada com preço/estoque
+            $this->sincronizarVariacao($id, $preco, $estoque);
+
 
         } else {
 
@@ -121,9 +125,8 @@ class ProdutoController
                 $preco
             );
 
-
-            // Salva a imagem usando o ID recém-criado
             $this->salvarImagemDoProduto($novoId);
+            $this->sincronizarVariacao($novoId, $preco, $estoque);
         }
 
 
@@ -184,9 +187,6 @@ class ProdutoController
         $produtoModel = new Produto();
 
         $produtoModel->remover($id);
-
-
-        // Remove a imagem do produto, se existir
         $destDir =
             __DIR__ .
             '/../public/uploads/produtos/';
@@ -218,10 +218,15 @@ class ProdutoController
     }
 
 
-    // -------------------------
-    // Upload (POO + seguro)
-    // -------------------------
-
+    private function sincronizarVariacao(int $produtoId, float $preco, int $estoque): void
+    {
+        try {
+            (new Variacao())->sincronizarComProduto($produtoId, $preco, $estoque);
+        } catch (Throwable $e) {
+            error_log('Erro ao sincronizar variação do produto ' . $produtoId . ': ' . $e->getMessage());
+        }
+    }
+    
     private function salvarImagemDoProduto(
         int $produtoId
     ): void
@@ -234,8 +239,6 @@ class ProdutoController
             return;
         }
 
-
-        // Limita tamanho: 2MB
         if (
             ($_FILES['imagem']['size'] ?? 0)
             > 2 * 1024 * 1024
@@ -283,8 +286,6 @@ class ProdutoController
             );
         }
 
-
-        // Remove versões antigas caso a imagem seja trocada
         foreach (
             ['jpg', 'png', 'webp']
             as $e
@@ -315,11 +316,6 @@ class ProdutoController
             $dest
         );
     }
-
-
-    // -------------------------
-    // Segurança básica de sessão
-    // -------------------------
 
     private function check(): void
     {
