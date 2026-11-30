@@ -19,7 +19,7 @@ class FornecedorController
 
         if (!isset($_SESSION['usuario_id'])) {
             header(
-                'Location: /lojacosmeticos_alalet/index.php?controller=auth&action=form'
+                'Location: index.php?controller=auth&action=form'
             );
             exit;
         }
@@ -33,7 +33,6 @@ class FornecedorController
 
         require __DIR__ . '/../views/fornecedor.php';
 
-        // Impede que qualquer código depois da View seja executado
         exit;
     }
 
@@ -43,7 +42,7 @@ class FornecedorController
 
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             header(
-                'Location: /lojacosmeticos_alalet/index.php?controller=fornecedor&action=index'
+                'Location: index.php?controller=fornecedor&action=index'
             );
             exit;
         }
@@ -64,7 +63,7 @@ class FornecedorController
             $item_fornecido === ''
         ) {
             header(
-                'Location: /lojacosmeticos_alalet/index.php?controller=fornecedor&action=index&erro=preencha'
+                'Location: index.php?controller=fornecedor&action=index&erro=preencha'
             );
             exit;
         }
@@ -79,7 +78,7 @@ class FornecedorController
         );
 
         header(
-            'Location: /lojacosmeticos_alalet/index.php?controller=fornecedor&action=index&sucesso=1'
+            'Location: index.php?controller=fornecedor&action=index&sucesso=1'
         );
         exit;
     }
@@ -90,7 +89,7 @@ class FornecedorController
 
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             header(
-                'Location: /lojacosmeticos_alalet/index.php?controller=fornecedor&action=index'
+                'Location: index.php?controller=fornecedor&action=index'
             );
             exit;
         }
@@ -102,7 +101,7 @@ class FornecedorController
         }
 
         header(
-            'Location: /lojacosmeticos_alalet/index.php?controller=fornecedor&action=index&excluido=1'
+            'Location: index.php?controller=fornecedor&action=index&excluido=1'
         );
         exit;
     }
