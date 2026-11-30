@@ -20,7 +20,7 @@ $fornecedores = $fornecedores ?? [];
 
     <link
         rel="icon"
-        href="/lojacosmeticos_alalet/public/assets/img/cherry.png"
+        href="/public/assets/img/cherry.png"
     >
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,856 +36,13 @@ $fornecedores = $fornecedores ?? [];
         rel="stylesheet"
     >
 
-    <style>
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --vinho: #99001f;
-            --vinho-escuro: #7b0019;
-
-            --rosa: #ef7898;
-            --rosa-claro: #fff7f9;
-            --rosa-medio: #f5a4b8;
-            --rosa-forte: #e85d83;
-
-            --branco: #ffffff;
-
-            --texto: #65182a;
-            --texto-claro: #8b4c5b;
-
-            --borda: #f2b7c7;
-
-            --fundo: #fff9fb;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-
-            min-height: 100vh;
-
-            font-family: "Poppins", Arial, sans-serif;
-
-            color: var(--texto);
-
-            background:
-                radial-gradient(
-                    circle at 84% 17%,
-                    #ef7898 0px,
-                    #ef7898 6px,
-                    transparent 7px
-                ),
-
-                radial-gradient(
-                    circle at 89% 22%,
-                    #f5a4b8 0px,
-                    #f5a4b8 6px,
-                    transparent 7px
-                ),
-
-                radial-gradient(
-                    circle at 94% 16%,
-                    #99001f 0px,
-                    #99001f 6px,
-                    transparent 7px
-                ),
-
-                radial-gradient(
-                    circle at 91% 27%,
-                    #f5a4b8 0px,
-                    #f5a4b8 5px,
-                    transparent 6px
-                ),
-
-                linear-gradient(
-                    135deg,
-                    #fffafb,
-                    #fff1f5
-                );
-
-            padding: 0;
-        }
-
-
-        /* =========================================================
-           CABEÇALHO
-        ========================================================= */
-
-        header {
-
-            min-height: 105px;
-
-            padding: 20px 55px;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-
-            background: var(--vinho);
-
-            box-shadow:
-                0 5px 18px rgba(139, 0, 31, .15);
-        }
-
-
-        .logo-area {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 12px;
-        }
-
-
-        .logo-area img {
-
-            width: 60px;
-
-            height: 60px;
-
-            object-fit: contain;
-
-            background: white;
-
-            padding: 5px;
-
-            border-radius: 50%;
-        }
-
-
-        .btn-voltar-header {
-
-            width: 44px;
-
-            height: 44px;
-
-            min-width: 44px;
-
-            border-radius: 50%;
-
-            background: #fff0f4;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            color: var(--vinho);
-
-            font-size: 25px;
-
-            line-height: 1;
-
-            text-decoration: none;
-
-            border: 1px solid rgba(242,183,199,.6);
-
-            transition: .2s;
-
-            cursor: pointer;
-        }
-
-
-        .btn-voltar-header:hover {
-
-            background: var(--rosa-claro);
-
-            transform: translateX(-3px);
-        }
-
-
-        .logo-area h1 {
-
-            font-family: "Bodoni Moda", Georgia, serif;
-
-            color: white;
-
-            font-size: 28px;
-
-            font-weight: 600;
-        }
-
-
-        .usuario {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 15px;
-        }
-
-
-        .usuario-info {
-
-            color: white;
-
-            text-align: right;
-        }
-
-
-        .usuario-info strong {
-
-            display: block;
-
-            font-size: 14px;
-        }
-
-
-        .usuario-info span {
-
-            font-size: 12px;
-
-            opacity: .85;
-        }
-
-
-        .btn-sair {
-
-            text-decoration: none;
-
-            background: white;
-
-            color: var(--vinho);
-
-            padding: 9px 18px;
-
-            border-radius: 22px;
-
-            font-size: 13px;
-
-            font-weight: 600;
-
-            transition: .2s;
-        }
-
-
-        .btn-sair:hover {
-
-            background: var(--rosa-claro);
-
-            transform: translateY(-2px);
-        }
-
-
-        /* =========================================================
-           CONTAINER
-        ========================================================= */
-
-        .container {
-
-            width: 92%;
-
-            max-width: 1250px;
-
-            margin: 35px auto 60px;
-        }
-
-
-        /* =========================================================
-           TOPO DA PÁGINA
-        ========================================================= */
-
-        .topo-pagina {
-
-            display: flex;
-
-            justify-content: space-between;
-
-            align-items: center;
-
-            margin-bottom: 25px;
-
-            gap: 20px;
-        }
-
-
-        .titulo {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 18px;
-        }
-
-
-        .titulo-texto h2 {
-
-            font-family: "Bodoni Moda", Georgia, serif;
-
-            font-size: 34px;
-
-            color: var(--vinho);
-
-            margin-bottom: 4px;
-        }
-
-
-        .titulo-texto p {
-
-            color: var(--texto-claro);
-
-            font-size: 14px;
-        }
-
-
-        /* =========================================================
-           MENSAGENS
-        ========================================================= */
-
-        .mensagem {
-
-            padding: 13px 16px;
-
-            border-radius: 10px;
-
-            margin-bottom: 20px;
-
-            font-size: 13px;
-
-            font-weight: 500;
-        }
-
-
-        .sucesso {
-
-            background: #edf9f0;
-
-            color: #24733a;
-
-            border: 1px solid #c6e8ce;
-        }
-
-
-        .erro {
-
-            background: #fff0f2;
-
-            color: #a00025;
-
-            border: 1px solid #f1c4cd;
-        }
-
-
-        /* =========================================================
-           FORMULÁRIO
-        ========================================================= */
-
-        .card-form {
-
-            background: rgba(255,255,255,.92);
-
-            border: 1px solid var(--borda);
-
-            border-radius: 18px;
-
-            padding: 28px;
-
-            box-shadow:
-                0 8px 25px rgba(105, 0, 22, .07);
-
-            margin-bottom: 30px;
-        }
-
-
-        .card-form h3 {
-
-            font-family: "Bodoni Moda", Georgia, serif;
-
-            font-size: 23px;
-
-            color: var(--vinho);
-
-            margin-bottom: 22px;
-        }
-
-
-        .form-grid {
-
-            display: grid;
-
-            grid-template-columns: repeat(2, 1fr);
-
-            gap: 18px;
-        }
-
-
-        .campo {
-
-            display: flex;
-
-            flex-direction: column;
-        }
-
-
-        .campo.full {
-
-            grid-column: 1 / -1;
-        }
-
-
-        .campo label {
-
-            font-size: 13px;
-
-            font-weight: 600;
-
-            color: var(--texto);
-
-            margin-bottom: 7px;
-        }
-
-
-        .campo input {
-
-            width: 100%;
-
-            height: 44px;
-
-            border: 1px solid #e8c5d0;
-
-            border-radius: 9px;
-
-            padding: 0 13px;
-
-            outline: none;
-
-            font-family: "Poppins", sans-serif;
-
-            font-size: 13px;
-
-            color: var(--texto);
-
-            background: white;
-
-            transition: .2s;
-        }
-
-
-        .campo input:focus {
-
-            border-color: var(--vinho);
-
-            box-shadow:
-                0 0 0 3px rgba(139,0,31,.08);
-        }
-
-
-        .acoes-form {
-
-            margin-top: 22px;
-
-            display: flex;
-
-            justify-content: flex-end;
-
-            gap: 10px;
-        }
-
-
-        .btn-limpar {
-
-            border: 1px solid #e5c1cc;
-
-            background: white;
-
-            color: var(--texto-claro);
-
-            padding: 11px 20px;
-
-            border-radius: 9px;
-
-            font-family: "Poppins", sans-serif;
-
-            font-size: 13px;
-
-            font-weight: 600;
-
-            cursor: pointer;
-        }
-
-
-        .btn-limpar:hover {
-
-            background: var(--rosa-claro);
-        }
-
-
-        .btn-cadastrar {
-
-            border: none;
-
-            background: var(--vinho);
-
-            color: white;
-
-            padding: 11px 22px;
-
-            border-radius: 9px;
-
-            font-family: "Poppins", sans-serif;
-
-            font-size: 13px;
-
-            font-weight: 600;
-
-            cursor: pointer;
-
-            transition: .2s;
-        }
-
-
-        .btn-cadastrar:hover {
-
-            background: var(--vinho-escuro);
-
-            transform: translateY(-1px);
-        }
-
-
-        /* =========================================================
-           LISTA
-        ========================================================= */
-
-        .card-lista {
-
-            background: rgba(255,255,255,.92);
-
-            border: 1px solid var(--borda);
-
-            border-radius: 18px;
-
-            box-shadow:
-                0 8px 25px rgba(105, 0, 22, .07);
-
-            overflow: hidden;
-        }
-
-
-        .cabecalho-lista {
-
-            padding: 22px 25px;
-
-            border-bottom: 1px solid var(--borda);
-
-            display: flex;
-
-            justify-content: space-between;
-
-            align-items: center;
-        }
-
-
-        .cabecalho-lista h3 {
-
-            font-family: "Bodoni Moda", Georgia, serif;
-
-            font-size: 23px;
-
-            color: var(--vinho);
-        }
-
-
-        .contador {
-
-            background: #fff0f4;
-
-            color: var(--vinho);
-
-            padding: 6px 12px;
-
-            border-radius: 20px;
-
-            font-size: 12px;
-
-            font-weight: 600;
-        }
-
-
-        .tabela-container {
-
-            width: 100%;
-
-            overflow-x: auto;
-        }
-
-
-        table {
-
-            width: 100%;
-
-            border-collapse: collapse;
-
-            min-width: 950px;
-        }
-
-
-        th {
-
-            background: #fff5f8;
-
-            color: var(--vinho);
-
-            text-align: left;
-
-            padding: 14px 12px;
-
-            font-size: 12px;
-
-            font-weight: 700;
-
-            border-bottom: 1px solid var(--borda);
-        }
-
-
-        td {
-
-            padding: 15px 12px;
-
-            font-size: 12px;
-
-            color: var(--texto);
-
-            border-bottom: 1px solid #f3e4e8;
-
-            vertical-align: middle;
-        }
-
-
-        tbody tr:hover {
-
-            background: #fffafb;
-        }
-
-
-        .id-fornecedor {
-
-            font-weight: 700;
-
-            color: var(--vinho);
-        }
-
-
-        .nome-fornecedor {
-
-            font-weight: 600;
-        }
-
-
-        .item {
-
-            display: inline-block;
-
-            background: #fff0f4;
-
-            color: var(--vinho);
-
-            padding: 5px 9px;
-
-            border-radius: 7px;
-
-            font-size: 11px;
-
-            font-weight: 600;
-        }
-
-
-        .btn-excluir {
-
-            border: 1px solid #f0c7cf;
-
-            background: #fff0f2;
-
-            color: #a00025;
-
-            padding: 7px 12px;
-
-            border-radius: 7px;
-
-            font-family: "Poppins", sans-serif;
-
-            font-size: 11px;
-
-            font-weight: 600;
-
-            cursor: pointer;
-
-            transition: .2s;
-        }
-
-
-        .btn-excluir:hover {
-
-            background: #a00025;
-
-            color: white;
-        }
-
-
-        .sem-registros {
-
-            padding: 45px 20px;
-
-            text-align: center;
-
-            color: var(--texto-claro);
-
-            font-size: 14px;
-        }
-
-
-        .sem-registros strong {
-
-            display: block;
-
-            color: var(--vinho);
-
-            font-family: "Bodoni Moda", Georgia, serif;
-
-            font-size: 20px;
-
-            margin-bottom: 5px;
-        }
-
-
-        /* =========================================================
-           RESPONSIVO
-        ========================================================= */
-
-        @media (max-width: 800px) {
-
-            header {
-
-                padding: 15px 20px;
-            }
-
-
-            .usuario-info {
-
-                display: none;
-            }
-
-
-            .container {
-
-                width: 94%;
-
-                margin-top: 25px;
-            }
-
-
-            .topo-pagina {
-
-                align-items: flex-start;
-
-                flex-direction: column;
-            }
-
-
-            .titulo {
-
-                align-items: flex-start;
-            }
-
-
-            .titulo-texto h2 {
-
-                font-size: 29px;
-            }
-
-
-            .form-grid {
-
-                grid-template-columns: 1fr;
-            }
-
-
-            .campo.full {
-
-                grid-column: auto;
-            }
-
-
-            .acoes-form {
-
-                flex-direction: column;
-            }
-
-
-            .btn-limpar,
-            .btn-cadastrar {
-
-                width: 100%;
-            }
-        }
-
-
-        @media (max-width: 550px) {
-
-            .logo-area h1 {
-
-                font-size: 22px;
-            }
-
-
-            .logo-area img {
-
-                width: 50px;
-
-                height: 50px;
-            }
-
-            .btn-voltar-header {
-
-                width: 40px;
-
-                height: 40px;
-
-                min-width: 40px;
-
-                font-size: 23px;
-            }
-
-
-            .card-form {
-
-                padding: 20px;
-            }
-
-
-            .cabecalho-lista {
-
-                align-items: flex-start;
-
-                gap: 10px;
-
-                flex-direction: column;
-            }
-        }
-
-    </style>
+    <link rel="stylesheet" href="public/assets/css/cherry.css">
 
 </head>
 
 
-<body>
+<body class="pg-fornecedor">
 
-
-<!-- =========================================================
-     CABEÇALHO
-========================================================= -->
 
 <header>
 
@@ -901,7 +58,7 @@ $fornecedores = $fornecedores ?? [];
         </a>
 
         <img
-            src="/lojacosmeticos_alalet/public/assets/img/cherry2.png"
+            src="/public/assets/img/cherry2.png"
             alt="Cherry Make"
         >
 
@@ -929,7 +86,7 @@ $fornecedores = $fornecedores ?? [];
 
         <a
             class="btn-sair"
-            href="/lojacosmeticos_alalet/index.php?controller=auth&action=logout"
+            href="index.php?controller=auth&action=logout"
         >
             Sair
         </a>
@@ -939,16 +96,8 @@ $fornecedores = $fornecedores ?? [];
 </header>
 
 
-<!-- =========================================================
-     CONTEÚDO
-========================================================= -->
-
 <main class="container">
 
-
-    <!-- =====================================================
-         TÍTULO + BOTÃO VOLTAR
-    ====================================================== -->
 
     <div class="topo-pagina">
 
@@ -973,9 +122,6 @@ $fornecedores = $fornecedores ?? [];
     </div>
 
 
-    <!-- =====================================================
-         MENSAGEM DE SUCESSO
-    ====================================================== -->
 
     <?php if (isset($_GET['sucesso'])): ?>
 
@@ -988,9 +134,6 @@ $fornecedores = $fornecedores ?? [];
     <?php endif; ?>
 
 
-    <!-- =====================================================
-         MENSAGEM DE EXCLUSÃO
-    ====================================================== -->
 
     <?php if (isset($_GET['excluido'])): ?>
 
@@ -1003,9 +146,6 @@ $fornecedores = $fornecedores ?? [];
     <?php endif; ?>
 
 
-    <!-- =====================================================
-         MENSAGEM DE ERRO
-    ====================================================== -->
 
     <?php if (isset($_GET['erro'])): ?>
 
@@ -1026,9 +166,6 @@ $fornecedores = $fornecedores ?? [];
     <?php endif; ?>
 
 
-    <!-- =====================================================
-         FORMULÁRIO
-    ====================================================== -->
 
     <section class="card-form">
 
@@ -1038,7 +175,7 @@ $fornecedores = $fornecedores ?? [];
 
 
         <form
-            action="/lojacosmeticos_alalet/index.php?controller=fornecedor&action=store"
+            action="index.php?controller=fornecedor&action=store"
             method="POST"
         >
 
@@ -1046,7 +183,6 @@ $fornecedores = $fornecedores ?? [];
             <div class="form-grid">
 
 
-                <!-- NOME -->
 
                 <div class="campo">
 
@@ -1065,7 +201,6 @@ $fornecedores = $fornecedores ?? [];
                 </div>
 
 
-                <!-- CNPJ -->
 
                 <div class="campo">
 
@@ -1105,7 +240,6 @@ $fornecedores = $fornecedores ?? [];
                 </div>
 
 
-                <!-- E-MAIL -->
 
                 <div class="campo">
 
@@ -1124,7 +258,6 @@ $fornecedores = $fornecedores ?? [];
                 </div>
 
 
-                <!-- ENDEREÇO -->
 
                 <div class="campo full">
 
@@ -1143,7 +276,6 @@ $fornecedores = $fornecedores ?? [];
                 </div>
 
 
-                <!-- ITEM FORNECIDO -->
 
                 <div class="campo full">
 
@@ -1192,9 +324,6 @@ $fornecedores = $fornecedores ?? [];
     </section>
 
 
-    <!-- =====================================================
-         LISTA DE FORNECEDORES
-    ====================================================== -->
 
     <section class="card-lista">
 
@@ -1275,7 +404,6 @@ $fornecedores = $fornecedores ?? [];
                             <tr>
 
 
-                                <!-- ID -->
 
                                 <td>
 
@@ -1290,7 +418,6 @@ $fornecedores = $fornecedores ?? [];
                                 </td>
 
 
-                                <!-- NOME -->
 
                                 <td>
 
@@ -1305,7 +432,6 @@ $fornecedores = $fornecedores ?? [];
                                 </td>
 
 
-                                <!-- CNPJ -->
 
                                 <td>
 
@@ -1316,7 +442,6 @@ $fornecedores = $fornecedores ?? [];
                                 </td>
 
 
-                                <!-- TELEFONE -->
 
                                 <td>
 
@@ -1327,7 +452,6 @@ $fornecedores = $fornecedores ?? [];
                                 </td>
 
 
-                                <!-- EMAIL -->
 
                                 <td>
 
@@ -1338,7 +462,6 @@ $fornecedores = $fornecedores ?? [];
                                 </td>
 
 
-                                <!-- ENDEREÇO -->
 
                                 <td>
 
@@ -1349,7 +472,6 @@ $fornecedores = $fornecedores ?? [];
                                 </td>
 
 
-                                <!-- ITEM -->
 
                                 <td>
 
@@ -1364,12 +486,11 @@ $fornecedores = $fornecedores ?? [];
                                 </td>
 
 
-                                <!-- EXCLUIR -->
 
                                 <td>
 
                                     <form
-                                        action="/lojacosmeticos_alalet/index.php?controller=fornecedor&action=delete"
+                                        action="index.php?controller=fornecedor&action=delete"
                                         method="POST"
                                         onsubmit="return confirmarExclusao();"
                                     >
@@ -1437,9 +558,6 @@ $fornecedores = $fornecedores ?? [];
 <script>
 
 
-    /* =========================================================
-       MÁSCARA CNPJ
-    ========================================================= */
 
     const campoCnpj = document.getElementById('cnpj');
 
@@ -1493,9 +611,6 @@ $fornecedores = $fornecedores ?? [];
     });
 
 
-    /* =========================================================
-       MÁSCARA TELEFONE
-    ========================================================= */
 
     const campoTelefone = document.getElementById('telefone');
 
@@ -1540,9 +655,6 @@ $fornecedores = $fornecedores ?? [];
     });
 
 
-    /* =========================================================
-       CONFIRMAR EXCLUSÃO
-    ========================================================= */
 
     function confirmarExclusao() {
 
