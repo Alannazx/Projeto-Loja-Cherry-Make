@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="icon" href="/lojacosmeticos_alalet/public/assets/img/cherry.png">
+    <link rel="icon" href="/public/assets/img/cherry.png">
 
     <title>Cherry Make - Login</title>
 
@@ -17,597 +17,37 @@
           rel="stylesheet">
 
 
-    <style>
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html,
-        body {
-            width: 100%;
-            height: 100%;
-        }
-
-        body {
-            font-family: "DM Sans", sans-serif;
-            background: #fff7fa;
-            overflow: hidden;
-        }
-
-
-        /* ================================
-           PÁGINA
-        ================================= */
-
-        .login-page {
-            width: 100vw;
-            height: 100vh;
-            display: flex;
-        }
-
-
-        /* ================================
-           LADO ESQUERDO - CARROSSEL
-        ================================= */
-
-        .brand-side {
-            width: 45%;
-            height: 100vh;
-
-            position: relative;
-
-            overflow: hidden;
-
-            background: #a90032;
-        }
-
-
-        /* ÁREA DO CARROSSEL */
-
-        .carousel {
-            width: 100%;
-            height: 100%;
-
-            position: relative;
-
-            overflow: hidden;
-        }
-
-
-        /* CADA IMAGEM */
-
-        .carousel-slide {
-            position: absolute;
-
-            inset: 0;
-
-            width: 100%;
-            height: 100%;
-
-            opacity: 0;
-
-            visibility: hidden;
-
-            transition:
-                opacity 1s ease-in-out,
-                visibility 1s ease-in-out;
-        }
-
-
-        /* IMAGEM ATIVA */
-
-        .carousel-slide.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-
-        .imagem-lateral {
-            width: 100%;
-            height: 100%;
-
-            display: block;
-
-            object-fit: cover;
-
-            object-position: center;
-
-            user-select: none;
-
-            pointer-events: none;
-        }
-
-
-        /* ================================
-           BOTÕES DO CARROSSEL
-        ================================= */
-
-        .carousel-button {
-            position: absolute;
-
-            top: 50%;
-
-            transform: translateY(-50%);
-
-            width: 45px;
-            height: 45px;
-
-            border: none;
-
-            border-radius: 50%;
-
-            background: rgba(255, 255, 255, 0.75);
-
-            color: #a90032;
-
-            font-size: 35px;
-
-            line-height: 1;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            cursor: pointer;
-
-            z-index: 10;
-
-            transition: all .25s ease;
-        }
-
-
-        .carousel-button:hover {
-            background: #ffffff;
-
-            transform: translateY(-50%) scale(1.08);
-
-            box-shadow:
-                0 5px 20px rgba(0, 0, 0, .15);
-        }
-
-
-        .carousel-prev {
-            left: 20px;
-        }
-
-
-        .carousel-next {
-            right: 20px;
-        }
-
-
-        /* ================================
-           INDICADORES
-        ================================= */
-
-        .carousel-dots {
-            position: absolute;
-
-            bottom: 25px;
-
-            left: 50%;
-
-            transform: translateX(-50%);
-
-            display: flex;
-
-            gap: 9px;
-
-            z-index: 10;
-        }
-
-
-        .carousel-dot {
-            width: 10px;
-            height: 10px;
-
-            padding: 0;
-
-            border: none;
-
-            border-radius: 50%;
-
-            background: rgba(255, 255, 255, .6);
-
-            cursor: pointer;
-
-            transition: all .3s ease;
-        }
-
-
-        .carousel-dot.active {
-            width: 28px;
-
-            border-radius: 10px;
-
-            background: #ffffff;
-        }
-
-
-        /* ================================
-           LADO DIREITO
-        ================================= */
-
-        .login-side {
-            width: 55%;
-            height: 100vh;
-
-            position: relative;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            padding: 40px;
-
-            background:
-                radial-gradient(
-                    circle at top right,
-                    #fff0f5,
-                    #fffafa 50%,
-                    #ffffff
-                );
-
-            overflow: hidden;
-        }
-
-
-        /* ================================
-           BOLINHAS
-        ================================= */
-
-        .login-side::before {
-            content: "";
-
-            position: absolute;
-
-            inset: 0;
-
-            background-image:
-                radial-gradient(
-                    circle,
-                    rgba(245, 139, 173, .35) 0 4px,
-                    transparent 5px
-                );
-
-            background-size: 45px 45px;
-
-            opacity: .5;
-        }
-
-
-        /* ================================
-           CARD
-        ================================= */
-
-        .login-card {
-            width: min(590px, 100%);
-
-            background: white;
-
-            border-radius: 25px;
-
-            padding: 55px 52px;
-
-            position: relative;
-
-            z-index: 2;
-
-            box-shadow:
-                0 25px 70px rgba(128, 0, 35, .08);
-
-            border: 1px solid #f5d9e2;
-        }
-
-
-        /* ================================
-           CORAÇÃO
-        ================================= */
-
-        .top-heart {
-            text-align: center;
-
-            font-size: 30px;
-
-            color: #f47d9f;
-
-            margin-bottom: 10px;
-        }
-
-
-        /* ================================
-           TÍTULO
-        ================================= */
-
-        .login-title {
-            font-family: "Playfair Display", serif;
-
-            color: #8d0a2a;
-
-            text-align: center;
-
-            font-size: clamp(32px, 3vw, 45px);
-
-            margin-bottom: 10px;
-        }
-
-
-        /* ================================
-           SUBTÍTULO
-        ================================= */
-
-        .login-subtitle {
-            text-align: center;
-
-            color: #777;
-
-            font-size: 16px;
-
-            margin-bottom: 40px;
-        }
-
-
-        /* ================================
-           CAMPOS
-        ================================= */
-
-        .form-group {
-            margin-bottom: 24px;
-        }
-
-
-        .form-group label {
-            display: block;
-
-            color: #222;
-
-            font-size: 15px;
-
-            font-weight: 600;
-
-            margin-bottom: 10px;
-        }
-
-
-        .input {
-            width: 100%;
-
-            height: 65px;
-
-            padding: 0 20px;
-
-            border: 1.5px solid #efcbd8;
-
-            border-radius: 12px;
-
-            outline: none;
-
-            font-family: inherit;
-
-            font-size: 16px;
-
-            color: #333;
-
-            background: white;
-
-            transition: .25s;
-        }
-
-
-        .input:focus {
-            border-color: #c40038;
-
-            box-shadow:
-                0 0 0 4px rgba(196, 0, 56, .08);
-        }
-
-
-        .input::placeholder {
-            color: #aaa;
-        }
-
-
-        /* ================================
-           BOTÕES
-        ================================= */
-
-        .btn {
-            width: 100%;
-
-            height: 62px;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            border-radius: 12px;
-
-            font-family: inherit;
-
-            font-size: 17px;
-
-            font-weight: 700;
-
-            text-decoration: none;
-
-            cursor: pointer;
-
-            transition: .25s;
-        }
-
-
-        /* ENTRAR */
-
-        button.btn {
-            border: none;
-
-            color: white;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    #c00035,
-                    #960024
-                );
-
-            box-shadow:
-                0 10px 25px rgba(157, 0, 45, .20);
-        }
-
-
-        button.btn:hover {
-            transform: translateY(-2px);
-
-            box-shadow:
-                0 14px 30px rgba(157, 0, 45, .30);
-        }
-
-
-        /* CADASTRAR */
-
-        a.btn {
-            margin-top: 14px;
-
-            color: #a6002d;
-
-            background: white;
-
-            border: 2px solid #c00035;
-        }
-
-
-        a.btn:hover {
-            background: #fff1f5;
-
-            transform: translateY(-2px);
-        }
-
-
-        /* ================================
-           RESPONSIVO
-        ================================= */
-
-        @media (max-width: 900px) {
-
-            body {
-                overflow: auto;
-            }
-
-            .login-page {
-                height: auto;
-
-                min-height: 100vh;
-
-                flex-direction: column;
-            }
-
-
-            .brand-side {
-                width: 100%;
-
-                height: 420px;
-
-                min-height: 420px;
-            }
-
-
-            .login-side {
-                width: 100%;
-
-                height: auto;
-
-                min-height: 650px;
-
-                padding: 30px 20px 100px;
-            }
-
-
-            .login-card {
-                padding: 40px 25px;
-            }
-
-        }
-
-
-        /* ================================
-           CELULAR
-        ================================= */
-
-        @media (max-width: 500px) {
-
-            .brand-side {
-                height: 350px;
-
-                min-height: 350px;
-            }
-
-
-            .login-title {
-                font-size: 30px;
-            }
-
-
-            .login-card {
-                padding: 30px 20px;
-            }
-
-
-            .carousel-button {
-                width: 38px;
-                height: 38px;
-
-                font-size: 28px;
-            }
-
-
-            .carousel-prev {
-                left: 10px;
-            }
-
-
-            .carousel-next {
-                right: 10px;
-            }
-
-
-            .carousel-dots {
-                bottom: 15px;
-            }
-
-        }
-
-    </style>
+    <link rel="stylesheet" href="public/assets/css/cherry.css">
+<style>
+body.pg-login .login-side { display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:center !important; gap:22px !important; }
+body.pg-login .login-content { width:min(610px, 100%) !important; display:flex !important; flex-direction:column !important; align-items:stretch !important; gap:22px !important; }
+body.pg-login .login-card { width:100% !important; margin:0 !important; }
+body.pg-login a.btn-site { position:relative !important; display:flex !important; width:100% !important; min-height:86px !important; box-sizing:border-box !important; margin:0 !important; padding:14px 22px !important; flex:none !important; align-items:center !important; gap:16px !important; border:1px solid rgba(255,255,255,.75) !important; border-radius:20px !important; color:#fff !important; text-decoration:none !important; background:linear-gradient(110deg,#850023 0%,#b80d42 58%,#ef789a 100%) !important; box-shadow:0 10px 25px rgba(133,0,35,.20) !important; }
+body.pg-login a.btn-site:hover { transform:translateY(-3px) !important; box-shadow:0 15px 30px rgba(133,0,35,.27) !important; }
+body.pg-login .btn-site-icon { width:54px !important; height:54px !important; flex:0 0 54px !important; display:grid !important; place-items:center !important; border-radius:50% !important; color:#97002c !important; background:#fff !important; font-size:28px !important; }
+body.pg-login .btn-site-text { min-width:0 !important; flex:1 !important; display:flex !important; flex-direction:column !important; gap:4px !important; }
+body.pg-login .btn-site-text strong { color:#fff !important; font-size:21px !important; }
+body.pg-login .btn-site-text small { color:#fff !important; font-size:12px !important; }
+body.pg-login .btn-site-arrow { color:#fff !important; font-size:32px !important; }
+@media(max-width:900px) { body.pg-login .login-side { min-height:0 !important; height:auto !important; padding:28px 18px 42px !important; overflow:visible !important; } body.pg-login .login-content { width:min(610px,100%) !important; } }
+@media(max-width:520px) { body.pg-login .btn-site-text strong { font-size:18px !important; } body.pg-login .btn-site-text small { font-size:10px !important; } body.pg-login a.btn-site { min-height:74px !important; padding:10px 13px !important; } body.pg-login .btn-site-icon { width:45px !important; height:45px !important; flex-basis:45px !important; } }
+</style>
 
 </head>
 
 
-<body>
+<body class="pg-login">
 
 
     <div class="login-page">
 
 
-        <!-- =================================
-             LADO ESQUERDO
-             CARROSSEL
-        ================================== -->
 
         <section class="brand-side">
 
 
             <div class="carousel" id="carousel">
 
-
-                <!-- IMAGEM 1 -->
 
                 <div class="carousel-slide active">
 
@@ -620,8 +60,6 @@
                 </div>
 
 
-                <!-- IMAGEM 2 -->
-
                 <div class="carousel-slide">
 
                     <img
@@ -632,8 +70,6 @@
 
                 </div>
 
-
-                <!-- IMAGEM 3 -->
 
                 <div class="carousel-slide">
 
@@ -646,8 +82,6 @@
                 </div>
 
 
-                <!-- SETA ANTERIOR -->
-
                 <button
                     class="carousel-button carousel-prev"
                     type="button"
@@ -658,7 +92,6 @@
                 </button>
 
 
-                <!-- SETA PRÓXIMA -->
 
                 <button
                     class="carousel-button carousel-next"
@@ -670,7 +103,6 @@
                 </button>
 
 
-                <!-- INDICADORES -->
 
                 <div
                     class="carousel-dots"
@@ -708,12 +140,11 @@
 
 
 
-        <!-- =================================
-             LADO DIREITO
-        ================================== -->
 
         <section class="login-side">
 
+
+            <div class="login-content">
 
             <div class="login-card">
 
@@ -736,11 +167,10 @@
 
                 <form
                     method="post"
-                    action="/lojacosmeticos_alalet/index.php?controller=auth&action=login"
+                    action="index.php?controller=auth&action=login"
                 >
 
 
-                    <!-- E-MAIL -->
 
                     <div class="form-group">
 
@@ -762,8 +192,6 @@
 
 
 
-                    <!-- SENHA -->
-
                     <div class="form-group">
 
                         <label for="senha">
@@ -784,7 +212,6 @@
 
 
 
-                    <!-- ENTRAR -->
 
                     <button
                         class="btn"
@@ -794,21 +221,22 @@
                     </button>
 
 
+            </div>
 
-                    <!-- CADASTRAR -->
-
-                    <a
-                        href="index.php?controller=usuario&action=create"
-                        class="btn"
-                    >
-                        Cadastrar
-                    </a>
-
-
-                </form>
-
+            <!-- Botão para abrir a vitrine pública da Cherry Make -->
+            <a href="/index.php?controller=site&action=index" class="btn-site" aria-label="Visitar o site da Cherry Make">
+                <span class="btn-site-icon" aria-hidden="true">♡</span>
+                <span class="btn-site-text">
+                    <strong>Visite nosso site!</strong>
+                    <small>Conheça nossos produtos e promoções</small>
+                </span>
+                <span class="btn-site-arrow" aria-hidden="true">→</span>
+            </a>
 
             </div>
+
+        
+
 
 
         </section>
@@ -817,10 +245,6 @@
     </div>
 
 
-
-    <!-- =================================
-         JAVASCRIPT DO CARROSSEL
-    ================================== -->
 
     <script>
 
@@ -849,10 +273,6 @@
             let intervalo;
 
 
-
-            /* ============================
-               MOSTRAR SLIDE
-            ============================ */
 
             function mostrarSlide(numero) {
 
@@ -897,9 +317,6 @@
 
 
 
-            /* ============================
-               PRÓXIMO SLIDE
-            ============================ */
 
             function proximoSlide() {
 
@@ -911,10 +328,6 @@
 
 
 
-            /* ============================
-               SLIDE ANTERIOR
-            ============================ */
-
             function slideAnterior() {
 
                 mostrarSlide(slideAtual - 1);
@@ -924,11 +337,6 @@
             }
 
 
-
-            /* ============================
-               CARROSSEL AUTOMÁTICO
-               8000 = 8 SEGUNDOS
-            ============================ */
 
             function iniciarCarrossel() {
 
@@ -942,10 +350,6 @@
 
 
 
-            /* ============================
-               REINICIAR CONTADOR
-            ============================ */
-
             function reiniciarCarrossel() {
 
                 clearInterval(intervalo);
@@ -956,10 +360,6 @@
 
 
 
-            /* ============================
-               BOTÃO PRÓXIMO
-            ============================ */
-
             nextButton.addEventListener(
                 "click",
                 proximoSlide
@@ -967,9 +367,6 @@
 
 
 
-            /* ============================
-               BOTÃO ANTERIOR
-            ============================ */
 
             prevButton.addEventListener(
                 "click",
@@ -977,10 +374,6 @@
             );
 
 
-
-            /* ============================
-               BOLINHAS
-            ============================ */
 
             dots.forEach(function (dot, index) {
 
@@ -998,10 +391,6 @@
             });
 
 
-
-            /* ============================
-               INICIAR
-            ============================ */
 
             mostrarSlide(0);
 
