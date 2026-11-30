@@ -1,5 +1,4 @@
 <?php
-
 require_once __DIR__ . '/../models/Categoria.php';
 
 class CategoriaController
@@ -11,9 +10,6 @@ class CategoriaController
         $this->categoria = new Categoria();
     }
 
-    /**
-     * Verifica se o usuário está logado.
-     */
     private function verificarLogin(): void
     {
         if (empty($_SESSION['nome'])) {
@@ -26,9 +22,6 @@ class CategoriaController
         }
     }
 
-    /**
-     * Verifica se o usuário é administrador.
-     */
     private function verificarAdmin(): void
     {
         $perfil = strtolower($_SESSION['perfil'] ?? '');
@@ -41,9 +34,6 @@ class CategoriaController
         }
     }
 
-    /**
-     * Página principal das categorias.
-     */
     public function index(): void
     {
         $this->verificarLogin();
@@ -63,9 +53,6 @@ class CategoriaController
         require __DIR__ . '/../views/categorias.php';
     }
 
-    /**
-     * Cadastra uma nova categoria.
-     */
     public function salvar(): void
     {
         $this->verificarLogin();
@@ -76,7 +63,6 @@ class CategoriaController
             header(
                 'Location: index.php?controller=categoria&action=index'
             );
-
             exit;
         }
 
@@ -114,18 +100,13 @@ class CategoriaController
         }
     }
 
-    /**
-     * Atualiza uma categoria.
-     */
     public function atualizar(): void
     {
         $this->verificarLogin();
         $this->verificarAdmin();
 
         $id = (int) ($_POST['id'] ?? 0);
-
         $nome = trim($_POST['nome'] ?? '');
-
         if ($id <= 0 || $nome === '') {
 
             header(
@@ -161,9 +142,6 @@ class CategoriaController
         }
     }
 
-    /**
-     * Ativa ou inativa uma categoria.
-     */
     public function toggle(): void
     {
         $this->verificarLogin();
@@ -205,10 +183,7 @@ class CategoriaController
             exit;
         }
     }
-
-    /**
-     * Exclui uma categoria.
-     */
+    
     public function excluir(): void
     {
         $this->verificarLogin();
